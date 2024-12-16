@@ -6,7 +6,7 @@
  */
 
 #include <stdint.h>  /* Include la libreria per il tipo uint32_t, utilizzato per i puntatori e gli indirizzi */
-
+extern uint32_t _sidata, _sdata, _edata, _sbss, _ebss;
 /* Prototipi dei gestori delle eccezioni. */
 static void HardFault_Handler(void) __attribute__((naked));  /* Dichiarazione di HardFault_Handler come funzione nuda (senza frame di stack) */
 static void Default_Handler(void) __attribute__((naked));   /* Dichiarazione di Default_Handler come funzione nuda */
@@ -38,6 +38,20 @@ const uint32_t *isr_vector[] __attribute__((section(".isr_vector"), used)) = {
    e avvia l'esecuzione del programma chiamando la funzione `main`. */
 void Reset_Handler(void)
 {
+    /* Copy .data section from Flash to SRAM
+    uint32_t *src = &_sidata;
+    uint32_t *dst = &_sdata;
+    while (dst < &_edata)
+    {
+        *dst++ = *src++;
+    }
+
+    // Zero out .bss section
+    dst = &_sbss;
+    while (dst < &_ebss)
+    {
+        *dst++ = 0;
+    }*/
     main();  /* Una volta che il reset è stato eseguito, si avvia l'esecuzione del programma principale */
 }
 

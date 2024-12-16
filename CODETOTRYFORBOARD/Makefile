@@ -1,77 +1,132 @@
-# Makefile for ARM Cortex-M4
+# Makefile for ARM Cortex-M7
 # Author: Tzamn Melendez Carmona, Alessio Carpegna
 
+# FreeRTOS
+KERNEL_DIR := ../FreeRTOS
+KERNEL_PORT_DIR := $(KERNEL_DIR)/portable/GCC/ARM_CM4F
+
+OUTPUT_DIR := ./Output
+
+DEMO_NAME := demo
+ELF := $(OUTPUT_DIR)/$(DEMO_NAME).elf
+MAP := $(OUTPUT_DIR)/$(DEMO_NAME).map
+
 # GNU ARM Embedded Toolchain
-ARM_GNU ?= arm-none-eabi
-
+ARM_GNU := arm-none-eabi-gcc
+SIZE := arm-none-eabi-size
 # Compiler flags
-AARCH = -mcpu=cortex-m7
-CFLAGS = -c -Wall $(AARCH) -mthumb 
-ASFLAGS = $(AARCH)
-LDFLAGS = -T $(ld_script).ld
-DEBUG_FLAGS = -g
+CPU = cortex-m7
 
-# Default target
-.DEFAULT_GOAL := all
+INCLUDE_DIRS = -I$(KERNEL_DIR)/include -I$(KERNEL_PORT_DIR)
+INCLUDE_DIRS += -I$(DEMO_PROJECT)
+
+VPATH += $(KERNEL_DIR) $(KERNEL_PORT_DIR) $(KERNEL_DIR)/portable/MemMang
+VPATH += $(DEMO_PROJECT)
+
+CFLAGS = $(INCLUDE_DIRS)
+
+# Enable floating point support
+CFLAGS += -mfpu=fpv5-d16 -mfloat-abi=hard
+
+CFLAGS += -c
+
+CFLAGS += -mcpu=$(CPU)
+# Use the thumb 16 bits instruction set. Required for cortex-M
+CFLAGS += -mthumb
+
+# Print all the most common warnings
+CFLAGS += -Wall
+
+# Print extra warnings, not included in -Wall
+CFLAGS += -Wextra
+
+# Print warnings about variable shadowing (var name = outer scope var name)
+CFLAGS += -Wshadow
+
+# Include debug information (-g) with maximum level of detail (3)
+CFLAGS += -g3
+
+# Optimize (-O) the size (s) of the generated executable 
+CFLAGS += -Os
+
+# Place each function in a dedicated section (see -gc-sections in LDFLAGS)
+CFLAGS += -ffunction-sections
+
+# Place each variable in a dedicated section (see -gc-sections in LDFLAGS)
+CFLAGS += -fdata-sections
+
+LDFLAGS = -T ./linker.ld
+# Don't use the standard start-up files
+LDFLAGS += -nostartfiles
+
+# Enable floating point support
+LDFLAGS += -mfpu=fpv5-d16 -mfloat-abi=hard
+
+# Optimize compilation to reduce memory
+LDFLAGS += -specs=nano.specs
+
+# Optimize compilation targeting a system without any operating system
+LDFLAGS += -specs=nosys.specs
+
+CFLAGS += -fstack-usage
+
+# Generate map file with memory layout. Pass option to the linker (-Xlinker)
+LDFLAGS += -Wl,-Map=$(MAP)
+
+# Remove unused sections. Used with -ffunction-sections and -fdata-sections
+# optimized memory. Pass option to the linker (-Xlinker)
+LDFLAGS += -Xlinker --gc-sections
+
+# Link specifically for cortex M3 and thumb instruction set
+LDFLAGS += -mcpu=$(CPU) -mthumb
 
 # Files
-ld_script = linker
-startup = startup
-main = main
+SOURCE_FILES += ./main.c
+SOURCE_FILES += ./startup.c
+SOURCE_FILES += $(KERNEL_DIR)/list.c
+SOURCE_FILES += $(KERNEL_DIR)/tasks.c
+SOURCE_FILES += $(KERNEL_DIR)/portable/MemMang/heap_4.c
+SOURCE_FILES += $(KERNEL_DIR)/portable/GCC/ARM_CM4F/port.c
+
 
 # QEMU Configuration
+QEMU ?= ../build/qemu-system-arm
 QEMU_FLAGS = -M s32k3x8 -nographic
-qemu_exec = /home/giacco/Desktop/TentativoConLuke/qemu/build/qemu-system-arm $(QEMU_FLAGS) -kernel $(main).elf
+qemu_exec = $(QEMU) $(QEMU_FLAGS) -kernel $(ELF)
 
-# Object files
-OBJS = $(startup).o $(main).o
-OBJS_DBG = $(startup)_dbg.o $(main)_dbg.o
 
-# Rules
-# Compile and link
-all: $(OBJS) link 
+# Create list of object files with the same names of the sources
+OBJS = $(SOURCE_FILES:%.c=%.o)
+# Remove path from object filename
+OBJS_NOPATH = $(notdir $(OBJS))
 
-# Compile and link with debug information
-debug: $(OBJS_DBG) link_dbg 
+# Prepend output dir to object filenames
+OBJS_OUTPUT = $(OBJS_NOPATH:%.o=$(OUTPUT_DIR)/%.o)
 
-# Run QEMU 
+all: $(ELF)
+
+$(ELF): $(OBJS_OUTPUT) ./linker.ld Makefile
+	echo "\n\n--- Final linking ---\n"
+	$(ARM_GNU) $(LDFLAGS) $(OBJS_OUTPUT) -o $(ELF)
+	$(SIZE) $(ELF)
+	
+
+$(OUTPUT_DIR)/%.o : %.c  Makefile $(OUTPUT_DIR)
+	$(ARM_GNU) $(CFLAGS) -c $< -o $@
+
+$(OUTPUT_DIR):
+	mkdir -p $(OUTPUT_DIR)
+
+cleanobj:
+	rm -f $(OUTPUT_DIR)/*.o
+
+clean:
+	rm -rf $(ELF) $(MAP) $(OUTPUT_DIR)/*.o $(OUTPUT_DIR)
+
 qemu_start:
 	$(qemu_exec)
-
-# Run QEMU to stop at the first instruction and open the localhost:1234
 qemu_debug:
 	$(qemu_exec) -s -S
-
-# Pattern rules for object files 
-# Compile all the .c files to .o files
-%.o: %.c
-	$(ARM_GNU)-gcc $(CFLAGS) $< -o $@
-	
-# Compile all the .c files to _dbg.o files (debug information)
-%_dbg.o: %.c
-	$(ARM_GNU)-gcc $(DEBUG_FLAGS) $(CFLAGS) $< -o $@
-
-# Assemble all the .s files to .o files
-%.o: %.s
-	$(ARM_GNU)-as $(ASFLAGS) $< -o $@
-
-# Assemble all the .s files to _dbg.o files (debug information)
-%_dbg.o: %.s
-	$(ARM_GNU)-as $(ASFLAGS) $(DEBUG_FLAGS) $< -o $@
-
-# Linking
-# Link all the files defined in OBJS (.o files) to the main.elf file
-link:
-	$(ARM_GNU)-ld $(LDFLAGS) $(OBJS) -o $(main).elf
-
-# Link all the files defined in OBJS_DBG (_dbg.o files) to the main.elf file
-link_dbg:
-	$(ARM_GNU)-ld $(LDFLAGS) $(OBJS_DBG) -o $(main).elf
-
-# GDB
 gdb_start:
-	gdb-multiarch $(main).elf
+	gdb-multiarch $(ELF)
 
-# Clean up all the .o and .elf files
-clean:
-	rm -f *.o *.elf
