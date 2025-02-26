@@ -1,4 +1,5 @@
 #include "hw/arm/s32k3x8.h"
+//#include "hw/char/s32k3x8_lpuart.h"
 
 /* Initialize the auxiliary RAM region @mr and map it into
  * the memory map at @base.
@@ -122,9 +123,18 @@ static void s32k3x8_common_init(MachineState *machine)          // Initializes a
     *     mem_size: The maximum size of the image to load.
     */
     armv7m_load_kernel(ARM_CPU(first_cpu), machine->kernel_filename, 0, FLASH_SIZE);
+   
+    // Add LPUART0 device
+    // DeviceState *lpuart = qdev_new(TYPE_S32K3X8_LPUART);
+
+    // // Attach the UART to QEMU serial (fixing the Chardev issue)
+    // qdev_connect_gpio_out(lpuart, 0, qemu_allocate_irq());
+    // // Map LPUART to the correct address space
+    // sysbus_realize_and_unref(SYS_BUS_DEVICE(lpuart), &error_fatal);
+    // sysbus_mmio_map(SYS_BUS_DEVICE(lpuart), 0, 0x40328000); // LPUART0 base address
 }
 
-static void s32k3x83_class_init(ObjectClass *oc, void *data)    // Initializes the class (called once during class configuration)
+static void s32k3x8_class_init(ObjectClass *oc, void *data)    // Initializes the class (called once during class configuration)
 {
     MachineClass *mc = MACHINE_CLASS(oc);   // Create a MACHINE_CLASS object (structure) to hold machine-specific details
 
@@ -147,7 +157,7 @@ static const TypeInfo s32k3x8_info = {
     .parent = TYPE_MACHINE,
     .instance_size = sizeof(S32K3X8MachineState),    
     .class_size = sizeof(MachineClass),     
-    .class_init = s32k3x83_class_init,       // Class initialization function
+    .class_init = s32k3x8_class_init,       // Class initialization function
 };
 
 static void s32k3x8_machine_init(void)

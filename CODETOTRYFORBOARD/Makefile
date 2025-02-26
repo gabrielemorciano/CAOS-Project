@@ -86,7 +86,8 @@ SOURCE_FILES += ./startup.c
 SOURCE_FILES += $(KERNEL_DIR)/list.c
 SOURCE_FILES += $(KERNEL_DIR)/tasks.c
 SOURCE_FILES += $(KERNEL_DIR)/portable/MemMang/heap_4.c
-SOURCE_FILES += $(KERNEL_DIR)/portable/GCC/ARM_CM4F/port.c
+SOURCE_FILES += $(KERNEL_PORT_DIR)/port.c
+#SOURCE_FILES += $(DEMO_PROJECT)/uart.c
 
 
 # QEMU Configuration
@@ -128,5 +129,5 @@ qemu_start:
 qemu_debug:
 	$(qemu_exec) -s -S
 gdb_start:
-	gdb-multiarch $(ELF)
+	arm-none-eabi-gdb $(ELF)
 

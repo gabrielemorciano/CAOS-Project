@@ -6,12 +6,18 @@
  */
 
 #include <stdint.h>  /* Include la libreria per il tipo uint32_t, utilizzato per i puntatori e gli indirizzi */
+
 extern uint32_t _sidata, _sdata, _edata, _sbss, _ebss;
-/* Prototipi dei gestori delle eccezioni. */
+
+/* Exception handlers. */
 static void HardFault_Handler(void) __attribute__((naked));  /* Dichiarazione di HardFault_Handler come funzione nuda (senza frame di stack) */
 static void Default_Handler(void) __attribute__((naked));   /* Dichiarazione di Default_Handler come funzione nuda */
 void Reset_Handler(void);  /* Dichiarazione di Reset_Handler che avvia l'esecuzione del programma */
 
+/* FreeRTOS interrupt handlers. */
+extern void xPortPendSVHandler( void );
+extern void xPortSysTickHandler( void );
+extern void vPortSVCHandler( void );
 /* Dichiarazione del punto di ingresso del programma. */
 extern int main(void);  /* La funzione main() è dichiarata esternamente e sarà il punto di ingresso del programma */
 
@@ -24,21 +30,37 @@ extern uint32_t _estack; /* Fine della memoria SRAM, utilizzato come puntatore a
 /* Definizione della tabella dei vettori, posizionata nella sezione ".isr_vector" del linker.
    L'attributo `used` impedisce al linker di rimuoverla durante la fase di ottimizzazione,
    anche se non viene utilizzata direttamente nel codice. */
-const uint32_t *isr_vector[] __attribute__((section(".isr_vector"), used)) = {
-    (uint32_t *)&_estack,       // Stack Pointer: Inizializza il puntatore dello stack alla fine di SRAM.
-    (uint32_t *)&Reset_Handler, // Reset Handler: Funzione che viene eseguita all'accensione del dispositivo.
-    (uint32_t *)&Default_Handler, // NMI (Non-Maskable Interrupt) Handler: Gestisce gli interrupt non mascherabili.
-    (uint32_t *)&HardFault_Handler, // HardFault Handler: Gestisce gli errori irreversibili come i fault hardware.
-    [11] = (uint32_t *)&Default_Handler, // SVC (Supervisor Call) Handler: Gestisce le chiamate al sistema (sviluppo software).
-    [13] = (uint32_t *)&Default_Handler, // PendSV Handler: Gestisce le interruzioni di basso livello pendenti, utilizzato tipicamente nei sistemi RTOS.
-    [14] = (uint32_t *)&Default_Handler  // SysTick Handler: Gestisce il timer di sistema (generalmente usato per il time slicing in RTOS).
+const uint32_t* isr_vector[] __attribute__((section(".isr_vector"), used)) =
+{
+    ( uint32_t * ) &_estack,                // Stack pointer
+    ( uint32_t * ) &Reset_Handler,          // Reset Handler
+    ( uint32_t * ) &Default_Handler,        // NMI Handler
+    ( uint32_t * ) &HardFault_Handler,      // HardFault Handler
+    ( uint32_t * ) &Default_Handler,        // MemManage Handler
+    ( uint32_t * ) &Default_Handler,        // BusFault Handler
+    ( uint32_t * ) &Default_Handler,        // UsageFault Handler
+    0,                                      // Reserved
+    0,                                      // Reserved
+    0,                                      // Reserved
+    0,                                      // Reserved
+    ( uint32_t * ) &vPortSVCHandler,        // SVC Handler (FreeRTOS)
+    ( uint32_t * ) &Default_Handler,        // DebugMon Handler
+    0,                                      // Reserved
+    ( uint32_t * ) &xPortPendSVHandler,     // PendSV Handler (FreeRTOS)
+    ( uint32_t * ) &xPortSysTickHandler,    // SysTick Handler (FreeRTOS)
+    // Add your hardware-specific interrupt handlers here
+    0,                                      // Placeholder for interrupt 0
+    0,                                      // Placeholder for interrupt 1
+    0,                                      // Placeholder for interrupt 2
+    0,                                      // Placeholder for interrupt 3
+    // Additional handlers as needed
 };
 
 /* Funzione di reset del sistema. Questo gestore viene chiamato al reset del microcontrollore
    e avvia l'esecuzione del programma chiamando la funzione `main`. */
 void Reset_Handler(void)
 {
-    /* Copy .data section from Flash to SRAM
+    // Copy .data section from Flash to SRAM
     uint32_t *src = &_sidata;
     uint32_t *dst = &_sdata;
     while (dst < &_edata)
@@ -51,7 +73,7 @@ void Reset_Handler(void)
     while (dst < &_ebss)
     {
         *dst++ = 0;
-    }*/
+    }
     main();  /* Una volta che il reset è stato eseguito, si avvia l'esecuzione del programma principale */
 }
 

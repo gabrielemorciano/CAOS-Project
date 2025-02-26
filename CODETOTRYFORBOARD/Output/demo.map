@@ -99,6 +99,8 @@ Discarded input sections
  .bss           0x00000000        0x0 ./Output/list.o
  .text.vListInsertEnd
                 0x00000000       0x16 ./Output/list.o
+ .text.vListInsert
+                0x00000000       0x2e ./Output/list.o
  .debug_macro   0x00000000      0xae4 ./Output/list.o
  .debug_macro   0x00000000       0x29 ./Output/list.o
  .debug_macro   0x00000000       0x22 ./Output/list.o
@@ -115,7 +117,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x6a ./Output/list.o
  .debug_macro   0x00000000      0x1df ./Output/list.o
  .debug_macro   0x00000000       0x16 ./Output/list.o
- .debug_macro   0x00000000      0x14c ./Output/list.o
+ .debug_macro   0x00000000      0x137 ./Output/list.o
  .debug_macro   0x00000000       0x28 ./Output/list.o
  .debug_macro   0x00000000      0x182 ./Output/list.o
  .debug_macro   0x00000000       0xd2 ./Output/list.o
@@ -165,6 +167,8 @@ Discarded input sections
  .text          0x00000000        0x0 ./Output/tasks.o
  .data          0x00000000        0x0 ./Output/tasks.o
  .bss           0x00000000        0x0 ./Output/tasks.o
+ .text.prvAddCurrentTaskToDelayedList
+                0x00000000       0x94 ./Output/tasks.o
  .text.prvTaskIsTaskSuspended
                 0x00000000       0x40 ./Output/tasks.o
  .text.vTaskDelete
@@ -197,6 +201,8 @@ Discarded input sections
                 0x00000000       0x24 ./Output/tasks.o
  .text.xTaskDelayUntil
                 0x00000000       0x9c ./Output/tasks.o
+ .text.vTaskDelay
+                0x00000000       0x4c ./Output/tasks.o
  .text.xTaskCatchUpTicks
                 0x00000000       0x40 ./Output/tasks.o
  .text.vTaskSuspend
@@ -286,7 +292,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x6a ./Output/tasks.o
  .debug_macro   0x00000000      0x1df ./Output/tasks.o
  .debug_macro   0x00000000       0x16 ./Output/tasks.o
- .debug_macro   0x00000000      0x14c ./Output/tasks.o
+ .debug_macro   0x00000000      0x137 ./Output/tasks.o
  .debug_macro   0x00000000       0x28 ./Output/tasks.o
  .debug_macro   0x00000000      0x182 ./Output/tasks.o
  .debug_macro   0x00000000       0xd2 ./Output/tasks.o
@@ -375,7 +381,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x6a ./Output/heap_4.o
  .debug_macro   0x00000000      0x1df ./Output/heap_4.o
  .debug_macro   0x00000000       0x16 ./Output/heap_4.o
- .debug_macro   0x00000000      0x14c ./Output/heap_4.o
+ .debug_macro   0x00000000      0x137 ./Output/heap_4.o
  .debug_macro   0x00000000       0x28 ./Output/heap_4.o
  .debug_macro   0x00000000      0x182 ./Output/heap_4.o
  .debug_macro   0x00000000       0xd2 ./Output/heap_4.o
@@ -409,8 +415,6 @@ Discarded input sections
  .bss           0x00000000        0x0 ./Output/port.o
  .text.vPortEndScheduler
                 0x00000000       0x24 ./Output/port.o
- .text.SysTick_Handler
-                0x00000000       0x2c ./Output/port.o
  .text.vPortValidateInterruptPriority
                 0x00000000       0x5c ./Output/port.o
  .debug_macro   0x00000000      0xae4 ./Output/port.o
@@ -422,7 +426,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x6a ./Output/port.o
  .debug_macro   0x00000000      0x1df ./Output/port.o
  .debug_macro   0x00000000       0x16 ./Output/port.o
- .debug_macro   0x00000000      0x14c ./Output/port.o
+ .debug_macro   0x00000000      0x137 ./Output/port.o
  .debug_macro   0x00000000       0x28 ./Output/port.o
  .debug_macro   0x00000000      0x182 ./Output/port.o
  .debug_macro   0x00000000       0xd2 ./Output/port.o
@@ -471,230 +475,219 @@ END GROUP
                 0x00008000                        _Min_Heap_Size = 0x8000
                 0x00004000                        _Min_Stack_Size = 0x4000
 
-.isr_vector     0x00000000       0x3c
+.isr_vector     0x00000000       0x50
                 0x00000000                        __vector_table = .
  *(.isr_vector)
- .isr_vector    0x00000000       0x3c ./Output/startup.o
+ .isr_vector    0x00000000       0x50 ./Output/startup.o
                 0x00000000                isr_vector
-                0x0000003c                        . = ALIGN (0x4)
+                0x00000050                        . = ALIGN (0x4)
 
-.text           0x0000003c       0x10
+.text           0x00000050       0x10
  *(.text)
  *(.rodata*)
  .rodata.main.str1.1
-                0x0000003c        0xb ./Output/main.o
+                0x00000050        0xb ./Output/main.o
                                   0x6 (size before relaxing)
  .rodata.vTaskStartScheduler.str1.1
-                0x00000047        0x5 ./Output/tasks.o
- *fill*         0x00000047        0x1 
+                0x0000005b        0x5 ./Output/tasks.o
+ *fill*         0x0000005b        0x1 
  .rodata.uxTopUsedPriority
-                0x00000048        0x4 ./Output/tasks.o
+                0x0000005c        0x4 ./Output/tasks.o
  *(.constdata*)
-                0x0000004c                        _etext = .
-                0x0000004c                        _sidata = .
+                0x00000060                        _etext = .
+                0x00000060                        _sidata = .
 
-.glue_7         0x0000004c        0x0
- .glue_7        0x0000004c        0x0 linker stubs
+.glue_7         0x00000060        0x0
+ .glue_7        0x00000060        0x0 linker stubs
 
-.glue_7t        0x0000004c        0x0
- .glue_7t       0x0000004c        0x0 linker stubs
+.glue_7t        0x00000060        0x0
+ .glue_7t       0x00000060        0x0 linker stubs
 
-.vfp11_veneer   0x0000004c        0x0
- .vfp11_veneer  0x0000004c        0x0 linker stubs
+.vfp11_veneer   0x00000060        0x0
+ .vfp11_veneer  0x00000060        0x0 linker stubs
 
-.v4_bx          0x0000004c        0x0
- .v4_bx         0x0000004c        0x0 linker stubs
+.v4_bx          0x00000060        0x0
+ .v4_bx         0x00000060        0x0 linker stubs
 
-.text.vTask1    0x0000004c       0x18
- .text.vTask1   0x0000004c       0x18 ./Output/main.o
-                0x0000004c                vTask1
+.text.vTask1    0x00000060       0x16
+ .text.vTask1   0x00000060       0x16 ./Output/main.o
+                0x00000060                vTask1
 
 .text.startup.main
-                0x00000064       0x24
+                0x00000078       0x24
  .text.startup.main
-                0x00000064       0x24 ./Output/main.o
-                0x00000064                main
+                0x00000078       0x24 ./Output/main.o
+                0x00000078                main
 
-.iplt           0x00000088        0x0
- .iplt          0x00000088        0x0 ./Output/main.o
+.iplt           0x0000009c        0x0
+ .iplt          0x0000009c        0x0 ./Output/main.o
 
 .text.Default_Handler
-                0x00000088        0x2
+                0x0000009c        0x2
  .text.Default_Handler
-                0x00000088        0x2 ./Output/startup.o
+                0x0000009c        0x2 ./Output/startup.o
 
 .text.HardFault_Handler
-                0x0000008a        0x2
+                0x0000009e        0x2
  .text.HardFault_Handler
-                0x0000008a        0x2 ./Output/startup.o
+                0x0000009e        0x2 ./Output/startup.o
 
 .text.Reset_Handler
-                0x0000008c        0x4
+                0x000000a0       0x3c
  .text.Reset_Handler
-                0x0000008c        0x4 ./Output/startup.o
-                0x0000008c                Reset_Handler
+                0x000000a0       0x3c ./Output/startup.o
+                0x000000a0                Reset_Handler
 
 .text.vListInitialise
-                0x00000090       0x16
+                0x000000dc       0x16
  .text.vListInitialise
-                0x00000090       0x16 ./Output/list.o
-                0x00000090                vListInitialise
+                0x000000dc       0x16 ./Output/list.o
+                0x000000dc                vListInitialise
 
 .text.vListInitialiseItem
-                0x000000a6        0x6
+                0x000000f2        0x6
  .text.vListInitialiseItem
-                0x000000a6        0x6 ./Output/list.o
-                0x000000a6                vListInitialiseItem
-
-.text.vListInsert
-                0x000000ac       0x2e
- .text.vListInsert
-                0x000000ac       0x2e ./Output/list.o
-                0x000000ac                vListInsert
+                0x000000f2        0x6 ./Output/list.o
+                0x000000f2                vListInitialiseItem
 
 .text.uxListRemove
-                0x000000da       0x1e
+                0x000000f8       0x1e
  .text.uxListRemove
-                0x000000da       0x1e ./Output/list.o
-                0x000000da                uxListRemove
-
-.text.prvAddCurrentTaskToDelayedList
-                0x000000f8       0x94
- .text.prvAddCurrentTaskToDelayedList
-                0x000000f8       0x94 ./Output/tasks.o
+                0x000000f8       0x1e ./Output/list.o
+                0x000000f8                uxListRemove
 
 .text.prvResetNextTaskUnblockTime
-                0x0000018c       0x24
+                0x00000118       0x24
  .text.prvResetNextTaskUnblockTime
-                0x0000018c       0x24 ./Output/tasks.o
+                0x00000118       0x24 ./Output/tasks.o
 
 .text.prvCheckTasksWaitingTermination
-                0x000001b0       0x48
+                0x0000013c       0x48
  .text.prvCheckTasksWaitingTermination
-                0x000001b0       0x48 ./Output/tasks.o
+                0x0000013c       0x48 ./Output/tasks.o
 
 .text.prvIdleTask
-                0x000001f8       0x28
+                0x00000184       0x28
  .text.prvIdleTask
-                0x000001f8       0x28 ./Output/tasks.o
+                0x00000184       0x28 ./Output/tasks.o
 
 .text.xTaskCreate
-                0x00000220      0x1d0
+                0x000001ac      0x1d0
  .text.xTaskCreate
-                0x00000220      0x1d0 ./Output/tasks.o
-                0x00000220                xTaskCreate
+                0x000001ac      0x1d0 ./Output/tasks.o
+                0x000001ac                xTaskCreate
 
 .text.vTaskStartScheduler
-                0x000003f0       0x88
+                0x0000037c       0x88
  .text.vTaskStartScheduler
-                0x000003f0       0x88 ./Output/tasks.o
-                0x000003f0                vTaskStartScheduler
+                0x0000037c       0x88 ./Output/tasks.o
+                0x0000037c                vTaskStartScheduler
 
 .text.vTaskSuspendAll
-                0x00000478       0x10
+                0x00000404       0x10
  .text.vTaskSuspendAll
-                0x00000478       0x10 ./Output/tasks.o
-                0x00000478                vTaskSuspendAll
+                0x00000404       0x10 ./Output/tasks.o
+                0x00000404                vTaskSuspendAll
 
 .text.xTaskIncrementTick
-                0x00000488      0x184
+                0x00000414      0x184
  .text.xTaskIncrementTick
-                0x00000488      0x184 ./Output/tasks.o
-                0x00000488                xTaskIncrementTick
+                0x00000414      0x184 ./Output/tasks.o
+                0x00000414                xTaskIncrementTick
 
 .text.xTaskResumeAll
-                0x0000060c      0x160
+                0x00000598      0x160
  .text.xTaskResumeAll
-                0x0000060c      0x160 ./Output/tasks.o
-                0x0000060c                xTaskResumeAll
-
-.text.vTaskDelay
-                0x0000076c       0x4c
- .text.vTaskDelay
-                0x0000076c       0x4c ./Output/tasks.o
-                0x0000076c                vTaskDelay
+                0x00000598      0x160 ./Output/tasks.o
+                0x00000598                xTaskResumeAll
 
 .text.vTaskSwitchContext
-                0x000007b8       0x78
+                0x000006f8       0x78
  .text.vTaskSwitchContext
-                0x000007b8       0x78 ./Output/tasks.o
-                0x000007b8                vTaskSwitchContext
+                0x000006f8       0x78 ./Output/tasks.o
+                0x000006f8                vTaskSwitchContext
 
 .text.pvPortMalloc
-                0x00000830      0x194
+                0x00000770      0x194
  .text.pvPortMalloc
-                0x00000830      0x194 ./Output/heap_4.o
-                0x00000830                pvPortMalloc
+                0x00000770      0x194 ./Output/heap_4.o
+                0x00000770                pvPortMalloc
 
 .text.vPortFree
-                0x000009c4       0xfc
+                0x00000904       0xfc
  .text.vPortFree
-                0x000009c4       0xfc ./Output/heap_4.o
-                0x000009c4                vPortFree
+                0x00000904       0xfc ./Output/heap_4.o
+                0x00000904                vPortFree
 
-.text.SVC_Handler
-                0x00000ac0       0x20
- .text.SVC_Handler
-                0x00000ac0       0x20 ./Output/port.o
-                0x00000ac0                SVC_Handler
+.text.vPortSVCHandler
+                0x00000a00       0x20
+ .text.vPortSVCHandler
+                0x00000a00       0x20 ./Output/port.o
+                0x00000a00                vPortSVCHandler
 
 .text.prvPortStartFirstTask
-                0x00000ae0       0x28
+                0x00000a20       0x28
  .text.prvPortStartFirstTask
-                0x00000ae0       0x28 ./Output/port.o
+                0x00000a20       0x28 ./Output/port.o
 
-.text.PendSV_Handler
-                0x00000b08       0x60
- .text.PendSV_Handler
-                0x00000b08       0x60 ./Output/port.o
-                0x00000b08                PendSV_Handler
+.text.xPortPendSVHandler
+                0x00000a48       0x60
+ .text.xPortPendSVHandler
+                0x00000a48       0x60 ./Output/port.o
+                0x00000a48                xPortPendSVHandler
 
 .text.vPortEnableVFP
-                0x00000b68       0x14
+                0x00000aa8       0x14
  .text.vPortEnableVFP
-                0x00000b68       0x14 ./Output/port.o
+                0x00000aa8       0x14 ./Output/port.o
 
 .text.prvTaskExitError
-                0x00000b7c       0x40
+                0x00000abc       0x40
  .text.prvTaskExitError
-                0x00000b7c       0x40 ./Output/port.o
+                0x00000abc       0x40 ./Output/port.o
 
 .text.pxPortInitialiseStack
-                0x00000bbc       0x24
+                0x00000afc       0x24
  .text.pxPortInitialiseStack
-                0x00000bbc       0x24 ./Output/port.o
-                0x00000bbc                pxPortInitialiseStack
+                0x00000afc       0x24 ./Output/port.o
+                0x00000afc                pxPortInitialiseStack
 
 .text.vPortEnterCritical
-                0x00000be0       0x40
+                0x00000b20       0x40
  .text.vPortEnterCritical
-                0x00000be0       0x40 ./Output/port.o
-                0x00000be0                vPortEnterCritical
+                0x00000b20       0x40 ./Output/port.o
+                0x00000b20                vPortEnterCritical
 
 .text.vPortExitCritical
-                0x00000c20       0x28
+                0x00000b60       0x28
  .text.vPortExitCritical
-                0x00000c20       0x28 ./Output/port.o
-                0x00000c20                vPortExitCritical
+                0x00000b60       0x28 ./Output/port.o
+                0x00000b60                vPortExitCritical
+
+.text.xPortSysTickHandler
+                0x00000b88       0x2c
+ .text.xPortSysTickHandler
+                0x00000b88       0x2c ./Output/port.o
+                0x00000b88                xPortSysTickHandler
 
 .text.vPortSetupTimerInterrupt
-                0x00000c48       0x16
+                0x00000bb4       0x16
  .text.vPortSetupTimerInterrupt
-                0x00000c48       0x16 ./Output/port.o
-                0x00000c48                vPortSetupTimerInterrupt
+                0x00000bb4       0x16 ./Output/port.o
+                0x00000bb4                vPortSetupTimerInterrupt
 
 .text.xPortStartScheduler
-                0x00000c60      0x178
+                0x00000bcc      0x178
  .text.xPortStartScheduler
-                0x00000c60      0x178 ./Output/port.o
-                0x00000c60                xPortStartScheduler
+                0x00000bcc      0x178 ./Output/port.o
+                0x00000bcc                xPortStartScheduler
 
-.text.memset    0x00000dd8       0x10
- .text.memset   0x00000dd8       0x10 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
-                0x00000dd8                memset
+.text.memset    0x00000d44       0x10
+ .text.memset   0x00000d44       0x10 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
+                0x00000d44                memset
 
-.rel.dyn        0x00000de8        0x0
- .rel.iplt      0x00000de8        0x0 ./Output/main.o
+.rel.dyn        0x00000d54        0x0
+ .rel.iplt      0x00000d54        0x0 ./Output/main.o
 
 .data           0x20400000        0x0
                 0x20400000                        . = ALIGN (0x8)
@@ -719,153 +712,150 @@ END GROUP
  *(.bss)
                 0x20440000                        _ebss = .
 
-.bss.counter    0x20440000        0x4
- .bss.counter   0x20440000        0x4 ./Output/main.o
-
 .bss.uxSchedulerSuspended
-                0x20440004        0x4
+                0x20440000        0x4
  .bss.uxSchedulerSuspended
-                0x20440004        0x4 ./Output/tasks.o
+                0x20440000        0x4 ./Output/tasks.o
 
 .bss.xIdleTaskHandles
-                0x20440008        0x4
+                0x20440004        0x4
  .bss.xIdleTaskHandles
-                0x20440008        0x4 ./Output/tasks.o
+                0x20440004        0x4 ./Output/tasks.o
 
 .bss.xNextTaskUnblockTime
-                0x2044000c        0x4
+                0x20440008        0x4
  .bss.xNextTaskUnblockTime
-                0x2044000c        0x4 ./Output/tasks.o
+                0x20440008        0x4 ./Output/tasks.o
 
 .bss.uxTaskNumber
-                0x20440010        0x4
+                0x2044000c        0x4
  .bss.uxTaskNumber
-                0x20440010        0x4 ./Output/tasks.o
+                0x2044000c        0x4 ./Output/tasks.o
 
 .bss.xNumOfOverflows
-                0x20440014        0x4
+                0x20440010        0x4
  .bss.xNumOfOverflows
-                0x20440014        0x4 ./Output/tasks.o
+                0x20440010        0x4 ./Output/tasks.o
 
 .bss.xYieldPendings
-                0x20440018        0x4
+                0x20440014        0x4
  .bss.xYieldPendings
-                0x20440018        0x4 ./Output/tasks.o
+                0x20440014        0x4 ./Output/tasks.o
 
 .bss.xPendedTicks
-                0x2044001c        0x4
+                0x20440018        0x4
  .bss.xPendedTicks
-                0x2044001c        0x4 ./Output/tasks.o
+                0x20440018        0x4 ./Output/tasks.o
 
 .bss.xSchedulerRunning
-                0x20440020        0x4
+                0x2044001c        0x4
  .bss.xSchedulerRunning
-                0x20440020        0x4 ./Output/tasks.o
+                0x2044001c        0x4 ./Output/tasks.o
 
 .bss.uxTopReadyPriority
-                0x20440024        0x4
+                0x20440020        0x4
  .bss.uxTopReadyPriority
-                0x20440024        0x4 ./Output/tasks.o
+                0x20440020        0x4 ./Output/tasks.o
 
 .bss.xTickCount
-                0x20440028        0x4
+                0x20440024        0x4
  .bss.xTickCount
-                0x20440028        0x4 ./Output/tasks.o
+                0x20440024        0x4 ./Output/tasks.o
 
 .bss.uxCurrentNumberOfTasks
-                0x2044002c        0x4
+                0x20440028        0x4
  .bss.uxCurrentNumberOfTasks
-                0x2044002c        0x4 ./Output/tasks.o
+                0x20440028        0x4 ./Output/tasks.o
 
 .bss.xSuspendedTaskList
-                0x20440030       0x14
+                0x2044002c       0x14
  .bss.xSuspendedTaskList
-                0x20440030       0x14 ./Output/tasks.o
+                0x2044002c       0x14 ./Output/tasks.o
 
 .bss.uxDeletedTasksWaitingCleanUp
-                0x20440044        0x4
+                0x20440040        0x4
  .bss.uxDeletedTasksWaitingCleanUp
-                0x20440044        0x4 ./Output/tasks.o
+                0x20440040        0x4 ./Output/tasks.o
 
 .bss.xTasksWaitingTermination
-                0x20440048       0x14
+                0x20440044       0x14
  .bss.xTasksWaitingTermination
-                0x20440048       0x14 ./Output/tasks.o
+                0x20440044       0x14 ./Output/tasks.o
 
 .bss.xPendingReadyList
-                0x2044005c       0x14
+                0x20440058       0x14
  .bss.xPendingReadyList
-                0x2044005c       0x14 ./Output/tasks.o
+                0x20440058       0x14 ./Output/tasks.o
 
 .bss.pxOverflowDelayedTaskList
-                0x20440070        0x4
+                0x2044006c        0x4
  .bss.pxOverflowDelayedTaskList
-                0x20440070        0x4 ./Output/tasks.o
+                0x2044006c        0x4 ./Output/tasks.o
 
 .bss.pxDelayedTaskList
-                0x20440074        0x4
+                0x20440070        0x4
  .bss.pxDelayedTaskList
-                0x20440074        0x4 ./Output/tasks.o
+                0x20440070        0x4 ./Output/tasks.o
 
 .bss.xDelayedTaskList2
-                0x20440078       0x14
+                0x20440074       0x14
  .bss.xDelayedTaskList2
-                0x20440078       0x14 ./Output/tasks.o
+                0x20440074       0x14 ./Output/tasks.o
 
 .bss.xDelayedTaskList1
-                0x2044008c       0x14
+                0x20440088       0x14
  .bss.xDelayedTaskList1
-                0x2044008c       0x14 ./Output/tasks.o
+                0x20440088       0x14 ./Output/tasks.o
 
 .bss.pxReadyTasksLists
-                0x204400a0       0xa0
+                0x2044009c       0xa0
  .bss.pxReadyTasksLists
-                0x204400a0       0xa0 ./Output/tasks.o
+                0x2044009c       0xa0 ./Output/tasks.o
 
 .bss.pxCurrentTCB
-                0x20440140        0x4
+                0x2044013c        0x4
  .bss.pxCurrentTCB
-                0x20440140        0x4 ./Output/tasks.o
-                0x20440140                pxCurrentTCB
+                0x2044013c        0x4 ./Output/tasks.o
+                0x2044013c                pxCurrentTCB
 
 .bss.xNumberOfSuccessfulFrees
-                0x20440144        0x4
+                0x20440140        0x4
  .bss.xNumberOfSuccessfulFrees
-                0x20440144        0x4 ./Output/heap_4.o
+                0x20440140        0x4 ./Output/heap_4.o
 
 .bss.xNumberOfSuccessfulAllocations
-                0x20440148        0x4
+                0x20440144        0x4
  .bss.xNumberOfSuccessfulAllocations
-                0x20440148        0x4 ./Output/heap_4.o
+                0x20440144        0x4 ./Output/heap_4.o
 
 .bss.xMinimumEverFreeBytesRemaining
-                0x2044014c        0x4
+                0x20440148        0x4
  .bss.xMinimumEverFreeBytesRemaining
-                0x2044014c        0x4 ./Output/heap_4.o
+                0x20440148        0x4 ./Output/heap_4.o
 
 .bss.xFreeBytesRemaining
-                0x20440150        0x4
+                0x2044014c        0x4
  .bss.xFreeBytesRemaining
-                0x20440150        0x4 ./Output/heap_4.o
+                0x2044014c        0x4 ./Output/heap_4.o
 
-.bss.pxEnd      0x20440154        0x4
- .bss.pxEnd     0x20440154        0x4 ./Output/heap_4.o
+.bss.pxEnd      0x20440150        0x4
+ .bss.pxEnd     0x20440150        0x4 ./Output/heap_4.o
 
-.bss.xStart     0x20440158        0x8
- .bss.xStart    0x20440158        0x8 ./Output/heap_4.o
+.bss.xStart     0x20440154        0x8
+ .bss.xStart    0x20440154        0x8 ./Output/heap_4.o
 
-.bss.ucHeap     0x20440160     0x8000
- .bss.ucHeap    0x20440160     0x8000 ./Output/heap_4.o
+.bss.ucHeap     0x2044015c     0x8000
+ .bss.ucHeap    0x2044015c     0x8000 ./Output/heap_4.o
 
 .bss.ulMaxPRIGROUPValue
-                0x20448160        0x4
+                0x2044815c        0x4
  .bss.ulMaxPRIGROUPValue
-                0x20448160        0x4 ./Output/port.o
+                0x2044815c        0x4 ./Output/port.o
 
 .bss.ucMaxSysCallPriority
-                0x20448164        0x1
+                0x20448160        0x1
  .bss.ucMaxSysCallPriority
-                0x20448164        0x1 ./Output/port.o
+                0x20448160        0x1 ./Output/port.o
 
 .heap           0x20480000     0x8000
                 0x20480000                        . = ALIGN (0x8)
@@ -886,34 +876,21 @@ END GROUP
 OUTPUT(./Output/demo.elf elf32-littlearm)
 LOAD linker stubs
 
-.debug_info     0x00000000     0x4c16
- .debug_info    0x00000000      0x244 ./Output/main.o
- .debug_info    0x00000244      0x10a ./Output/startup.o
- .debug_info    0x0000034e      0x2be ./Output/list.o
- .debug_info    0x0000060c     0x388b ./Output/tasks.o
- .debug_info    0x00003e97      0x759 ./Output/heap_4.o
- .debug_info    0x000045f0      0x626 ./Output/port.o
+.debug_info     0x00000000     0x4c25
+ .debug_info    0x00000000      0x1df ./Output/main.o
+ .debug_info    0x000001df      0x17e ./Output/startup.o
+ .debug_info    0x0000035d      0x2be ./Output/list.o
+ .debug_info    0x0000061b     0x388b ./Output/tasks.o
+ .debug_info    0x00003ea6      0x759 ./Output/heap_4.o
+ .debug_info    0x000045ff      0x626 ./Output/port.o
 
-.debug_abbrev   0x00000000      0xdd2
- .debug_abbrev  0x00000000      0x12c ./Output/main.o
- .debug_abbrev  0x0000012c       0xd6 ./Output/startup.o
- .debug_abbrev  0x00000202      0x105 ./Output/list.o
- .debug_abbrev  0x00000307      0x4f4 ./Output/tasks.o
- .debug_abbrev  0x000007fb      0x33e ./Output/heap_4.o
- .debug_abbrev  0x00000b39      0x299 ./Output/port.o
-
-.debug_loclists
-                0x00000000     0x207e
- .debug_loclists
-                0x00000000       0x29 ./Output/main.o
- .debug_loclists
-                0x00000029       0x77 ./Output/list.o
- .debug_loclists
-                0x000000a0     0x1b95 ./Output/tasks.o
- .debug_loclists
-                0x00001c35      0x3a6 ./Output/heap_4.o
- .debug_loclists
-                0x00001fdb       0xa3 ./Output/port.o
+.debug_abbrev   0x00000000      0xdcf
+ .debug_abbrev  0x00000000       0xfa ./Output/main.o
+ .debug_abbrev  0x000000fa      0x105 ./Output/startup.o
+ .debug_abbrev  0x000001ff      0x105 ./Output/list.o
+ .debug_abbrev  0x00000304      0x4f4 ./Output/tasks.o
+ .debug_abbrev  0x000007f8      0x33e ./Output/heap_4.o
+ .debug_abbrev  0x00000b36      0x299 ./Output/port.o
 
 .debug_aranges  0x00000000      0x368
  .debug_aranges
@@ -944,7 +921,7 @@ LOAD linker stubs
  .debug_rnglists
                 0x000003b8       0x7c ./Output/port.o
 
-.debug_macro    0x00000000     0x3faf
+.debug_macro    0x00000000     0x3f9a
  .debug_macro   0x00000000      0x1ae ./Output/main.o
  .debug_macro   0x000001ae      0xae4 ./Output/main.o
  .debug_macro   0x00000c92      0x190 ./Output/main.o
@@ -955,66 +932,66 @@ LOAD linker stubs
  .debug_macro   0x00001026       0x6a ./Output/main.o
  .debug_macro   0x00001090      0x1df ./Output/main.o
  .debug_macro   0x0000126f       0x16 ./Output/main.o
- .debug_macro   0x00001285      0x14c ./Output/main.o
- .debug_macro   0x000013d1       0x28 ./Output/main.o
- .debug_macro   0x000013f9      0x182 ./Output/main.o
- .debug_macro   0x0000157b       0xd2 ./Output/main.o
- .debug_macro   0x0000164d       0x3a ./Output/main.o
- .debug_macro   0x00001687       0x1f ./Output/main.o
- .debug_macro   0x000016a6       0x12 ./Output/main.o
- .debug_macro   0x000016b8     0x10b7 ./Output/main.o
- .debug_macro   0x0000276f       0xc3 ./Output/main.o
- .debug_macro   0x00002832      0x14f ./Output/main.o
- .debug_macro   0x00002981       0x7b ./Output/main.o
- .debug_macro   0x000029fc       0x29 ./Output/main.o
- .debug_macro   0x00002a25       0x3c ./Output/main.o
- .debug_macro   0x00002a61       0x34 ./Output/main.o
- .debug_macro   0x00002a95       0x16 ./Output/main.o
- .debug_macro   0x00002aab       0x3c ./Output/main.o
- .debug_macro   0x00002ae7      0x370 ./Output/main.o
- .debug_macro   0x00002e57       0x10 ./Output/main.o
- .debug_macro   0x00002e67       0x16 ./Output/main.o
- .debug_macro   0x00002e7d       0x4a ./Output/main.o
- .debug_macro   0x00002ec7       0x34 ./Output/main.o
- .debug_macro   0x00002efb       0x10 ./Output/main.o
- .debug_macro   0x00002f0b       0x58 ./Output/main.o
- .debug_macro   0x00002f63      0x1e5 ./Output/main.o
- .debug_macro   0x00003148       0x16 ./Output/main.o
- .debug_macro   0x0000315e       0x16 ./Output/main.o
- .debug_macro   0x00003174      0x170 ./Output/main.o
- .debug_macro   0x000032e4       0x63 ./Output/startup.o
- .debug_macro   0x00003347      0x193 ./Output/list.o
- .debug_macro   0x000034da       0x75 ./Output/list.o
- .debug_macro   0x0000354f       0x94 ./Output/list.o
- .debug_macro   0x000035e3       0x16 ./Output/list.o
- .debug_macro   0x000035f9      0x11c ./Output/list.o
- .debug_macro   0x00003715       0x9b ./Output/list.o
- .debug_macro   0x000037b0       0x57 ./Output/list.o
- .debug_macro   0x00003807       0x16 ./Output/list.o
- .debug_macro   0x0000381d       0x29 ./Output/list.o
- .debug_macro   0x00003846      0x2b2 ./Output/tasks.o
- .debug_macro   0x00003af8       0x16 ./Output/tasks.o
- .debug_macro   0x00003b0e       0x98 ./Output/tasks.o
- .debug_macro   0x00003ba6       0x17 ./Output/tasks.o
- .debug_macro   0x00003bbd      0x223 ./Output/heap_4.o
- .debug_macro   0x00003de0      0x1cf ./Output/port.o
+ .debug_macro   0x00001285      0x137 ./Output/main.o
+ .debug_macro   0x000013bc       0x28 ./Output/main.o
+ .debug_macro   0x000013e4      0x182 ./Output/main.o
+ .debug_macro   0x00001566       0xd2 ./Output/main.o
+ .debug_macro   0x00001638       0x3a ./Output/main.o
+ .debug_macro   0x00001672       0x1f ./Output/main.o
+ .debug_macro   0x00001691       0x12 ./Output/main.o
+ .debug_macro   0x000016a3     0x10b7 ./Output/main.o
+ .debug_macro   0x0000275a       0xc3 ./Output/main.o
+ .debug_macro   0x0000281d      0x14f ./Output/main.o
+ .debug_macro   0x0000296c       0x7b ./Output/main.o
+ .debug_macro   0x000029e7       0x29 ./Output/main.o
+ .debug_macro   0x00002a10       0x3c ./Output/main.o
+ .debug_macro   0x00002a4c       0x34 ./Output/main.o
+ .debug_macro   0x00002a80       0x16 ./Output/main.o
+ .debug_macro   0x00002a96       0x3c ./Output/main.o
+ .debug_macro   0x00002ad2      0x370 ./Output/main.o
+ .debug_macro   0x00002e42       0x10 ./Output/main.o
+ .debug_macro   0x00002e52       0x16 ./Output/main.o
+ .debug_macro   0x00002e68       0x4a ./Output/main.o
+ .debug_macro   0x00002eb2       0x34 ./Output/main.o
+ .debug_macro   0x00002ee6       0x10 ./Output/main.o
+ .debug_macro   0x00002ef6       0x58 ./Output/main.o
+ .debug_macro   0x00002f4e      0x1e5 ./Output/main.o
+ .debug_macro   0x00003133       0x16 ./Output/main.o
+ .debug_macro   0x00003149       0x16 ./Output/main.o
+ .debug_macro   0x0000315f      0x170 ./Output/main.o
+ .debug_macro   0x000032cf       0x63 ./Output/startup.o
+ .debug_macro   0x00003332      0x193 ./Output/list.o
+ .debug_macro   0x000034c5       0x75 ./Output/list.o
+ .debug_macro   0x0000353a       0x94 ./Output/list.o
+ .debug_macro   0x000035ce       0x16 ./Output/list.o
+ .debug_macro   0x000035e4      0x11c ./Output/list.o
+ .debug_macro   0x00003700       0x9b ./Output/list.o
+ .debug_macro   0x0000379b       0x57 ./Output/list.o
+ .debug_macro   0x000037f2       0x16 ./Output/list.o
+ .debug_macro   0x00003808       0x29 ./Output/list.o
+ .debug_macro   0x00003831      0x2b2 ./Output/tasks.o
+ .debug_macro   0x00003ae3       0x16 ./Output/tasks.o
+ .debug_macro   0x00003af9       0x98 ./Output/tasks.o
+ .debug_macro   0x00003b91       0x17 ./Output/tasks.o
+ .debug_macro   0x00003ba8      0x223 ./Output/heap_4.o
+ .debug_macro   0x00003dcb      0x1cf ./Output/port.o
 
-.debug_line     0x00000000     0x50e0
- .debug_line    0x00000000      0x38e ./Output/main.o
- .debug_line    0x0000038e      0x227 ./Output/startup.o
- .debug_line    0x000005b5      0x50f ./Output/list.o
- .debug_line    0x00000ac4     0x33f3 ./Output/tasks.o
- .debug_line    0x00003eb7      0xa31 ./Output/heap_4.o
- .debug_line    0x000048e8      0x7f8 ./Output/port.o
+.debug_line     0x00000000     0x50ec
+ .debug_line    0x00000000      0x36f ./Output/main.o
+ .debug_line    0x0000036f      0x252 ./Output/startup.o
+ .debug_line    0x000005c1      0x50f ./Output/list.o
+ .debug_line    0x00000ad0     0x33f3 ./Output/tasks.o
+ .debug_line    0x00003ec3      0xa31 ./Output/heap_4.o
+ .debug_line    0x000048f4      0x7f8 ./Output/port.o
 
-.debug_str      0x00000000    0x150c8
- .debug_str     0x00000000    0x150c8 ./Output/main.o
-                              0x11e45 (size before relaxing)
- .debug_str     0x000150c8     0x3dd5 ./Output/startup.o
- .debug_str     0x000150c8    0x10497 ./Output/list.o
- .debug_str     0x000150c8    0x13c3e ./Output/tasks.o
- .debug_str     0x000150c8    0x11fea ./Output/heap_4.o
- .debug_str     0x000150c8     0xf54b ./Output/port.o
+.debug_str      0x00000000    0x150ac
+ .debug_str     0x00000000    0x150ac ./Output/main.o
+                              0x11db1 (size before relaxing)
+ .debug_str     0x000150ac     0x3e2e ./Output/startup.o
+ .debug_str     0x000150ac    0x10435 ./Output/list.o
+ .debug_str     0x000150ac    0x13bdc ./Output/tasks.o
+ .debug_str     0x000150ac    0x11f88 ./Output/heap_4.o
+ .debug_str     0x000150ac     0xf4f5 ./Output/port.o
 
 .comment        0x00000000       0x45
  .comment       0x00000000       0x45 ./Output/main.o
@@ -1042,11 +1019,24 @@ LOAD linker stubs
  .ARM.attributes
                 0x0000012c       0x32 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
 
-.debug_frame    0x00000000      0x940
- .debug_frame   0x00000000       0x40 ./Output/main.o
- .debug_frame   0x00000040       0x40 ./Output/startup.o
- .debug_frame   0x00000080       0x6c ./Output/list.o
- .debug_frame   0x000000ec      0x640 ./Output/tasks.o
- .debug_frame   0x0000072c       0xf4 ./Output/heap_4.o
- .debug_frame   0x00000820      0x100 ./Output/port.o
- .debug_frame   0x00000920       0x20 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
+.debug_frame    0x00000000      0x938
+ .debug_frame   0x00000000       0x38 ./Output/main.o
+ .debug_frame   0x00000038       0x40 ./Output/startup.o
+ .debug_frame   0x00000078       0x6c ./Output/list.o
+ .debug_frame   0x000000e4      0x640 ./Output/tasks.o
+ .debug_frame   0x00000724       0xf4 ./Output/heap_4.o
+ .debug_frame   0x00000818      0x100 ./Output/port.o
+ .debug_frame   0x00000918       0x20 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
+
+.debug_loclists
+                0x00000000     0x20c0
+ .debug_loclists
+                0x00000000       0x6b ./Output/startup.o
+ .debug_loclists
+                0x0000006b       0x77 ./Output/list.o
+ .debug_loclists
+                0x000000e2     0x1b95 ./Output/tasks.o
+ .debug_loclists
+                0x00001c77      0x3a6 ./Output/heap_4.o
+ .debug_loclists
+                0x0000201d       0xa3 ./Output/port.o
