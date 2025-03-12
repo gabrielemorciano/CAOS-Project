@@ -1,10 +1,44 @@
 Archive member included to satisfy reference by file (symbol)
 
+/Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-vsnprintf.o)
+                              ./Output/uart.o (vsnprintf)
 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
                               ./Output/tasks.o (memset)
+/Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-impure.o)
+                              /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-vsnprintf.o) (_impure_ptr)
+/Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+                              /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-vsnprintf.o) (_svfprintf_r)
+/Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+                              /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o) (_malloc_r)
+/Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
+                              /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o) (_printf_i)
+/Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
+                              /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o) (__malloc_lock)
+/Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reallocr.o)
+                              /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o) (_realloc_r)
+/Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memmove.o)
+                              /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o) (memmove)
+/Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o)
+                              /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o) (_sbrk_r)
+/Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+                              /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o) (__retarget_lock_acquire_recursive)
+/Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reent.o)
+                              /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o) (errno)
+/Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memchr.o)
+                              /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o) (memchr)
+/Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memcpy-stub.o)
+                              /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o) (memcpy)
+/Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-freer.o)
+                              /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o) (_free_r)
+/Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-msizer.o)
+                              /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reallocr.o) (_malloc_usable_size_r)
+/Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libnosys.a(sbrk.o)
+                              /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o) (_sbrk)
 
 Discarded input sections
 
+ .group         0x00000000        0xc ./Output/main.o
+ .group         0x00000000        0xc ./Output/main.o
  .group         0x00000000        0xc ./Output/main.o
  .group         0x00000000        0xc ./Output/main.o
  .group         0x00000000        0xc ./Output/main.o
@@ -97,8 +131,6 @@ Discarded input sections
  .text          0x00000000        0x0 ./Output/list.o
  .data          0x00000000        0x0 ./Output/list.o
  .bss           0x00000000        0x0 ./Output/list.o
- .text.vListInsertEnd
-                0x00000000       0x16 ./Output/list.o
  .text.vListInsert
                 0x00000000       0x2e ./Output/list.o
  .debug_macro   0x00000000      0xae4 ./Output/list.o
@@ -171,8 +203,6 @@ Discarded input sections
                 0x00000000       0x94 ./Output/tasks.o
  .text.prvTaskIsTaskSuspended
                 0x00000000       0x40 ./Output/tasks.o
- .text.vTaskDelete
-                0x00000000       0xd0 ./Output/tasks.o
  .text.eTaskGetState
                 0x00000000       0x98 ./Output/tasks.o
  .text.uxTaskPriorityGet
@@ -436,9 +466,144 @@ Discarded input sections
  .debug_macro   0x00000000     0x10b7 ./Output/port.o
  .debug_macro   0x00000000       0xc3 ./Output/port.o
  .debug_macro   0x00000000      0x14f ./Output/port.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .group         0x00000000        0xc ./Output/uart.o
+ .text          0x00000000        0x0 ./Output/uart.o
+ .data          0x00000000        0x0 ./Output/uart.o
+ .bss           0x00000000        0x0 ./Output/uart.o
+ .debug_macro   0x00000000      0xae4 ./Output/uart.o
+ .debug_macro   0x00000000       0x22 ./Output/uart.o
+ .debug_macro   0x00000000       0x8e ./Output/uart.o
+ .debug_macro   0x00000000       0x51 ./Output/uart.o
+ .debug_macro   0x00000000      0x103 ./Output/uart.o
+ .debug_macro   0x00000000       0x6a ./Output/uart.o
+ .debug_macro   0x00000000      0x1df ./Output/uart.o
+ .debug_macro   0x00000000       0x2e ./Output/uart.o
+ .debug_macro   0x00000000       0x7b ./Output/uart.o
+ .debug_macro   0x00000000       0x29 ./Output/uart.o
+ .debug_macro   0x00000000       0x3c ./Output/uart.o
+ .debug_macro   0x00000000       0x34 ./Output/uart.o
+ .debug_macro   0x00000000       0x16 ./Output/uart.o
+ .debug_macro   0x00000000      0x370 ./Output/uart.o
+ .debug_macro   0x00000000       0x16 ./Output/uart.o
+ .debug_macro   0x00000000       0x4a ./Output/uart.o
+ .debug_macro   0x00000000       0x34 ./Output/uart.o
+ .debug_macro   0x00000000       0x10 ./Output/uart.o
+ .debug_macro   0x00000000       0x58 ./Output/uart.o
+ .debug_macro   0x00000000      0x1e5 ./Output/uart.o
+ .debug_macro   0x00000000       0x16 ./Output/uart.o
+ .debug_macro   0x00000000       0x16 ./Output/uart.o
+ .debug_macro   0x00000000      0x170 ./Output/uart.o
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-vsnprintf.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-vsnprintf.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-vsnprintf.o)
  .text          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
  .data          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
  .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-impure.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-impure.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-impure.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+ .text.__ssprint_r
+                0x00000000       0xfa /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reallocr.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reallocr.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reallocr.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memmove.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memmove.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memmove.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_init
+                0x00000000        0x2 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_init_recursive
+                0x00000000        0x2 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_close
+                0x00000000        0x2 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_close_recursive
+                0x00000000        0x2 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_acquire
+                0x00000000        0x2 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_try_acquire
+                0x00000000        0x4 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_try_acquire_recursive
+                0x00000000        0x4 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .text.__retarget_lock_release
+                0x00000000        0x2 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .bss.__lock___arc4random_mutex
+                0x00000000        0x1 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .bss.__lock___dd_hash_mutex
+                0x00000000        0x1 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .bss.__lock___tz_mutex
+                0x00000000        0x1 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .bss.__lock___env_recursive_mutex
+                0x00000000        0x1 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .bss.__lock___at_quick_exit_mutex
+                0x00000000        0x1 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .bss.__lock___atexit_recursive_mutex
+                0x00000000        0x1 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .bss.__lock___sfp_recursive_mutex
+                0x00000000        0x1 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reent.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reent.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reent.o)
+ .text._reclaim_reent
+                0x00000000       0xbc /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reent.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memchr.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memchr.o)
+ .ARM.extab     0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memchr.o)
+ .eh_frame      0x00000000       0x50 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memchr.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memcpy-stub.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memcpy-stub.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memcpy-stub.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-freer.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-freer.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-freer.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-msizer.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-msizer.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-msizer.o)
+ .text          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libnosys.a(sbrk.o)
+ .data          0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libnosys.a(sbrk.o)
+ .bss           0x00000000        0x0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libnosys.a(sbrk.o)
 
 Memory Configuration
 
@@ -457,6 +622,7 @@ LOAD ./Output/list.o
 LOAD ./Output/tasks.o
 LOAD ./Output/heap_4.o
 LOAD ./Output/port.o
+LOAD ./Output/uart.o
 START GROUP
 LOAD /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7e-m+dp/hard/libgcc.a
 LOAD /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a
@@ -482,212 +648,359 @@ END GROUP
                 0x00000000                isr_vector
                 0x00000050                        . = ALIGN (0x4)
 
-.text           0x00000050       0x10
+.text           0x00000050       0xfc
  *(.text)
+ .text          0x00000050       0xa0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memchr.o)
+                0x00000050                memchr
  *(.rodata*)
+ .rodata.vTask1.str1.1
+                0x000000f0       0x56 ./Output/main.o
+                                 0x18 (size before relaxing)
  .rodata.main.str1.1
-                0x00000050        0xb ./Output/main.o
-                                  0x6 (size before relaxing)
+                0x00000146        0x6 ./Output/main.o
  .rodata.vTaskStartScheduler.str1.1
-                0x0000005b        0x5 ./Output/tasks.o
- *fill*         0x0000005b        0x1 
+                0x00000146        0x5 ./Output/tasks.o
+ *fill*         0x00000146        0x2 
  .rodata.uxTopUsedPriority
-                0x0000005c        0x4 ./Output/tasks.o
+                0x00000148        0x4 ./Output/tasks.o
+ .rodata._svfprintf_r.str1.1
+                0x0000014c       0x11 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+ .rodata._printf_i.str1.1
+                0x0000014c       0x22 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
  *(.constdata*)
-                0x00000060                        _etext = .
-                0x00000060                        _sidata = .
+                0x0000014c                        _etext = .
+                0x0000014c                        _sidata = .
 
-.glue_7         0x00000060        0x0
- .glue_7        0x00000060        0x0 linker stubs
+.glue_7         0x0000014c        0x0
+ .glue_7        0x0000014c        0x0 linker stubs
 
-.glue_7t        0x00000060        0x0
- .glue_7t       0x00000060        0x0 linker stubs
+.glue_7t        0x0000014c        0x0
+ .glue_7t       0x0000014c        0x0 linker stubs
 
-.vfp11_veneer   0x00000060        0x0
- .vfp11_veneer  0x00000060        0x0 linker stubs
+.vfp11_veneer   0x0000014c        0x0
+ .vfp11_veneer  0x0000014c        0x0 linker stubs
 
-.v4_bx          0x00000060        0x0
- .v4_bx         0x00000060        0x0 linker stubs
+.v4_bx          0x0000014c        0x0
+ .v4_bx         0x0000014c        0x0 linker stubs
 
-.text.vTask1    0x00000060       0x16
- .text.vTask1   0x00000060       0x16 ./Output/main.o
-                0x00000060                vTask1
+.text.vTask1    0x0000014c       0x34
+ .text.vTask1   0x0000014c       0x34 ./Output/main.o
+                0x0000014c                vTask1
 
 .text.startup.main
-                0x00000078       0x24
+                0x00000180       0x2c
  .text.startup.main
-                0x00000078       0x24 ./Output/main.o
-                0x00000078                main
+                0x00000180       0x2c ./Output/main.o
+                0x00000180                main
 
-.iplt           0x0000009c        0x0
- .iplt          0x0000009c        0x0 ./Output/main.o
+.iplt           0x000001ac        0x0
+ .iplt          0x000001ac        0x0 ./Output/main.o
 
 .text.Default_Handler
-                0x0000009c        0x2
+                0x000001ac        0x2
  .text.Default_Handler
-                0x0000009c        0x2 ./Output/startup.o
+                0x000001ac        0x2 ./Output/startup.o
 
 .text.HardFault_Handler
-                0x0000009e        0x2
+                0x000001ae        0x2
  .text.HardFault_Handler
-                0x0000009e        0x2 ./Output/startup.o
+                0x000001ae        0x2 ./Output/startup.o
 
 .text.Reset_Handler
-                0x000000a0       0x3c
+                0x000001b0       0x3c
  .text.Reset_Handler
-                0x000000a0       0x3c ./Output/startup.o
-                0x000000a0                Reset_Handler
+                0x000001b0       0x3c ./Output/startup.o
+                0x000001b0                Reset_Handler
 
 .text.vListInitialise
-                0x000000dc       0x16
+                0x000001ec       0x16
  .text.vListInitialise
-                0x000000dc       0x16 ./Output/list.o
-                0x000000dc                vListInitialise
+                0x000001ec       0x16 ./Output/list.o
+                0x000001ec                vListInitialise
 
 .text.vListInitialiseItem
-                0x000000f2        0x6
+                0x00000202        0x6
  .text.vListInitialiseItem
-                0x000000f2        0x6 ./Output/list.o
-                0x000000f2                vListInitialiseItem
+                0x00000202        0x6 ./Output/list.o
+                0x00000202                vListInitialiseItem
+
+.text.vListInsertEnd
+                0x00000208       0x16
+ .text.vListInsertEnd
+                0x00000208       0x16 ./Output/list.o
+                0x00000208                vListInsertEnd
 
 .text.uxListRemove
-                0x000000f8       0x1e
+                0x0000021e       0x1e
  .text.uxListRemove
-                0x000000f8       0x1e ./Output/list.o
-                0x000000f8                uxListRemove
+                0x0000021e       0x1e ./Output/list.o
+                0x0000021e                uxListRemove
 
 .text.prvResetNextTaskUnblockTime
-                0x00000118       0x24
+                0x0000023c       0x24
  .text.prvResetNextTaskUnblockTime
-                0x00000118       0x24 ./Output/tasks.o
+                0x0000023c       0x24 ./Output/tasks.o
 
 .text.prvCheckTasksWaitingTermination
-                0x0000013c       0x48
+                0x00000260       0x48
  .text.prvCheckTasksWaitingTermination
-                0x0000013c       0x48 ./Output/tasks.o
+                0x00000260       0x48 ./Output/tasks.o
 
 .text.prvIdleTask
-                0x00000184       0x28
+                0x000002a8       0x28
  .text.prvIdleTask
-                0x00000184       0x28 ./Output/tasks.o
+                0x000002a8       0x28 ./Output/tasks.o
 
 .text.xTaskCreate
-                0x000001ac      0x1d0
+                0x000002d0      0x1d0
  .text.xTaskCreate
-                0x000001ac      0x1d0 ./Output/tasks.o
-                0x000001ac                xTaskCreate
+                0x000002d0      0x1d0 ./Output/tasks.o
+                0x000002d0                xTaskCreate
+
+.text.vTaskDelete
+                0x000004a0       0xd0
+ .text.vTaskDelete
+                0x000004a0       0xd0 ./Output/tasks.o
+                0x000004a0                vTaskDelete
 
 .text.vTaskStartScheduler
-                0x0000037c       0x88
+                0x00000570       0x88
  .text.vTaskStartScheduler
-                0x0000037c       0x88 ./Output/tasks.o
-                0x0000037c                vTaskStartScheduler
+                0x00000570       0x88 ./Output/tasks.o
+                0x00000570                vTaskStartScheduler
 
 .text.vTaskSuspendAll
-                0x00000404       0x10
+                0x000005f8       0x10
  .text.vTaskSuspendAll
-                0x00000404       0x10 ./Output/tasks.o
-                0x00000404                vTaskSuspendAll
+                0x000005f8       0x10 ./Output/tasks.o
+                0x000005f8                vTaskSuspendAll
 
 .text.xTaskIncrementTick
-                0x00000414      0x184
+                0x00000608      0x184
  .text.xTaskIncrementTick
-                0x00000414      0x184 ./Output/tasks.o
-                0x00000414                xTaskIncrementTick
+                0x00000608      0x184 ./Output/tasks.o
+                0x00000608                xTaskIncrementTick
 
 .text.xTaskResumeAll
-                0x00000598      0x160
+                0x0000078c      0x160
  .text.xTaskResumeAll
-                0x00000598      0x160 ./Output/tasks.o
-                0x00000598                xTaskResumeAll
+                0x0000078c      0x160 ./Output/tasks.o
+                0x0000078c                xTaskResumeAll
 
 .text.vTaskSwitchContext
-                0x000006f8       0x78
+                0x000008ec       0x78
  .text.vTaskSwitchContext
-                0x000006f8       0x78 ./Output/tasks.o
-                0x000006f8                vTaskSwitchContext
+                0x000008ec       0x78 ./Output/tasks.o
+                0x000008ec                vTaskSwitchContext
 
 .text.pvPortMalloc
-                0x00000770      0x194
+                0x00000964      0x194
  .text.pvPortMalloc
-                0x00000770      0x194 ./Output/heap_4.o
-                0x00000770                pvPortMalloc
+                0x00000964      0x194 ./Output/heap_4.o
+                0x00000964                pvPortMalloc
 
 .text.vPortFree
-                0x00000904       0xfc
+                0x00000af8       0xfc
  .text.vPortFree
-                0x00000904       0xfc ./Output/heap_4.o
-                0x00000904                vPortFree
+                0x00000af8       0xfc ./Output/heap_4.o
+                0x00000af8                vPortFree
 
 .text.vPortSVCHandler
-                0x00000a00       0x20
+                0x00000bf4       0x20
  .text.vPortSVCHandler
-                0x00000a00       0x20 ./Output/port.o
-                0x00000a00                vPortSVCHandler
+                0x00000bf4       0x20 ./Output/port.o
+                0x00000bf4                vPortSVCHandler
 
 .text.prvPortStartFirstTask
-                0x00000a20       0x28
+                0x00000c14       0x28
  .text.prvPortStartFirstTask
-                0x00000a20       0x28 ./Output/port.o
+                0x00000c14       0x28 ./Output/port.o
 
 .text.xPortPendSVHandler
-                0x00000a48       0x60
+                0x00000c3c       0x60
  .text.xPortPendSVHandler
-                0x00000a48       0x60 ./Output/port.o
-                0x00000a48                xPortPendSVHandler
+                0x00000c3c       0x60 ./Output/port.o
+                0x00000c3c                xPortPendSVHandler
 
 .text.vPortEnableVFP
-                0x00000aa8       0x14
+                0x00000c9c       0x14
  .text.vPortEnableVFP
-                0x00000aa8       0x14 ./Output/port.o
+                0x00000c9c       0x14 ./Output/port.o
 
 .text.prvTaskExitError
-                0x00000abc       0x40
+                0x00000cb0       0x40
  .text.prvTaskExitError
-                0x00000abc       0x40 ./Output/port.o
+                0x00000cb0       0x40 ./Output/port.o
 
 .text.pxPortInitialiseStack
-                0x00000afc       0x24
+                0x00000cf0       0x24
  .text.pxPortInitialiseStack
-                0x00000afc       0x24 ./Output/port.o
-                0x00000afc                pxPortInitialiseStack
+                0x00000cf0       0x24 ./Output/port.o
+                0x00000cf0                pxPortInitialiseStack
 
 .text.vPortEnterCritical
-                0x00000b20       0x40
+                0x00000d14       0x40
  .text.vPortEnterCritical
-                0x00000b20       0x40 ./Output/port.o
-                0x00000b20                vPortEnterCritical
+                0x00000d14       0x40 ./Output/port.o
+                0x00000d14                vPortEnterCritical
 
 .text.vPortExitCritical
-                0x00000b60       0x28
+                0x00000d54       0x28
  .text.vPortExitCritical
-                0x00000b60       0x28 ./Output/port.o
-                0x00000b60                vPortExitCritical
+                0x00000d54       0x28 ./Output/port.o
+                0x00000d54                vPortExitCritical
 
 .text.xPortSysTickHandler
-                0x00000b88       0x2c
+                0x00000d7c       0x2c
  .text.xPortSysTickHandler
-                0x00000b88       0x2c ./Output/port.o
-                0x00000b88                xPortSysTickHandler
+                0x00000d7c       0x2c ./Output/port.o
+                0x00000d7c                xPortSysTickHandler
 
 .text.vPortSetupTimerInterrupt
-                0x00000bb4       0x16
+                0x00000da8       0x16
  .text.vPortSetupTimerInterrupt
-                0x00000bb4       0x16 ./Output/port.o
-                0x00000bb4                vPortSetupTimerInterrupt
+                0x00000da8       0x16 ./Output/port.o
+                0x00000da8                vPortSetupTimerInterrupt
 
 .text.xPortStartScheduler
-                0x00000bcc      0x178
+                0x00000dc0      0x178
  .text.xPortStartScheduler
-                0x00000bcc      0x178 ./Output/port.o
-                0x00000bcc                xPortStartScheduler
+                0x00000dc0      0x178 ./Output/port.o
+                0x00000dc0                xPortStartScheduler
 
-.text.memset    0x00000d44       0x10
- .text.memset   0x00000d44       0x10 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
-                0x00000d44                memset
+.text.uart_init
+                0x00000f38       0x10
+ .text.uart_init
+                0x00000f38       0x10 ./Output/uart.o
+                0x00000f38                uart_init
 
-.rel.dyn        0x00000d54        0x0
- .rel.iplt      0x00000d54        0x0 ./Output/main.o
+.text.uart_send_char
+                0x00000f48       0x20
+ .text.uart_send_char
+                0x00000f48       0x20 ./Output/uart.o
+                0x00000f48                uart_send_char
+
+.text.uart_printf
+                0x00000f68       0x30
+ .text.uart_printf
+                0x00000f68       0x30 ./Output/uart.o
+                0x00000f68                uart_printf
+
+.text._vsnprintf_r
+                0x00000f98       0x5c
+ .text._vsnprintf_r
+                0x00000f98       0x5c /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-vsnprintf.o)
+                0x00000f98                _vsnprintf_r
+                0x00000f98                _vsniprintf_r
+
+.text.vsnprintf
+                0x00000ff4       0x1c
+ .text.vsnprintf
+                0x00000ff4       0x1c /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-vsnprintf.o)
+                0x00000ff4                vsnprintf
+                0x00000ff4                vsniprintf
+
+.text.memset    0x00001010       0x10
+ .text.memset   0x00001010       0x10 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
+                0x00001010                memset
+
+.text.__ssputs_r
+                0x00001020       0xb6
+ .text.__ssputs_r
+                0x00001020       0xb6 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+                0x00001020                __ssputs_r
+
+.text._svfprintf_r
+                0x000010d8      0x1f8
+ .text._svfprintf_r
+                0x000010d8      0x1f8 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+                0x000010d8                _svfprintf_r
+                0x000010d8                _svfiprintf_r
+
+.text.sbrk_aligned
+                0x000012d0       0x44
+ .text.sbrk_aligned
+                0x000012d0       0x44 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+
+.text._malloc_r
+                0x00001314      0x100
+ .text._malloc_r
+                0x00001314      0x100 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+                0x00001314                _malloc_r
+
+.text._printf_common
+                0x00001414       0xda
+ .text._printf_common
+                0x00001414       0xda /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
+                0x00001414                _printf_common
+
+.text._printf_i
+                0x000014f0      0x23c
+ .text._printf_i
+                0x000014f0      0x23c /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
+                0x000014f0                _printf_i
+
+.text.__malloc_lock
+                0x0000172c        0xc
+ .text.__malloc_lock
+                0x0000172c        0xc /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
+                0x0000172c                __malloc_lock
+
+.text.__malloc_unlock
+                0x00001738        0xc
+ .text.__malloc_unlock
+                0x00001738        0xc /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
+                0x00001738                __malloc_unlock
+
+.text._realloc_r
+                0x00001744       0x5c
+ .text._realloc_r
+                0x00001744       0x5c /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reallocr.o)
+                0x00001744                _realloc_r
+
+.text.memmove   0x000017a0       0x34
+ .text.memmove  0x000017a0       0x34 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memmove.o)
+                0x000017a0                memmove
+
+.text._sbrk_r   0x000017d4       0x20
+ .text._sbrk_r  0x000017d4       0x20 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o)
+                0x000017d4                _sbrk_r
+
+.text.__retarget_lock_acquire_recursive
+                0x000017f4        0x2
+ .text.__retarget_lock_acquire_recursive
+                0x000017f4        0x2 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+                0x000017f4                __retarget_lock_acquire_recursive
+
+.text.__retarget_lock_release_recursive
+                0x000017f6        0x2
+ .text.__retarget_lock_release_recursive
+                0x000017f6        0x2 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+                0x000017f6                __retarget_lock_release_recursive
+
+.text.memcpy    0x000017f8       0x1c
+ .text.memcpy   0x000017f8       0x1c /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memcpy-stub.o)
+                0x000017f8                memcpy
+
+.text._free_r   0x00001814       0x94
+ .text._free_r  0x00001814       0x94 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-freer.o)
+                0x00001814                _free_r
+
+.text._malloc_usable_size_r
+                0x000018a8       0x10
+ .text._malloc_usable_size_r
+                0x000018a8       0x10 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-msizer.o)
+                0x000018a8                _malloc_usable_size_r
+
+.text._sbrk     0x000018b8       0x1c
+ .text._sbrk    0x000018b8       0x1c /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libnosys.a(sbrk.o)
+                0x000018b8                _sbrk
+
+.rel.dyn        0x000018d4        0x0
+ .rel.iplt      0x000018d4        0x0 ./Output/main.o
+
+.ARM.exidx      0x000018d4        0x8
+ .ARM.exidx     0x000018d4        0x8 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memchr.o)
 
 .data           0x20400000        0x0
                 0x20400000                        . = ALIGN (0x8)
@@ -705,12 +1018,25 @@ END GROUP
  .data.uxCriticalNesting
                 0x20400000        0x4 ./Output/port.o
 
+.data._impure_ptr
+                0x20400004        0x4
+ .data._impure_ptr
+                0x20400004        0x4 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-impure.o)
+                0x20400004                _impure_ptr
+
+.data._impure_data
+                0x20400008       0x4c
+ .data._impure_data
+                0x20400008       0x4c /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-impure.o)
+                0x20400008                _impure_data
+
 .bss            0x20440000        0x0
                 0x20440000                        . = ALIGN (0x8)
                 0x20440000                        _bss = .
                 0x20440000                        _sbss = .
  *(.bss)
                 0x20440000                        _ebss = .
+                0x20440000                        PROVIDE (end = .)
 
 .bss.uxSchedulerSuspended
                 0x20440000        0x4
@@ -857,6 +1183,33 @@ END GROUP
  .bss.ucMaxSysCallPriority
                 0x20448160        0x1 ./Output/port.o
 
+.bss.__malloc_sbrk_start
+                0x20448164        0x4
+ .bss.__malloc_sbrk_start
+                0x20448164        0x4 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+                0x20448164                __malloc_sbrk_start
+
+.bss.__malloc_free_list
+                0x20448168        0x4
+ .bss.__malloc_free_list
+                0x20448168        0x4 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+                0x20448168                __malloc_free_list
+
+.bss.__lock___malloc_recursive_mutex
+                0x2044816c        0x1
+ .bss.__lock___malloc_recursive_mutex
+                0x2044816c        0x1 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+                0x2044816c                __lock___malloc_recursive_mutex
+
+.bss.errno      0x20448170        0x4
+ .bss.errno     0x20448170        0x4 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reent.o)
+                0x20448170                errno
+
+.bss.heap_end.0
+                0x20448174        0x4
+ .bss.heap_end.0
+                0x20448174        0x4 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libnosys.a(sbrk.o)
+
 .heap           0x20480000     0x8000
                 0x20480000                        . = ALIGN (0x8)
                 [!provide]                        PROVIDE (_heap_bottom = .)
@@ -876,23 +1229,42 @@ END GROUP
 OUTPUT(./Output/demo.elf elf32-littlearm)
 LOAD linker stubs
 
-.debug_info     0x00000000     0x4c25
- .debug_info    0x00000000      0x1df ./Output/main.o
- .debug_info    0x000001df      0x17e ./Output/startup.o
- .debug_info    0x0000035d      0x2be ./Output/list.o
- .debug_info    0x0000061b     0x388b ./Output/tasks.o
- .debug_info    0x00003ea6      0x759 ./Output/heap_4.o
- .debug_info    0x000045ff      0x626 ./Output/port.o
+.debug_info     0x00000000     0x4ebf
+ .debug_info    0x00000000      0x26c ./Output/main.o
+ .debug_info    0x0000026c      0x17e ./Output/startup.o
+ .debug_info    0x000003ea      0x2be ./Output/list.o
+ .debug_info    0x000006a8     0x388b ./Output/tasks.o
+ .debug_info    0x00003f33      0x759 ./Output/heap_4.o
+ .debug_info    0x0000468c      0x626 ./Output/port.o
+ .debug_info    0x00004cb2      0x20d ./Output/uart.o
 
-.debug_abbrev   0x00000000      0xdcf
- .debug_abbrev  0x00000000       0xfa ./Output/main.o
- .debug_abbrev  0x000000fa      0x105 ./Output/startup.o
- .debug_abbrev  0x000001ff      0x105 ./Output/list.o
- .debug_abbrev  0x00000304      0x4f4 ./Output/tasks.o
- .debug_abbrev  0x000007f8      0x33e ./Output/heap_4.o
- .debug_abbrev  0x00000b36      0x299 ./Output/port.o
+.debug_abbrev   0x00000000      0xf70
+ .debug_abbrev  0x00000000      0x13a ./Output/main.o
+ .debug_abbrev  0x0000013a      0x105 ./Output/startup.o
+ .debug_abbrev  0x0000023f      0x105 ./Output/list.o
+ .debug_abbrev  0x00000344      0x4f4 ./Output/tasks.o
+ .debug_abbrev  0x00000838      0x33e ./Output/heap_4.o
+ .debug_abbrev  0x00000b76      0x299 ./Output/port.o
+ .debug_abbrev  0x00000e0f      0x161 ./Output/uart.o
 
-.debug_aranges  0x00000000      0x368
+.debug_loclists
+                0x00000000     0x211b
+ .debug_loclists
+                0x00000000       0x29 ./Output/main.o
+ .debug_loclists
+                0x00000029       0x6b ./Output/startup.o
+ .debug_loclists
+                0x00000094       0x77 ./Output/list.o
+ .debug_loclists
+                0x0000010b     0x1b95 ./Output/tasks.o
+ .debug_loclists
+                0x00001ca0      0x3a6 ./Output/heap_4.o
+ .debug_loclists
+                0x00002046       0xa3 ./Output/port.o
+ .debug_loclists
+                0x000020e9       0x32 ./Output/uart.o
+
+.debug_aranges  0x00000000      0x398
  .debug_aranges
                 0x00000000       0x28 ./Output/main.o
  .debug_aranges
@@ -905,9 +1277,11 @@ LOAD linker stubs
                 0x00000288       0x60 ./Output/heap_4.o
  .debug_aranges
                 0x000002e8       0x80 ./Output/port.o
+ .debug_aranges
+                0x00000368       0x30 ./Output/uart.o
 
 .debug_rnglists
-                0x00000000      0x434
+                0x00000000      0x45f
  .debug_rnglists
                 0x00000000       0x19 ./Output/main.o
  .debug_rnglists
@@ -920,78 +1294,88 @@ LOAD linker stubs
                 0x00000366       0x52 ./Output/heap_4.o
  .debug_rnglists
                 0x000003b8       0x7c ./Output/port.o
+ .debug_rnglists
+                0x00000434       0x2b ./Output/uart.o
 
-.debug_macro    0x00000000     0x3f9a
- .debug_macro   0x00000000      0x1ae ./Output/main.o
- .debug_macro   0x000001ae      0xae4 ./Output/main.o
- .debug_macro   0x00000c92      0x190 ./Output/main.o
- .debug_macro   0x00000e22       0x22 ./Output/main.o
- .debug_macro   0x00000e44       0x8e ./Output/main.o
- .debug_macro   0x00000ed2       0x51 ./Output/main.o
- .debug_macro   0x00000f23      0x103 ./Output/main.o
- .debug_macro   0x00001026       0x6a ./Output/main.o
- .debug_macro   0x00001090      0x1df ./Output/main.o
- .debug_macro   0x0000126f       0x16 ./Output/main.o
- .debug_macro   0x00001285      0x137 ./Output/main.o
- .debug_macro   0x000013bc       0x28 ./Output/main.o
- .debug_macro   0x000013e4      0x182 ./Output/main.o
- .debug_macro   0x00001566       0xd2 ./Output/main.o
- .debug_macro   0x00001638       0x3a ./Output/main.o
- .debug_macro   0x00001672       0x1f ./Output/main.o
- .debug_macro   0x00001691       0x12 ./Output/main.o
- .debug_macro   0x000016a3     0x10b7 ./Output/main.o
- .debug_macro   0x0000275a       0xc3 ./Output/main.o
- .debug_macro   0x0000281d      0x14f ./Output/main.o
- .debug_macro   0x0000296c       0x7b ./Output/main.o
- .debug_macro   0x000029e7       0x29 ./Output/main.o
- .debug_macro   0x00002a10       0x3c ./Output/main.o
- .debug_macro   0x00002a4c       0x34 ./Output/main.o
- .debug_macro   0x00002a80       0x16 ./Output/main.o
- .debug_macro   0x00002a96       0x3c ./Output/main.o
- .debug_macro   0x00002ad2      0x370 ./Output/main.o
- .debug_macro   0x00002e42       0x10 ./Output/main.o
- .debug_macro   0x00002e52       0x16 ./Output/main.o
- .debug_macro   0x00002e68       0x4a ./Output/main.o
- .debug_macro   0x00002eb2       0x34 ./Output/main.o
- .debug_macro   0x00002ee6       0x10 ./Output/main.o
- .debug_macro   0x00002ef6       0x58 ./Output/main.o
- .debug_macro   0x00002f4e      0x1e5 ./Output/main.o
- .debug_macro   0x00003133       0x16 ./Output/main.o
- .debug_macro   0x00003149       0x16 ./Output/main.o
- .debug_macro   0x0000315f      0x170 ./Output/main.o
- .debug_macro   0x000032cf       0x63 ./Output/startup.o
- .debug_macro   0x00003332      0x193 ./Output/list.o
- .debug_macro   0x000034c5       0x75 ./Output/list.o
- .debug_macro   0x0000353a       0x94 ./Output/list.o
- .debug_macro   0x000035ce       0x16 ./Output/list.o
- .debug_macro   0x000035e4      0x11c ./Output/list.o
- .debug_macro   0x00003700       0x9b ./Output/list.o
- .debug_macro   0x0000379b       0x57 ./Output/list.o
- .debug_macro   0x000037f2       0x16 ./Output/list.o
- .debug_macro   0x00003808       0x29 ./Output/list.o
- .debug_macro   0x00003831      0x2b2 ./Output/tasks.o
- .debug_macro   0x00003ae3       0x16 ./Output/tasks.o
- .debug_macro   0x00003af9       0x98 ./Output/tasks.o
- .debug_macro   0x00003b91       0x17 ./Output/tasks.o
- .debug_macro   0x00003ba8      0x223 ./Output/heap_4.o
- .debug_macro   0x00003dcb      0x1cf ./Output/port.o
+.debug_macro    0x00000000     0x436e
+ .debug_macro   0x00000000      0x1c6 ./Output/main.o
+ .debug_macro   0x000001c6      0xae4 ./Output/main.o
+ .debug_macro   0x00000caa      0x190 ./Output/main.o
+ .debug_macro   0x00000e3a       0x22 ./Output/main.o
+ .debug_macro   0x00000e5c       0x8e ./Output/main.o
+ .debug_macro   0x00000eea       0x51 ./Output/main.o
+ .debug_macro   0x00000f3b      0x103 ./Output/main.o
+ .debug_macro   0x0000103e       0x6a ./Output/main.o
+ .debug_macro   0x000010a8      0x1df ./Output/main.o
+ .debug_macro   0x00001287       0x16 ./Output/main.o
+ .debug_macro   0x0000129d      0x137 ./Output/main.o
+ .debug_macro   0x000013d4       0x28 ./Output/main.o
+ .debug_macro   0x000013fc      0x182 ./Output/main.o
+ .debug_macro   0x0000157e       0xd2 ./Output/main.o
+ .debug_macro   0x00001650       0x3a ./Output/main.o
+ .debug_macro   0x0000168a       0x1f ./Output/main.o
+ .debug_macro   0x000016a9       0x12 ./Output/main.o
+ .debug_macro   0x000016bb     0x10b7 ./Output/main.o
+ .debug_macro   0x00002772       0xc3 ./Output/main.o
+ .debug_macro   0x00002835      0x14f ./Output/main.o
+ .debug_macro   0x00002984       0x7b ./Output/main.o
+ .debug_macro   0x000029ff       0x29 ./Output/main.o
+ .debug_macro   0x00002a28       0x3c ./Output/main.o
+ .debug_macro   0x00002a64       0x34 ./Output/main.o
+ .debug_macro   0x00002a98       0x16 ./Output/main.o
+ .debug_macro   0x00002aae       0x3c ./Output/main.o
+ .debug_macro   0x00002aea      0x370 ./Output/main.o
+ .debug_macro   0x00002e5a       0x10 ./Output/main.o
+ .debug_macro   0x00002e6a       0x16 ./Output/main.o
+ .debug_macro   0x00002e80       0x4a ./Output/main.o
+ .debug_macro   0x00002eca       0x34 ./Output/main.o
+ .debug_macro   0x00002efe       0x10 ./Output/main.o
+ .debug_macro   0x00002f0e       0x58 ./Output/main.o
+ .debug_macro   0x00002f66      0x1e5 ./Output/main.o
+ .debug_macro   0x0000314b       0x16 ./Output/main.o
+ .debug_macro   0x00003161       0x16 ./Output/main.o
+ .debug_macro   0x00003177      0x170 ./Output/main.o
+ .debug_macro   0x000032e7       0x4c ./Output/main.o
+ .debug_macro   0x00003333       0x2e ./Output/main.o
+ .debug_macro   0x00003361       0x63 ./Output/startup.o
+ .debug_macro   0x000033c4      0x193 ./Output/list.o
+ .debug_macro   0x00003557       0x75 ./Output/list.o
+ .debug_macro   0x000035cc       0x94 ./Output/list.o
+ .debug_macro   0x00003660       0x16 ./Output/list.o
+ .debug_macro   0x00003676      0x11c ./Output/list.o
+ .debug_macro   0x00003792       0x9b ./Output/list.o
+ .debug_macro   0x0000382d       0x57 ./Output/list.o
+ .debug_macro   0x00003884       0x16 ./Output/list.o
+ .debug_macro   0x0000389a       0x29 ./Output/list.o
+ .debug_macro   0x000038c3      0x2b2 ./Output/tasks.o
+ .debug_macro   0x00003b75       0x16 ./Output/tasks.o
+ .debug_macro   0x00003b8b       0x98 ./Output/tasks.o
+ .debug_macro   0x00003c23       0x17 ./Output/tasks.o
+ .debug_macro   0x00003c3a      0x223 ./Output/heap_4.o
+ .debug_macro   0x00003e5d      0x1cf ./Output/port.o
+ .debug_macro   0x0000402c      0x13a ./Output/uart.o
+ .debug_macro   0x00004166       0x58 ./Output/uart.o
+ .debug_macro   0x000041be       0x9e ./Output/uart.o
+ .debug_macro   0x0000425c      0x112 ./Output/uart.o
 
-.debug_line     0x00000000     0x50ec
- .debug_line    0x00000000      0x36f ./Output/main.o
- .debug_line    0x0000036f      0x252 ./Output/startup.o
- .debug_line    0x000005c1      0x50f ./Output/list.o
- .debug_line    0x00000ad0     0x33f3 ./Output/tasks.o
- .debug_line    0x00003ec3      0xa31 ./Output/heap_4.o
- .debug_line    0x000048f4      0x7f8 ./Output/port.o
+.debug_line     0x00000000     0x5474
+ .debug_line    0x00000000      0x389 ./Output/main.o
+ .debug_line    0x00000389      0x252 ./Output/startup.o
+ .debug_line    0x000005db      0x50f ./Output/list.o
+ .debug_line    0x00000aea     0x33f3 ./Output/tasks.o
+ .debug_line    0x00003edd      0xa31 ./Output/heap_4.o
+ .debug_line    0x0000490e      0x7f8 ./Output/port.o
+ .debug_line    0x00005106      0x36e ./Output/uart.o
 
-.debug_str      0x00000000    0x150ac
- .debug_str     0x00000000    0x150ac ./Output/main.o
-                              0x11db1 (size before relaxing)
- .debug_str     0x000150ac     0x3e2e ./Output/startup.o
- .debug_str     0x000150ac    0x10435 ./Output/list.o
- .debug_str     0x000150ac    0x13bdc ./Output/tasks.o
- .debug_str     0x000150ac    0x11f88 ./Output/heap_4.o
- .debug_str     0x000150ac     0xf4f5 ./Output/port.o
+.debug_str      0x00000000    0x152df
+ .debug_str     0x00000000    0x152df ./Output/main.o
+                              0x11fce (size before relaxing)
+ .debug_str     0x000152df     0x3e2e ./Output/startup.o
+ .debug_str     0x000152df    0x10435 ./Output/list.o
+ .debug_str     0x000152df    0x13bdc ./Output/tasks.o
+ .debug_str     0x000152df    0x11f88 ./Output/heap_4.o
+ .debug_str     0x000152df     0xf4f5 ./Output/port.o
+ .debug_str     0x000152df     0x75b0 ./Output/uart.o
 
 .comment        0x00000000       0x45
  .comment       0x00000000       0x45 ./Output/main.o
@@ -1001,9 +1385,10 @@ LOAD linker stubs
  .comment       0x00000045       0x46 ./Output/tasks.o
  .comment       0x00000045       0x46 ./Output/heap_4.o
  .comment       0x00000045       0x46 ./Output/port.o
+ .comment       0x00000045       0x46 ./Output/uart.o
 
 .ARM.attributes
-                0x00000000       0x32
+                0x00000000       0x30
  .ARM.attributes
                 0x00000000       0x32 ./Output/main.o
  .ARM.attributes
@@ -1017,26 +1402,67 @@ LOAD linker stubs
  .ARM.attributes
                 0x000000fa       0x32 ./Output/port.o
  .ARM.attributes
-                0x0000012c       0x32 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
+                0x0000012c       0x32 ./Output/uart.o
+ .ARM.attributes
+                0x0000015e       0x32 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-vsnprintf.o)
+ .ARM.attributes
+                0x00000190       0x32 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
+ .ARM.attributes
+                0x000001c2       0x32 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-impure.o)
+ .ARM.attributes
+                0x000001f4       0x32 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+ .ARM.attributes
+                0x00000226       0x32 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+ .ARM.attributes
+                0x00000258       0x32 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
+ .ARM.attributes
+                0x0000028a       0x32 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
+ .ARM.attributes
+                0x000002bc       0x32 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reallocr.o)
+ .ARM.attributes
+                0x000002ee       0x32 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memmove.o)
+ .ARM.attributes
+                0x00000320       0x32 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o)
+ .ARM.attributes
+                0x00000352       0x32 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .ARM.attributes
+                0x00000384       0x32 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reent.o)
+ .ARM.attributes
+                0x000003b6       0x1c /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memchr.o)
+ .ARM.attributes
+                0x000003d2       0x32 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memcpy-stub.o)
+ .ARM.attributes
+                0x00000404       0x32 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-freer.o)
+ .ARM.attributes
+                0x00000436       0x32 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-msizer.o)
+ .ARM.attributes
+                0x00000468       0x32 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libnosys.a(sbrk.o)
 
-.debug_frame    0x00000000      0x938
- .debug_frame   0x00000000       0x38 ./Output/main.o
- .debug_frame   0x00000038       0x40 ./Output/startup.o
- .debug_frame   0x00000078       0x6c ./Output/list.o
- .debug_frame   0x000000e4      0x640 ./Output/tasks.o
- .debug_frame   0x00000724       0xf4 ./Output/heap_4.o
- .debug_frame   0x00000818      0x100 ./Output/port.o
- .debug_frame   0x00000918       0x20 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
+.debug_frame    0x00000000      0xd80
+ .debug_frame   0x00000000       0x44 ./Output/main.o
+ .debug_frame   0x00000044       0x40 ./Output/startup.o
+ .debug_frame   0x00000084       0x6c ./Output/list.o
+ .debug_frame   0x000000f0      0x640 ./Output/tasks.o
+ .debug_frame   0x00000730       0xf4 ./Output/heap_4.o
+ .debug_frame   0x00000824      0x100 ./Output/port.o
+ .debug_frame   0x00000924       0x68 ./Output/uart.o
+ .debug_frame   0x0000098c       0x4c /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-vsnprintf.o)
+ .debug_frame   0x000009d8       0x20 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
+ .debug_frame   0x000009f8       0x90 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-svfprintf.o)
+ .debug_frame   0x00000a88       0x50 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+ .debug_frame   0x00000ad8       0x60 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-nano-vfprintf_i.o)
+ .debug_frame   0x00000b38       0x30 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
+ .debug_frame   0x00000b68       0x3c /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reallocr.o)
+ .debug_frame   0x00000ba4       0x28 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memmove.o)
+ .debug_frame   0x00000bcc       0x2c /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o)
+ .debug_frame   0x00000bf8       0xb0 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .debug_frame   0x00000ca8       0x38 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reent.o)
+ .debug_frame   0x00000ce0       0x28 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memcpy-stub.o)
+ .debug_frame   0x00000d08       0x38 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-freer.o)
+ .debug_frame   0x00000d40       0x20 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-msizer.o)
+ .debug_frame   0x00000d60       0x20 /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libnosys.a(sbrk.o)
 
-.debug_loclists
-                0x00000000     0x20c0
- .debug_loclists
-                0x00000000       0x6b ./Output/startup.o
- .debug_loclists
-                0x0000006b       0x77 ./Output/list.o
- .debug_loclists
-                0x000000e2     0x1b95 ./Output/tasks.o
- .debug_loclists
-                0x00001c77      0x3a6 ./Output/heap_4.o
- .debug_loclists
-                0x0000201d       0xa3 ./Output/port.o
+.debug_line_str
+                0x00000000       0xea
+ .debug_line_str
+                0x00000000       0xea /Applications/ArmGNUToolchain/13.3.rel1/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memchr.o)

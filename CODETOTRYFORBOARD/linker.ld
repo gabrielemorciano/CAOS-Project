@@ -53,6 +53,7 @@ SECTIONS
         _sbss = .;            /* La variabile _sbss rappresenta l'inizio della sezione bss iniziali */
         *(.bss)               /* Include tutte le sezioni .bss (variabili non inizializzate) */
         _ebss = .;            /* La variabile _ebss rappresenta la fine della sezione .bss */
+        PROVIDE(end = .);     /* La variabile end viene utilizzata per indicare la fine della sezione .bss */
     } > SRAM1                 /* La sezione viene messa in SRAM1 */
 
     /* Heap Section */
