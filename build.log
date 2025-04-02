@@ -1,0 +1,43 @@
+changing dir to build for /Library/Developer/CommandLineTools/usr/bin/make ""...
+/opt/homebrew/bin/ninja -v   -j1 -d keepdepfile all | cat
+[1/2186] /Users/chri/Desktop/group23/build/pyvenv/bin/meson --internal exe --capture qemu-version.h -- /Users/chri/Desktop/group23/scripts/qemu-version.sh /Users/chri/Desktop/group23 '' 9.1.90
+[2/2186] cc -Ilibqemuutil.a.p -I. -I.. -Iqapi -Itrace -Iui -Iui/shader -I/opt/homebrew/Cellar/glib/2.82.4/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX14.sdk/usr/include/ffi -I/opt/homebrew/Cellar/glib/2.82.4/include/glib-2.0 -I/opt/homebrew/Cellar/glib/2.82.4/lib/glib-2.0/include -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/Cellar/pcre2/10.44/include -I/opt/homebrew/Cellar/glib/2.82.4/include/gio-unix-2.0 -I/opt/homebrew/Cellar/gnutls/3.8.4/include -I/opt/homebrew/Cellar/nettle/3.10.1/include -I/opt/homebrew/Cellar/libtasn1/4.20.0/include -I/opt/homebrew/Cellar/libidn2/2.3.7/include -I/opt/homebrew/Cellar/p11-kit/0.25.5/include/p11-kit-1 -fdiagnostics-color=auto -Wall -Winvalid-pch -std=gnu11 -O2 -g -fstack-protector-strong -Wempty-body -Wendif-labels -Wexpansion-to-defined -Wformat-security -Wformat-y2k -Wignored-qualifiers -Winit-self -Wmissing-format-attribute -Wmissing-prototypes -Wnested-externs -Wold-style-definition -Wredundant-decls -Wstrict-prototypes -Wtype-limits -Wundef -Wvla -Wwrite-strings -Wno-gnu-variable-sized-type-not-at-end -Wno-initializer-overrides -Wno-missing-include-dirs -Wno-psabi -Wno-shift-negative-value -Wno-string-plus-int -Wno-tautological-type-limit-compare -Wno-typedef-redefinition -iquote . -iquote /Users/chri/Desktop/group23 -iquote /Users/chri/Desktop/group23/include -iquote /Users/chri/Desktop/group23/host/include/aarch64 -iquote /Users/chri/Desktop/group23/host/include/generic -iquote /Users/chri/Desktop/group23/tcg/aarch64 -D_GNU_SOURCE -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -fno-strict-aliasing -fno-common -fwrapv -fno-pie -ftrivial-auto-var-init=zero -fzero-call-used-regs=used-gpr -MD -MQ libqemuutil.a.p/util_dbus.c.o -MF libqemuutil.a.p/util_dbus.c.o.d -o libqemuutil.a.p/util_dbus.c.o -c ../util/dbus.c
+FAILED: libqemuutil.a.p/util_dbus.c.o 
+cc -Ilibqemuutil.a.p -I. -I.. -Iqapi -Itrace -Iui -Iui/shader -I/opt/homebrew/Cellar/glib/2.82.4/include -I/Library/Developer/CommandLineTools/SDKs/MacOSX14.sdk/usr/include/ffi -I/opt/homebrew/Cellar/glib/2.82.4/include/glib-2.0 -I/opt/homebrew/Cellar/glib/2.82.4/lib/glib-2.0/include -I/opt/homebrew/opt/gettext/include -I/opt/homebrew/Cellar/pcre2/10.44/include -I/opt/homebrew/Cellar/glib/2.82.4/include/gio-unix-2.0 -I/opt/homebrew/Cellar/gnutls/3.8.4/include -I/opt/homebrew/Cellar/nettle/3.10.1/include -I/opt/homebrew/Cellar/libtasn1/4.20.0/include -I/opt/homebrew/Cellar/libidn2/2.3.7/include -I/opt/homebrew/Cellar/p11-kit/0.25.5/include/p11-kit-1 -fdiagnostics-color=auto -Wall -Winvalid-pch -std=gnu11 -O2 -g -fstack-protector-strong -Wempty-body -Wendif-labels -Wexpansion-to-defined -Wformat-security -Wformat-y2k -Wignored-qualifiers -Winit-self -Wmissing-format-attribute -Wmissing-prototypes -Wnested-externs -Wold-style-definition -Wredundant-decls -Wstrict-prototypes -Wtype-limits -Wundef -Wvla -Wwrite-strings -Wno-gnu-variable-sized-type-not-at-end -Wno-initializer-overrides -Wno-missing-include-dirs -Wno-psabi -Wno-shift-negative-value -Wno-string-plus-int -Wno-tautological-type-limit-compare -Wno-typedef-redefinition -iquote . -iquote /Users/chri/Desktop/group23 -iquote /Users/chri/Desktop/group23/include -iquote /Users/chri/Desktop/group23/host/include/aarch64 -iquote /Users/chri/Desktop/group23/host/include/generic -iquote /Users/chri/Desktop/group23/tcg/aarch64 -D_GNU_SOURCE -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -fno-strict-aliasing -fno-common -fwrapv -fno-pie -ftrivial-auto-var-init=zero -fzero-call-used-regs=used-gpr -MD -MQ libqemuutil.a.p/util_dbus.c.o -MF libqemuutil.a.p/util_dbus.c.o.d -o libqemuutil.a.p/util_dbus.c.o -c ../util/dbus.c
+In file included from ../util/dbus.c:11:
+In file included from /Users/chri/Desktop/group23/include/qemu/dbus.h:16:
+/Users/chri/Desktop/group23/include/chardev/char.h:97:44: error: unknown type name 'ChardevCommon'
+void qemu_chr_parse_common(QemuOpts *opts, ChardevCommon *backend);
+                                           ^
+/Users/chri/Desktop/group23/include/chardev/char.h:106:1: error: unknown type name 'ChardevBackend'; did you mean 'CharBackend'?
+ChardevBackend *qemu_chr_parse_opts(QemuOpts *opts,
+^~~~~~~~~~~~~~
+CharBackend
+/Users/chri/Desktop/group23/include/chardev/char.h:18:28: note: 'CharBackend' declared here
+typedef struct CharBackend CharBackend;
+                           ^
+/Users/chri/Desktop/group23/include/chardev/char.h:260:35: error: unknown type name 'ChardevBackend'; did you mean 'CharBackend'?
+    void (*parse)(QemuOpts *opts, ChardevBackend *backend, Error **errp);
+                                  ^~~~~~~~~~~~~~
+                                  CharBackend
+/Users/chri/Desktop/group23/include/chardev/char.h:18:28: note: 'CharBackend' declared here
+typedef struct CharBackend CharBackend;
+                           ^
+/Users/chri/Desktop/group23/include/chardev/char.h:263:32: error: unknown type name 'ChardevBackend'; did you mean 'CharBackend'?
+    void (*open)(Chardev *chr, ChardevBackend *backend,
+                               ^~~~~~~~~~~~~~
+                               CharBackend
+/Users/chri/Desktop/group23/include/chardev/char.h:18:28: note: 'CharBackend' declared here
+typedef struct CharBackend CharBackend;
+                           ^
+/Users/chri/Desktop/group23/include/chardev/char.h:313:27: error: unknown type name 'ChardevBackend'; did you mean 'CharBackend'?
+                          ChardevBackend *backend, GMainContext *context,
+                          ^~~~~~~~~~~~~~
+                          CharBackend
+/Users/chri/Desktop/group23/include/chardev/char.h:18:28: note: 'CharBackend' declared here
+typedef struct CharBackend CharBackend;
+                           ^
+5 errors generated.
+ninja: build stopped: subcommand failed.
+make[1]: *** [run-ninja] Error 1
+make: *** [build] Error 2

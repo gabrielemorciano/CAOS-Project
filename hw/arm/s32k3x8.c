@@ -1,5 +1,5 @@
 #include "hw/arm/s32k3x8.h"
-//#include "hw/char/s32k3x8_lpuart.h"
+#include "hw/char/s32k3x8_lpuart.h"
 
 /* Initialize the auxiliary RAM region @mr and map it into
  * the memory map at @base.
@@ -32,6 +32,7 @@ static void make_ram(MemoryRegion *mr, const char *name,
     *     MemoryRegion *subregion: Pointer to the subregion to add.
     */
     memory_region_add_subregion(get_system_memory(), base, mr);
+    
 }
 
 static void s32k3x8_common_init(MachineState *machine)          // Initializes and instantiates the machine board
@@ -123,15 +124,10 @@ static void s32k3x8_common_init(MachineState *machine)          // Initializes a
     *     mem_size: The maximum size of the image to load.
     */
     armv7m_load_kernel(ARM_CPU(first_cpu), machine->kernel_filename, 0, FLASH_SIZE);
-   
-    // Add LPUART0 device
-    // DeviceState *lpuart = qdev_new(TYPE_S32K3X8_LPUART);
+    S32K3X8MachineState *s = S32K3X8_MACHINE(machine);
+    s->uart = sysbus_create_simple(TYPE_S32K3X8EVB_UART, 0x40328000 , NULL);
 
-    // // Attach the UART to QEMU serial (fixing the Chardev issue)
-    // qdev_connect_gpio_out(lpuart, 0, qemu_allocate_irq());
-    // // Map LPUART to the correct address space
-    // sysbus_realize_and_unref(SYS_BUS_DEVICE(lpuart), &error_fatal);
-    // sysbus_mmio_map(SYS_BUS_DEVICE(lpuart), 0, 0x40328000); // LPUART0 base address
+    qdev_init_gpio_out(DEVICE(s->uart), &s->irq, 1);
 }
 
 static void s32k3x8_class_init(ObjectClass *oc, void *data)    // Initializes the class (called once during class configuration)
