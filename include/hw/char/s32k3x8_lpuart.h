@@ -36,5 +36,7 @@ uint64_t s32k3x8evb_uart_read(void *opaque, hwaddr addr, unsigned size);
 void s32k3x8evb_uart_write(void *opaque, hwaddr addr, uint64_t val, unsigned size); 
 void s32k3x8evb_uart_class_init(ObjectClass *klass, void *data);
 void s32k3x8evb_uart_realize(DeviceState *dev, Error **errp);
+void uart_send_dma(uint8_t *data, uint16_t length);
+void uart_receive_dma(uint8_t *buffer, uint16_t length);
 
 #endif 

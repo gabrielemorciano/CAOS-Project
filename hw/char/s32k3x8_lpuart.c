@@ -126,5 +126,3 @@ static void s32k3x8evb_uart_register_types(void) {
 }
 
 type_init(s32k3x8evb_uart_register_types);
-
- 

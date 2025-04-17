@@ -32,6 +32,7 @@ struct S32K3X8MachineState {
     MemoryRegion flash;
     Clock *sysclk;
     SysBusDevice *uart;  // Add UART device
+    SysBusDevice *dma; //DMA controller
     qemu_irq irq;        // Add IRQ line
 };
 

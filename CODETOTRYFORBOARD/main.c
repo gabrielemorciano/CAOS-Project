@@ -2,7 +2,7 @@
 #include "task.h"
 #include <stdio.h>
 #include "uart.h"
-
+#include "dma.h"
 #define mainTASK_PRIORITY ( tskIDLE_PRIORITY + 2)
 
 
@@ -10,15 +10,14 @@ void vTask1(void *pvParameters) {
     (void) pvParameters;
     uart_printf("ciao\n");
     uart_printf("Task1 suca gabri\n");
-    __asm__ volatile(
-        "mov r0, #0          \n"  // Inizializza R0 a 0
-        "mov r1, #2          \n"  // Inizializza R1 a 0
-        "loop_start:         \n"  // Etichetta interna
-        "add r0, r0, #1      \n"  // Incrementa R0
-        "sub r1, r1, #1      \n"  // Decrementa R1
-        "cmp r0, #2         \n"  // Confronta con 10
-        "blt loop_start      \n"  // Se R0 < 10, torna a loop_start
-    );
+
+    dma_test_transfer();
+    
+    // Check DMA transfer (printing destination buffer)
+    uart_printf("DMA transfer complete. Checking dst_buffer:\n");
+    for (int i = 0; i < 4; i++) {
+        uart_printf("dst_buffer[%d] = %d\n", i, dst_buffer[i]);
+    }
     
     vTaskDelete(NULL);  // Quando esce dal loop assembly, blocca il task
 }
