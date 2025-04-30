@@ -5,6 +5,8 @@
 #include "dma.h"
 #define mainTASK_PRIORITY ( tskIDLE_PRIORITY + 2)
 
+uint32_t src_buffer[8] = { 1, 2, 3, 4 , 5, 6, 7, 8 };
+uint32_t dst_buffer[8] = { 0 };
 
 void vTask1(void *pvParameters) {
     (void) pvParameters;
@@ -15,7 +17,7 @@ void vTask1(void *pvParameters) {
     
     // Check DMA transfer (printing destination buffer)
     uart_printf("DMA transfer complete. Checking dst_buffer:\n");
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 8; i++) {
         uart_printf("dst_buffer[%d] = %d\n", i, dst_buffer[i]);
     }
     
