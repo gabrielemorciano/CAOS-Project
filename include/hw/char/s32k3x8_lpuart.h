@@ -25,7 +25,7 @@ typedef struct S32K3X8EVBUartState {
     uint32_t data;
     FILE *output;
     qemu_irq irq; // Add interrupt line
-    bool interrupt_enabled;  
+    bool interrupt_enabled; 
 } S32K3X8EVBUartState;
 
 #define TYPE_S32K3X8EVB_UART "s32k3x8evb_uart"

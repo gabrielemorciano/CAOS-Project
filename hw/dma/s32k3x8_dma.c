@@ -1,88 +1,104 @@
 #include "qemu/osdep.h"
 #include "hw/dma/s32k3x8_dma.h"
 
-
 static void edma_transfer(S32K3EDMAState *s, int ch)
 {
     EDMATCD *tcd = &s->tcd[ch];
+    uint32_t src = tcd->SADDR;
+    uint32_t dst = tcd->DADDR;
 
-    for (int i = 0; i < tcd->CITER; i++) {
+    for (int i = 0; i < tcd->BITER; i++) {
         for (int j = 0; j < tcd->NBYTES; j += 4) {
-            uint32_t data;
-            cpu_physical_memory_read(tcd->SADDR + j, &data, 4);
-            cpu_physical_memory_write(tcd->DADDR + j, &data, 4);
+            uint32_t data = 0;
+            cpu_physical_memory_read(src + j, &data, 4);
+            cpu_physical_memory_write(dst + j, &data, 4);
         }
+        src += tcd->SLAST;
+        dst += tcd->DOFF;
     }
 
     s->CH_DONE[ch] = 1;
-    s->CH_CSR[ch] &= ~0x1; // Clear START bit
+    s->CH_CSR[ch] &= ~0x1;          // Clear START
+    s->CH_CSR[ch] |= (1 << 1);      // Set INTMAJOR
 }
 
-static uint64_t edma_read(void *opaque, hwaddr addr, unsigned size) {
+static uint64_t edma_ctrl_read(void *opaque, hwaddr addr, unsigned size)
+{
     S32K3EDMAState *s = opaque;
-
-    // Read from CHn_CSR region (0x100 - 0x180)
     if (addr >= 0x100 && addr < 0x180) {
         int ch = (addr - 0x100) / 4;
         return s->CH_CSR[ch];
     }
-
-    // Read from TCD region (0x4021_0000 - 0x4021_8000)
-    if (addr >= TCD_BASE_ADDR && addr < (TCD_BASE_ADDR + 0x800)) {
-        int ch = (addr - TCD_BASE_ADDR) / 0x20;
-        int offset = (addr - TCD_BASE_ADDR) % 0x20;
-        EDMATCD *tcd = &s->tcd[ch];
-
-        switch (offset) {
-            case 0x00: return tcd->SADDR;
-            case 0x04: return tcd->DADDR;
-            case 0x08: return tcd->NBYTES;
-            case 0x0C: return tcd->CITER;
-            case 0x10: return tcd->BITER;
-            case 0x14: return tcd->CSR;
-            default: return 0;
-        }
-    }
-
     return 0;
 }
 
-static void edma_write(void *opaque, hwaddr addr, uint64_t val, unsigned size) {
+static void edma_ctrl_write(void *opaque, hwaddr addr, uint64_t val, unsigned size)
+{
     S32K3EDMAState *s = opaque;
-
-    // Handle CHn_CSR (0x100 - 0x180)
     if (addr >= 0x100 && addr < 0x180) {
         int ch = (addr - 0x100) / 4;
         s->CH_CSR[ch] = val;
-
-        if (val & 0x1) { // If START bit is set
+        if (val & 0x1) { // START bit
             edma_transfer(s, ch);
         }
-        return;
-    }
-
-    // Handle TCD registers (0x4021_0000 - 0x4021_8000)
-    if (addr >= TCD_BASE_ADDR && addr < (TCD_BASE_ADDR + 0x800)) {
-        int ch = (addr - TCD_BASE_ADDR) / 0x20;
-        int offset = (addr - TCD_BASE_ADDR) % 0x20;
-        EDMATCD *tcd = &s->tcd[ch];
-
-        switch (offset) {
-            case 0x00: tcd->SADDR = val; break;
-            case 0x04: tcd->DADDR = val; break;
-            case 0x08: tcd->NBYTES = val; break;
-            case 0x0C: tcd->CITER = val; break;
-            case 0x10: tcd->BITER = val; break;
-            case 0x14: tcd->CSR = val; break;
-            default: break;
-        }
-        return;
     }
 }
 
-static const MemoryRegionOps edma_ops = {
-    .read = edma_read,
-    .write = edma_write,
+static uint64_t edma_tcd_read(void *opaque, hwaddr addr, unsigned size)
+{
+    S32K3EDMAState *s = opaque;
+    int ch = addr / 0x40;
+    int offset = addr % 0x40;
+    EDMATCD *tcd = &s->tcd[ch];
+
+    switch (offset) {
+        case 0x00: return tcd->SADDR;
+        case 0x04: return tcd->SOFF;
+        case 0x06: return tcd->ATTR;
+        case 0x08: return tcd->NBYTES;
+        case 0x0C: return tcd->SLAST;
+        case 0x10: return tcd->DADDR;
+        case 0x14: return tcd->DOFF;
+        case 0x16: return tcd->CITER;
+        case 0x18: return tcd->DLAST_SGA;
+        case 0x1C: return tcd->CSR;
+        case 0x1E: return tcd->BITER;
+        default: return 0;
+    }
+}
+
+static void edma_tcd_write(void *opaque, hwaddr addr, uint64_t val, unsigned size)
+{
+    S32K3EDMAState *s = opaque;
+    int ch = addr / 0x40;
+    int offset = addr % 0x40;
+    EDMATCD *tcd = &s->tcd[ch];
+
+    switch (offset) {
+        case 0x00: tcd->SADDR = val; break;
+        case 0x04: tcd->SOFF = val; break;
+        case 0x06: tcd->ATTR = val; break;
+        case 0x08: tcd->NBYTES = val; break;
+        case 0x0C: tcd->SLAST = val; break;
+        case 0x10: tcd->DADDR = val; break;
+        case 0x14: tcd->DOFF = val; break;
+        case 0x16: tcd->CITER = val; break;
+        case 0x18: tcd->DLAST_SGA = val; break;
+        case 0x1C: tcd->CSR = val; break;
+        case 0x1E: tcd->BITER = val; break;
+        default: break;
+    }
+}
+
+static const MemoryRegionOps edma_ctrl_ops = {
+    .read = edma_ctrl_read,
+    .write = edma_ctrl_write,
+    .endianness = DEVICE_NATIVE_ENDIAN,
+};
+
+static const MemoryRegionOps edma_tcd_ops = {
+    .read = edma_tcd_read,
+    .write = edma_tcd_write,
     .endianness = DEVICE_NATIVE_ENDIAN,
 };
 
@@ -90,11 +106,10 @@ static void edma_init(Object *obj)
 {
     S32K3EDMAState *s = S32K3_EDMA(obj);
 
-    memory_region_init_io(&s->iomem, obj, &edma_ops, s, "s32k3-edma", EDMA_REG_SIZE);
+    memory_region_init_io(&s->iomem, obj, &edma_ctrl_ops, s, "s32k3-edma", EDMA_REG_SIZE);
     sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->iomem);
 
-    // Initialize TCD memory region (starting at 0x4021_0000)
-    memory_region_init_io(&s->tcd_mem, obj, &edma_ops, s, "s32k3-edma-tcd", 0x1000);
+    memory_region_init_io(&s->tcd_mem, obj, &edma_tcd_ops, s, "s32k3-edma-tcd", 0x1000);
     sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->tcd_mem);
 }
 

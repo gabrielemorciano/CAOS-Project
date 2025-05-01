@@ -135,7 +135,12 @@ static void s32k3x8_common_init(MachineState *machine)          // Initializes a
     // DMA
     s->dma = SYS_BUS_DEVICE(qdev_new(TYPE_S32K3_EDMA));
     sysbus_realize_and_unref(s->dma, &error_fatal);
+    // Map the first region: EDMA control registers (CSR etc.)
     sysbus_mmio_map(s->dma, 0, 0x4020C000);
+    // Map the second region: TCD descriptors
+    sysbus_mmio_map(s->dma, 1, 0x40210000);
+
+    
 }
 
 static void s32k3x8_class_init(ObjectClass *oc, void *data)    // Initializes the class (called once during class configuration)

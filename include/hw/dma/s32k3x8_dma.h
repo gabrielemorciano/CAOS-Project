@@ -1,7 +1,6 @@
 #ifndef S32K3_EDMA_H
 #define S32K3_EDMA_H
 
-
 #include "hw/sysbus.h"
 #include "qemu/timer.h"
 #include "qemu/log.h"
@@ -14,18 +13,18 @@
 #define EDMA_REG_SIZE     0x1800
 #define TYPE_S32K3_EDMA "s32k3-edma"
 
-typedef struct {
-    uint32_t SADDR;
-    uint16_t SOFF;
-    uint16_t ATTR;
-    uint32_t NBYTES;
-    uint32_t SLAST;
-    uint32_t DADDR;
-    uint16_t DOFF;
-    uint16_t CITER;
-    uint32_t DLAST_SGA;
-    uint16_t CSR;
-    uint16_t BITER;
+typedef struct QEMU_PACKED {
+    uint32_t SADDR;        // 0x00
+    uint16_t SOFF;         // 0x04
+    uint16_t ATTR;         // 0x06
+    uint32_t NBYTES;       // 0x08
+    uint32_t SLAST;        // 0x0C
+    uint32_t DADDR;        // 0x10
+    uint16_t DOFF;         // 0x14
+    uint16_t CITER;        // 0x16
+    uint32_t DLAST_SGA;    // 0x18
+    uint16_t CSR;          // 0x1C
+    uint16_t BITER;        // 0x1E
 } EDMATCD;
 
 struct S32K3EDMAState {
@@ -40,7 +39,6 @@ struct S32K3EDMAState {
     uint32_t CSR;
     uint32_t ES;
 };
-
 
 OBJECT_DECLARE_SIMPLE_TYPE(S32K3EDMAState, S32K3_EDMA)
 
