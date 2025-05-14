@@ -1,3 +1,0 @@
-uart.c:5:6:uart_init	0	static
-uart.c:11:6:uart_send_char	0	static
-uart.c:30:6:uart_printf	272	static

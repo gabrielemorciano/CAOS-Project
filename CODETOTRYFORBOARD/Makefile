@@ -89,6 +89,7 @@ SOURCE_FILES += $(KERNEL_DIR)/portable/MemMang/heap_4.c
 SOURCE_FILES += $(KERNEL_PORT_DIR)/port.c
 SOURCE_FILES += $(DEMO_PROJECT)/uart.c
 SOURCE_FILES += $(DEMO_PROJECT)/dma.c
+SOURCE_FILES += $(DEMO_PROJECT)/mpu.c
 
 
 # QEMU Configuration

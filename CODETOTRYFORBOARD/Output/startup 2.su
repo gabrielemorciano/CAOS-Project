@@ -1,3 +1,0 @@
-startup.c:81:6:Default_Handler	0	static
-startup.c:92:6:HardFault_Handler	0	static
-startup.c:61:6:Reset_Handler	0	static
