@@ -1,40 +1,29 @@
-/*
- * Startup file semplificato senza gestione di heap e stack.
- * Questo file gestisce l'inizializzazione della tabella dei vettori di interruzione
- * e definisce gestori di eccezioni di base, come Reset, Default e HardFault.
- * Non viene gestita la configurazione di heap e stack, che può essere gestita in un file separato.
- */
-
-#include <stdint.h>  /* Include la libreria per il tipo uint32_t, utilizzato per i puntatori e gli indirizzi */
+#include <stdint.h>  
 #include "uart.h"
 #include "mpu.h"
 
-#define SCB_VTOR (*(volatile uint32_t*)0xE000ED08)
+#define SCB_VTOR (*(volatile uint32_t*)0xE000ED08)  // Vector Table Offset Register
 extern uint32_t _sidata, _sdata, _edata, _sbss, _ebss, _heap_top,__StackLimit;
 
-/* Exception handlers. */
-static void HardFault_Handler(void) __attribute__((naked));  /* Dichiarazione di HardFault_Handler come funzione nuda (senza frame di stack) */
-static void Default_Handler(void) __attribute__((naked));   /* Dichiarazione di Default_Handler come funzione nuda */
-static void MemManage_Handler(void) __attribute__((naked));     /* Dichiarazione di Reset_Handler come funzione nuda */
-void Reset_Handler(void);  /* Dichiarazione di Reset_Handler che avvia l'esecuzione del programma */
+// Exception handlers
+static void HardFault_Handler(void) __attribute__((naked));  // Naked function: implemented without compiler-generated prologue/epilogue
+static void Default_Handler(void) __attribute__((naked));   // Default catch-all handler
+static void MemManage_Handler(void) __attribute__((naked)); // Memory Management Fault handler
+void Reset_Handler(void);  // Main system reset handler
 
 
-/* FreeRTOS interrupt handlers. */
-extern void xPortPendSVHandler( void );
-extern void xPortSysTickHandler( void );
-extern void vPortSVCHandler( void );
-/* Dichiarazione del punto di ingresso del programma. */
-extern int main(void);  /* La funzione main() è dichiarata esternamente e sarà il punto di ingresso del programma */
+// FreeRTOS interrupt handlers
+extern void xPortPendSVHandler( void ); // PendSV handler for context switching
+extern void xPortSysTickHandler( void );    // SysTick handler for system ticks
+extern void vPortSVCHandler( void );    // SVC handler for supervisor calls
 
-/* Tabella dei vettori delle interruzioni (Interrupt Vector Table - IVT).
-   Questa tabella contiene gli indirizzi di memoria dei gestori delle eccezioni
-   e degli interrupt. Ogni voce è un puntatore alla funzione che deve essere eseguita
-   quando si verifica una determinata interruzione o eccezione. */
-extern uint32_t _estack; /* Fine della memoria SRAM, utilizzato come puntatore allo stack iniziale */
 
-/* Definizione della tabella dei vettori, posizionata nella sezione ".isr_vector" del linker.
-   L'attributo `used` impedisce al linker di rimuoverla durante la fase di ottimizzazione,
-   anche se non viene utilizzata direttamente nel codice. */
+extern int main(void);   // Application entry point
+
+
+extern uint32_t _estack; // Top of the stack (initial SP value)
+
+// Interrupt Vector Table placed in the .isr_vector section and marked as used to avoid linker removal
 const uint32_t* isr_vector[] __attribute__((section(".isr_vector"), used)) =
 {
     ( uint32_t * ) &_estack,                // Stack pointer
@@ -58,21 +47,19 @@ const uint32_t* isr_vector[] __attribute__((section(".isr_vector"), used)) =
     0,                                      // Placeholder for interrupt 1
     0,                                      // Placeholder for interrupt 2
     0,                                      // Placeholder for interrupt 3
-    // Additional handlers as needed
 };
 
-/* Funzione di reset del sistema. Questo gestore viene chiamato al reset del microcontrollore
-   e avvia l'esecuzione del programma chiamando la funzione `main`. */
+   // System reset handler: runs after MCU reset
    void Reset_Handler(void)
    {
-       // Set VTOR to point to your vector table
+       // Set the Vector Table Offset Register to point to the vector table
        SCB_VTOR = (uint32_t)&isr_vector;
        uart_printf("isr_vector address: %x\n", &isr_vector);
        
-       // Verify VTOR was set correctly
+       // Confirm VTOR value
        uart_printf("SCB_VTOR = %x\n", SCB_VTOR);
        
-       // Copy .data section from Flash to SRAM
+       // Copy initialized data from Flash (_sidata) to SRAM (_sdata to _edata)
        uint32_t *src = &_sidata;
        uint32_t *dst = &_sdata;
        while (dst < &_edata)
@@ -80,29 +67,29 @@ const uint32_t* isr_vector[] __attribute__((section(".isr_vector"), used)) =
            *dst++ = *src++;
        }
    
-       // Zero out .bss section
+       // Zero-initialize the .bss section
        dst = &_sbss;
        while (dst < &_ebss)
        {
            *dst++ = 0;
        }
        
+       // Initialize Memory Protection Unit
        mpu_init();
+
        main();
    }
 
-/* Funzione di gestione delle eccezioni non gestite. */
+// Default handler: enters infinite loop on unhandled exceptions
 void Default_Handler(void)
 {
     while (1)
     {
-        /* Il ciclo infinito qui dentro è una "trap" che blocca l'esecuzione quando un'eccezione
-           non gestita viene sollevata. È utile durante il debug per identificare errori
-           o eccezioni non trattate esplicitamente. */
+        // Execution is halted here for unhandled exceptions
     }
 }
 
-/* Gestore per l'errore HardFault. */
+// HardFault handler: prints diagnostic info and halts
 void HardFault_Handler(void) {
     volatile uint32_t hfsr = *((volatile uint32_t*)0xE000ED2C); // Hard Fault Status Register
     volatile uint32_t cfsr = *((volatile uint32_t*)0xE000ED28); // Configurable Fault Status Register
@@ -138,7 +125,7 @@ void HardFault_Handler(void) {
     while (1);
 }
 
-//Handling MPU violations
+// Memory Management Fault handler
 void MemManage_Handler(void)
 {
     volatile uint32_t mmfsr = *((volatile uint32_t*)0xE000ED28) & 0xFF; // Memory Management Fault Status Register
@@ -160,18 +147,13 @@ void MemManage_Handler(void)
         }
     }
     
-    if (mmfsr & (1 << 0)) { // IACCVIOL
+    if (mmfsr & (1 << 0)) { // Instruction access violation
         uart_printf("Instruction access violation\n");
     }
     
-    if (mmfsr & (1 << 1)) { // DACCVIOL
+    if (mmfsr & (1 << 1)) { // Data access violation
         uart_printf("Data access violation\n");
     }
-    
-    // In a more advanced implementation, you could potentially:
-    // 1. Log the fault
-    // 2. Attempt recovery for certain types of faults
-    // 3. Restart the task or system
     
     // For demonstration purposes, we'll just stop here
     uart_printf("*** System halted ***\n");

@@ -1,4 +1,4 @@
-startup.c:95:6:Default_Handler	0	static
-startup.c:142:6:MemManage_Handler	0	static
-startup.c:106:6:HardFault_Handler	0	static
-startup.c:66:9:Reset_Handler	8	static
+startup.c:84:6:Default_Handler	0	static
+startup.c:129:6:MemManage_Handler	0	static
+startup.c:93:6:HardFault_Handler	0	static
+startup.c:53:9:Reset_Handler	8	static

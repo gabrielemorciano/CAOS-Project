@@ -9,29 +9,32 @@ static void make_ram(MemoryRegion *mr, const char *name,
                      hwaddr base, hwaddr size)
 {
     /*
-    * Initialize the SRAM regions
+    * Initialize a SRAM region
     * 
-    * memory_region_init_ram: Initializes a RAM memory region with a specified size and error handler.
+    * memory_region_init_ram: Initializes a RAM memory region with a given size and associated error handler.
+    * The error handler (&error_fatal in this case) ensures that any unrecoverable error aborts the execution.
     * 
     * Parameters:
     *     MemoryRegion *mr: Pointer to the memory region to initialize.
     *     Object *owner: Owner of the object (NULL if no owner).
     *     const char *name: Name for the memory region.
     *     uint64_t size: Size of the region in bytes.
-    *     Error **errp: Pointer for error handling.
+    *     Error **errp: Pointer to a function to handle errors.
     */
+
     memory_region_init_ram(mr, NULL, name, size, &error_fatal);
     
     /*
-    * Add the SRAM regions to the global memory
+    * Add the initialized RAM region as a subregion of the system memory.
     * 
-    * memory_region_add_subregion: Adds a memory region to a parent memory region at a specified base address.
+    * memory_region_add_subregion: Adds a memory region to a parent memory region at the specified base address.
     * 
     * Parameters:
-    *     MemoryRegion *parent: The parent memory region to which the subregion will be added.
-    *     uint64_t addr: Base address for the subregion.
-    *     MemoryRegion *subregion: Pointer to the subregion to add.
+    *     MemoryRegion *parent: Pointer to the parent memory region (system memory).
+    *     uint64_t addr: Base address where the subregion will be added.
+    *     MemoryRegion *subregion: Pointer to the memory region to add.
     */
+
     memory_region_add_subregion(get_system_memory(), base, mr);
     
 }
@@ -51,13 +54,14 @@ static void s32k3x8_common_init(MachineState *machine)          // Initializes a
     }
 
     /*
-    * Initializes the system clock (SYSCLK) for the emulated machine.
-    * mms->sysclk = clock_new(OBJECT(machine), "SYSCLK"): Creates a new "clock" object named "SYSCLK" for the machine.
-    * clock_set_hz(mms->sysclk, SYSCLK_FRQ): Sets the system clock frequency to the specified SYSCLK_FRQ.
+    * Initialize the system clock (SYSCLK) for the emulated machine.
+    * - clock_new: Creates a new clock object ("SYSCLK") tied to the machine.
+    * - clock_set_hz: Sets the frequency of the system clock to SYSCLK_FRQ.
     */
     mms->sysclk = clock_new(OBJECT(machine), "SYSCLK");
     clock_set_hz(mms->sysclk, SYSCLK_FRQ);
 
+    // Initialize and map flash memory
     memory_region_init_rom(&mms->flash, NULL, "s32k3x8.flash", FLASH_SIZE, &error_fatal);
     memory_region_add_subregion(system_memory, FLASH_BASE_ADDRESS, &mms->flash);
 
@@ -76,26 +80,34 @@ static void s32k3x8_common_init(MachineState *machine)          // Initializes a
     uint64_t sram1_base = 0x20440000;
     uint64_t sram2_base = 0x20480000;
 
+    // Initialize each SRAM region and map them into the system memory
     make_ram(&mms->sram0, "s32k3x8.sram0", sram0_base, sram_size);
     make_ram(&mms->sram1, "s32k3x8.sram1", sram1_base, sram_size);
     make_ram(&mms->sram2, "s32k3x8.sram2", sram2_base, sram_size);
 
     /*
-    * object_initialize_child: Initializes a child object for an emulated device and links it to its parent object.
+    * 
+    * Set up the ARMv7-M processor.
+    * object_initialize_child: Initializes a child device for the machine.
+    * It links the child device to its parent and sets the device type.
     *
     * Parameters:
-    *     OBJECT(mms): Parent object (the emulated machine).
+    *     OBJECT(mms): The parent machine object.
     *     "armv7m": Name of the child device (the ARMv7-M CPU).
-    *     &mms->armv7m: Pointer to the child device instance.
+    *     &mms->armv7m: Pointer where the child device instance is stored.
     *     TYPE_ARMV7M: Type of the child device (ARMv7-M CPU).
     */
+
     object_initialize_child(OBJECT(mms), "armv7m", &mms->armv7m, TYPE_ARMV7M);
     armv7m = DEVICE(&mms->armv7m);  // Convert the child object to a generic device type for further interactions
     qdev_connect_clock_in(armv7m, "cpuclk", mms->sysclk);   // Connect the system clock to the CPU clock
     qdev_prop_set_string(armv7m, "cpu-type", machine->cpu_type);
 
     /*
-    * object_property_set_link: Sets a link property for an object, establishing a relationship between objects.
+    * Link the system memory to the CPU object.
+    *
+    * object_property_set_link: Sets a link property, connecting the ARMv7-M device with the system memory.
+    * This ensures that the CPU can access memory correctly.
     *
     * Parameters:
     *     OBJECT(&mms->armv7m): The ARMv7-M device object.
@@ -103,43 +115,48 @@ static void s32k3x8_common_init(MachineState *machine)          // Initializes a
     *     OBJECT(system_memory): The system memory object to link to.
     *     &error_abort: Pointer to the error handling function.
     */
+
    object_property_set_link(OBJECT(&mms->armv7m), "memory", OBJECT(system_memory), &error_abort);
 
    /*
-   * sysbus_realize: Finalizes and realizes a device on the system bus, preparing it for emulation.
+   * Finalize the ARMv7-M device setup on the system bus.
+   *
+   * sysbus_realize: finalizes the device setup, integrating it into the system bus for proper emulation.
    *
    * Parameters:
    *     SYS_BUS_DEVICE(&mms->armv7m): The ARMv7-M device to realize on the system bus.
    *     &error_fatal: Pointer to the error handling function.
    */
+
     sysbus_realize(SYS_BUS_DEVICE(&mms->armv7m), &error_fatal);
     
     /*
-    * armv7m_load_kernel: Loads the guest kernel image into memory for an ARMv7-M system.
+    * Load the guest kernel image into memory. 
+    *
+    * armv7m_load_kernel: loads the kernel image for the ARMv7-M system.
     * This must be called for any ARMv7-M board to ensure the system is properly initialized.
+    * The kernel is typically placed at the base of the flash memory (where the vector table is expected).
     *
     * Parameters:
-    *     cpu: The target CPU.
+    *     cpu: The CPU to load the kernel into.
     *     kernel_filename: The filename of the kernel to load.
-    *     mem_base: The base address to load the kernel image at (typically where the CPU expects its vector table).
-    *     mem_size: The maximum size of the image to load.
+    *     mem_base: Base address where the kernel should be loaded.
+    *     mem_size: Maximum size of the kernel image (FLASH_SIZE).
     */
+
     armv7m_load_kernel(ARM_CPU(first_cpu), machine->kernel_filename, 0, FLASH_SIZE);
-    S32K3X8MachineState *s = S32K3X8_MACHINE(machine);
 
     // UART
-    s->uart = sysbus_create_simple(TYPE_S32K3X8EVB_UART, 0x40328000 , NULL);
+    mms->uart = SYS_BUS_DEVICE(sysbus_create_simple(TYPE_S32K3X8_LPUART, 0x40328000 , NULL));
 
-    qdev_init_gpio_out(DEVICE(s->uart), &s->irq, 1);
+    // Initialize UART interrupt handling: connect GPIO output for UART IRQ.
+    qdev_init_gpio_out(DEVICE(mms->uart), &mms->irq, 1);
 
     // DMA
-    s->dma = SYS_BUS_DEVICE(qdev_new(TYPE_S32K3_EDMA));
-    sysbus_realize_and_unref(s->dma, &error_fatal);
-    // Map the first region: EDMA control registers (CSR etc.)
-    sysbus_mmio_map(s->dma, 0, 0x4020C000);
-    // Map the second region: TCD descriptors
-    sysbus_mmio_map(s->dma, 1, 0x40210000);
-
+    mms->dma = SYS_BUS_DEVICE(qdev_new(TYPE_S32K3_EDMA));
+    sysbus_realize_and_unref(mms->dma, &error_fatal);
+    sysbus_mmio_map(mms->dma, 0, 0x4020C000);
+    sysbus_mmio_map(mms->dma, 1, 0x40210000);
     
 }
 
@@ -147,8 +164,8 @@ static void s32k3x8_class_init(ObjectClass *oc, void *data)    // Initializes th
 {
     MachineClass *mc = MACHINE_CLASS(oc);   // Create a MACHINE_CLASS object (structure) to hold machine-specific details
 
-    static const char * const valid_cpu_types[] = { // Valid CPU types for the machine, here we use Cortex-M7
-        ARM_CPU_TYPE_NAME("cortex-m7"),
+    static const char * const valid_cpu_types[] = { 
+        ARM_CPU_TYPE_NAME("cortex-m7"), // Defines Cortex-M7 as a valid CPU type for this machine
         NULL
     };
 
@@ -158,7 +175,7 @@ static void s32k3x8_class_init(ObjectClass *oc, void *data)    // Initializes th
     mc->valid_cpu_types = valid_cpu_types;     // List of valid CPU types for this machine
     mc->max_cpus = 1;                           // Maximum number of CPUs supported
     mc->default_ram_size = 1152 * KiB;         // Default RAM size (based on datasheet, page 762)
-    mc->default_ram_id = "s32k3x8.ram";        // Default RAM identifier
+    mc->default_ram_id = "s32k3x8.ram";        // Identifier for the default RAM region
 }
 
 static const TypeInfo s32k3x8_info = {
@@ -166,32 +183,12 @@ static const TypeInfo s32k3x8_info = {
     .parent = TYPE_MACHINE,
     .instance_size = sizeof(S32K3X8MachineState),    
     .class_size = sizeof(MachineClass),     
-    .class_init = s32k3x8_class_init,       // Class initialization function
+    .class_init = s32k3x8_class_init,       // Class initialization function for machine configuration
 };
 
 static void s32k3x8_machine_init(void)
 {
-    type_register_static(&s32k3x8_info);      // Register the machine type with QEMU's type system
+    type_register_static(&s32k3x8_info);       // Register and initialize the machine type with QEMU's type system
 }
 
-type_init(s32k3x8_machine_init);  // Initialize the machine type when the program starts
-
-/*
-static void netduinoplus2_machine_init(MachineClass *mc)
-{
-    static const char * const valid_cpu_types[] = { // Valid CPU types for the machine, here we use Cortex-M7
-        ARM_CPU_TYPE_NAME("cortex-m7"),
-        NULL
-    };
-
-    mc->init = s32k3x8_common_init;                
-    mc->desc = "ARM S32K3X8 Cortex-M7";         // Description of the machine
-    mc->default_cpu_type = ARM_CPU_TYPE_NAME("cortex-m7"); // Default CPU type
-    mc->valid_cpu_types = valid_cpu_types;     // List of valid CPU types for this machine
-    mc->max_cpus = 1;                           // Maximum number of CPUs supported
-    mc->default_ram_size = 1152 * KiB;         // Default RAM size (based on datasheet, page 762)
-    mc->default_ram_id = "s32k3x8.ram";        // Default RAM identifier
-}
-
-DEFINE_MACHINE("s32k3x8", netduinoplus2_machine_init)
-*/
+type_init(s32k3x8_machine_init);  // Invoke machine type initialization when the program starts

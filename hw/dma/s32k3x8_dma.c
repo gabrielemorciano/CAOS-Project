@@ -3,31 +3,46 @@
 
 static void edma_transfer(S32K3EDMAState *s, int ch)
 {
-    EDMATCD *tcd = &s->tcd[ch];
-    uint32_t src = tcd->SADDR;
-    uint32_t dst = tcd->DADDR;
+    EDMATCD *tcd = &s->tcd[ch]; // Get the Transfer Control Descriptor (TCD) for the channel
 
-    for (int i = 0; i < tcd->BITER; i++) {
-        for (int j = 0; j < tcd->NBYTES; j += 4) {
-            uint32_t data = 0;
-            cpu_physical_memory_read(src + j, &data, 4);
-            cpu_physical_memory_write(dst + j, &data, 4);
-        }
-        src += tcd->SLAST;
-        dst += tcd->DOFF;
+    uint32_t src = tcd->SADDR;  // Source address
+    uint32_t dst = tcd->DADDR;  // Destination address
+
+    uint16_t citer = tcd->CITER;    // Current iteration count
+    uint16_t nbytes = tcd->NBYTES;  // Number of bytes per transfer
+    int16_t soff = tcd->SOFF;   // Source address offset per transfer
+    int16_t doff = tcd->DOFF;   // Destination address offset per transfer
+    int32_t slast = tcd->SLAST; // Address adjustment after major loop
+    int32_t dlast_sga = tcd->DLAST_SGA; // Destination address adjustment after major loop
+
+    for (int i = 0; i < citer; i++) {
+        uint32_t data = 0;  // Temporary variable to hold the data being transferred
+
+        cpu_physical_memory_read(src, &data, nbytes);   // Read data from the source address
+        cpu_physical_memory_write(dst, &data, nbytes);  // Write data to the destination address
+
+        src += soff;    // Update source address for the next iteration
+        dst += doff;    // Update destination address for the next iteration
     }
 
-    s->CH_DONE[ch] = 1;
-    s->CH_CSR[ch] &= ~0x1;          // Clear START
-    s->CH_CSR[ch] |= (1 << 1);      // Set INTMAJOR
+    src += slast;   // Apply source address correction after the loop
+    dst += dlast_sga;   // Apply destination address correction after the loop
+
+    tcd->SADDR = src;   // Save updated source address
+    tcd->DADDR = dst;   // Save updated destination address
+
+    s->CH_DONE[ch] = 1; // Mark the channel as done
+    s->CH_CSR[ch] &= ~0x1;         // Clear the START bit
+    s->CH_CSR[ch] |= (1 << 1);     // Set the INTMAJOR bit to indicate transfer completion
 }
+
 
 static uint64_t edma_ctrl_read(void *opaque, hwaddr addr, unsigned size)
 {
     S32K3EDMAState *s = opaque;
-    if (addr >= 0x100 && addr < 0x180) {
-        int ch = (addr - 0x100) / 4;
-        return s->CH_CSR[ch];
+    if (addr >= 0x100 && addr < 0x180) {    // Check if the address is in the valid CSR range
+        int ch = (addr - 0x100) / 4;    // Calculate the channel index based on address offset
+        return s->CH_CSR[ch];   // Return the channel's control/status register value
     }
     return 0;
 }
@@ -37,9 +52,9 @@ static void edma_ctrl_write(void *opaque, hwaddr addr, uint64_t val, unsigned si
     S32K3EDMAState *s = opaque;
     if (addr >= 0x100 && addr < 0x180) {
         int ch = (addr - 0x100) / 4;
-        s->CH_CSR[ch] = val;
-        if (val & 0x1) { // START bit
-            edma_transfer(s, ch);
+        s->CH_CSR[ch] = val;    // Write the value to the control/status register
+        if (val & 0x1) { // If START bit is set
+            edma_transfer(s, ch);   // Trigger DMA transfer on this channel
         }
     }
 }
@@ -47,9 +62,9 @@ static void edma_ctrl_write(void *opaque, hwaddr addr, uint64_t val, unsigned si
 static uint64_t edma_tcd_read(void *opaque, hwaddr addr, unsigned size)
 {
     S32K3EDMAState *s = opaque;
-    int ch = addr / 0x40;
-    int offset = addr % 0x40;
-    EDMATCD *tcd = &s->tcd[ch];
+    int ch = addr / 0x40;   // Each channel has 0x40 bytes of TCD space
+    int offset = addr % 0x40;   // Get the field offset within the TCD
+    EDMATCD *tcd = &s->tcd[ch]; // Get TCD for the channel
 
     switch (offset) {
         case 0x00: return tcd->SADDR;
@@ -90,13 +105,13 @@ static void edma_tcd_write(void *opaque, hwaddr addr, uint64_t val, unsigned siz
     }
 }
 
-static const MemoryRegionOps edma_ctrl_ops = {
+static const MemoryRegionOps edma_ctrl_ops = {  // Define memory operations for control region
     .read = edma_ctrl_read,
     .write = edma_ctrl_write,
     .endianness = DEVICE_NATIVE_ENDIAN,
 };
 
-static const MemoryRegionOps edma_tcd_ops = {
+static const MemoryRegionOps edma_tcd_ops = {   // Define memory operations for TCD region
     .read = edma_tcd_read,
     .write = edma_tcd_write,
     .endianness = DEVICE_NATIVE_ENDIAN,
@@ -106,11 +121,11 @@ static void edma_init(Object *obj)
 {
     S32K3EDMAState *s = S32K3_EDMA(obj);
 
-    memory_region_init_io(&s->iomem, obj, &edma_ctrl_ops, s, "s32k3-edma", EDMA_REG_SIZE);
-    sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->iomem);
+    memory_region_init_io(&s->iomem, obj, &edma_ctrl_ops, s, "s32k3-edma", EDMA_REG_SIZE);  // Initialize control registers
+    sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->iomem);   // Map control region to system bus
 
-    memory_region_init_io(&s->tcd_mem, obj, &edma_tcd_ops, s, "s32k3-edma-tcd", 0x1000);
-    sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->tcd_mem);
+    memory_region_init_io(&s->tcd_mem, obj, &edma_tcd_ops, s, "s32k3-edma-tcd", 0x1000);    // Initialize TCD memory region
+    sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->tcd_mem); // Map TCD region to system bus
 }
 
 static void edma_class_init(ObjectClass *klass, void *data)
@@ -119,7 +134,7 @@ static void edma_class_init(ObjectClass *klass, void *data)
     dc->desc = "S32K3x8 eDMA";
 }
 
-static const TypeInfo edma_info = {
+static const TypeInfo edma_info = { // Define type information for the eDMA device
     .name          = TYPE_S32K3_EDMA,
     .parent        = TYPE_SYS_BUS_DEVICE,
     .instance_size = sizeof(S32K3EDMAState),
@@ -127,9 +142,9 @@ static const TypeInfo edma_info = {
     .class_init    = edma_class_init,
 };
 
-static void edma_register_types(void)
+static void edma_register_types(void)   // Function to register the eDMA type
 {
     type_register_static(&edma_info);
 }
 
-type_init(edma_register_types)
+type_init(edma_register_types)  // Register types at QEMU initialization

@@ -34,7 +34,7 @@ void mpu_init(void) {
     // Region 0: FLASH - RWX for privileged, RX for unprivileged
     MPU_RNR = 0;
     MPU_RBAR = 0x00000000;  // FLASH base address
-    MPU_RASR = (0x6 << 24) |  // AP=0b110: R/W for privileged, RO for unprivileged
+    MPU_RASR = (0x6 << 24) |  // AP=0b110: RO for both privileged and unprivileged
                (0x0 << 28) |  // XN=0: Execute allowed
                (0x1 << 18) |  // TEX=0b001
                (0x1 << 17) |  // C=1: Cacheable

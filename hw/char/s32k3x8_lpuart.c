@@ -5,124 +5,185 @@
 #include "qemu/log.h"
 #include "hw/irq.h"
 
-/* UART MMIO Operations */
-static const MemoryRegionOps s32k3x8evb_uart_ops = {
-    .read = s32k3x8evb_uart_read,
-    .write = s32k3x8evb_uart_write,
+/* Define MMIO operations for the UART device.
+*
+* This structure specifies the read/write callbacks and the
+* endianness for the memory-mapped I/O region of the device
+*/
+static const MemoryRegionOps lpuart_ops = {
+    .read = lpuart_read,
+    .write = lpuart_write,
     .endianness = DEVICE_LITTLE_ENDIAN,
 };
 
-/* UART TX Interrupt */
-static void uart_tx_interrupt(S32K3X8EVBUartState *s) {
-    if (s->interrupt_enabled && (s->status & UART_STATUS_TX_COMPLETE)) {
-        qemu_set_irq(s->irq, 1); // Assert IRQ
-        qemu_log_mask(LOG_UNIMP, "UART interrupt triggered (status: 0x%x)\n", s->status);
-    }
-}
 
-/* Read Function */
-uint64_t s32k3x8evb_uart_read(void *opaque, hwaddr addr, unsigned size) {
-    S32K3X8EVBUartState *s = opaque;
+/*
+ * MMIO read callback for the UART registers.
+ *
+ * Handles register reads by checking the address and returning
+ * the corresponding value from the UART state.
+ *
+ * Parameters:
+ *   opaque - Pointer to the UART state.
+ *   addr   - Offset address of the register within the device.
+ *   size   - Size of the read access.
+ *
+ * Returns:
+ *   A 64-bit value read from the corresponding register.
+ */
+uint64_t lpuart_read(void *opaque, hwaddr addr, unsigned size) {
+    S32K3X8LpuartState *s = opaque;
 
     switch (addr) {
-        case 0x10: // BAUD RATE
+        case S32K3X8_LPUART_BAUD: // BAUD RATE register
             return s->baud_rate;
-        case 0x18: // CONTROL
+        case S32K3X8_LPUART_CTRL: // CONTROL register
             return s->control;
-        case 0x14: // STATUS
-            qemu_log_mask(LOG_UNIMP, "UART STATUS READ at 0x%" PRIx64 ": 0x%x\n", addr, s->status);
-            return s->status;  // ✅ Ensure it returns TX_COMPLETE if set
-        case 0x1C: // DATA (Dummy read)
+        case S32K3X8_LPUART_STAT: // STATUS register
+            return s->status;  // Return current status
+        case S32K3X8_LPUART_DATA: // DATA (Dummy read)
             return s->data;
         default:
-            qemu_log_mask(LOG_GUEST_ERROR, "Invalid UART read at address 0x%" PRIx64 "\n", addr);
             return 0;
     }
 }
 
 
 
-/* Write Function */
-void s32k3x8evb_uart_write(void *opaque, hwaddr addr, uint64_t val, unsigned size)
-{
-    S32K3X8EVBUartState *s = opaque;
-    
-    qemu_log_mask(LOG_UNIMP, "UART WRITE: addr=0x%" PRIx64 ", val=0x%" PRIx64 "\n", addr, val);
+/*
+ * MMIO write callback for the UART registers.
+ *
+ * Processes register writes by updating the UART state and performing
+ * necessary actions such as logging output, handling interrupts, or clearing flags.
+ *
+ * Parameters:
+ *   opaque - Pointer to the UART state.
+ *   addr   - Offset address of the register within the device.
+ *   val    - Value to write to the register.
+ *   size   - Size of the write access.
+ */
 
+void lpuart_write(void *opaque, hwaddr addr, uint64_t val, unsigned size)
+{
+    S32K3X8LpuartState *s = opaque;
+    
     switch (addr) {
-        case 0x10: // BAUD RATE
+        case S32K3X8_LPUART_BAUD: // BAUD RATE register
             s->baud_rate = val;
             break;
 
-        case 0x18: // CONTROL
+        case S32K3X8_LPUART_CTRL: // CONTROL register
             s->control = val;
-            s->interrupt_enabled = (val & UART_CTRL_INTERRUPT_ENABLE) != 0;
+            s->interrupt_enabled = (val & LPUART_CTRL_INTERRUPT_ENABLE) != 0;
             break;
 
-        case 0x1C: // DATA (Transmit)
-            s->data = val;
-            
-            qemu_log_mask(LOG_UNIMP, "UART OUTPUT: %c\n", (char)val);
+        case S32K3X8_LPUART_DATA: // DATA register (transmit character)
+            s->data = val;  // Store the value written to the DATA register
 
+            // Clear the TX_COMPLETE flag first to indicate transmission is in progress
+            s->status &= ~LPUART_STATUS_TX_COMPLETE;
+
+            // Clear the interrupt line to signal that no interrupt is currently pending
+            qemu_set_irq(s->irq, 0); 
+
+            // Write to stdout 
             if (s->output) {
-                fputc((char)val, s->output);
-                fflush(s->output);
+                fputc((char)val, s->output);    // Write the character to the output stream
+                fflush(s->output);  // Immediately flush the output to ensure it's displayed
             }
 
-            // ✅ **Set TX_COMPLETE Flag**
-            s->status |= UART_STATUS_TX_COMPLETE;
-            uart_tx_interrupt(s);  // Trigger IRQ if enabled
+            // Mark the transmission as complete and check if an interrupt should be triggered
+            s->status |= LPUART_STATUS_TX_COMPLETE;
+
+            if (s->interrupt_enabled) {
+                qemu_set_irq(s->irq, 1);  // Reassert the IRQ to notify that transmission is complete
+            }
+
             break;
 
-        case 0x14: // STATUS (Clear TX_COMPLETE)
-            qemu_log_mask(LOG_UNIMP, "Clearing TX_COMPLETE flag\n");
-            s->status &= ~UART_STATUS_TX_COMPLETE; // ✅ **Clear TX_COMPLETE when written**
+        case S32K3X8_LPUART_STAT: // STATUS register (writing clears TX_COMPLETE flag)
+            s->status &= ~LPUART_STATUS_TX_COMPLETE; // Clear TX COMPLETE
             break;
 
         default:
-            qemu_log_mask(LOG_UNIMP, "Invalid UART write address: 0x%" PRIx64 "\n", addr);
             break;
     }
 }
 
 
 
-/* UART Initialization */
-void s32k3x8evb_uart_realize(DeviceState *dev, Error **errp) {
-    S32K3X8EVBUartState *s = S32K3X8EVB_UART(dev);
+/*
+ * Realize (initialize) the UART device.
+ *
+ * This function is invoked when the device is created. It sets
+ * the initial state, registers the MMIO region, sets up IRQs, and
+ * maps the MMIO region into the system's address space.
+ *
+ * Parameters:
+ *   dev  - The device state for the UART.
+ *   errp - Pointer to error reporting structure.
+ */
+
+void lpuart_realize(DeviceState *dev, Error **errp) {
+    S32K3X8LpuartState *s = S32K3X8_LPUART(dev);
+
+    // Set initial UART state
     s->baud_rate = 115200;
     s->control = 0;
-    s->status = UART_STATUS_TX_COMPLETE;  // Ensure TX is ready initially
+    s->status = LPUART_STATUS_TX_COMPLETE;  // Start in TX ready state
     s->data = 0;
-    s->output = stdout;
+    s->output = stdout; // Output goes to standard output
 
-    // Initialize MMIO region (Ensure size is correct!)
-    memory_region_init_io(&s->mem, OBJECT(s), &s32k3x8evb_uart_ops, s,
-                          "s32k3x8evb_uart", 0x1000);
+    // Register the MMIO region for this device
+    memory_region_init_io(&s->mem, OBJECT(s), &lpuart_ops, s,
+                          "s32k3x8_lpuart", 0x1000);
     sysbus_init_mmio(SYS_BUS_DEVICE(s), &s->mem);
+
+    // Initialize the IRQ line for the device
     sysbus_init_irq(SYS_BUS_DEVICE(s), &s->irq); 
-    /* Ensure correct UART memory mapping */
-    sysbus_mmio_map(SYS_BUS_DEVICE(s), 0, S32K3X8EVB_UART0_BASE);
+
+    // Map MMIO region to base address
+    sysbus_mmio_map(SYS_BUS_DEVICE(s), 0, S32K3X8_LPUART0_BASE);
 }
 
 
-/* Device Class Initialization */
- void s32k3x8evb_uart_class_init(ObjectClass *klass, void *data) {
+/*
+ * Initialize the UART device class.
+ *
+ * Sets the realize function for the device, which is called during
+ * device instantiation.
+ *
+ * Parameters:
+ *   klass - The object class for the UART device.
+ *   data  - Additional data.
+ */
+
+ void lpuart_class_init(ObjectClass *klass, void *data) {
     DeviceClass *dc = DEVICE_CLASS(klass);
-    dc->realize = s32k3x8evb_uart_realize;
+    dc->realize = lpuart_realize;
 }
 
-/* Register Device Type */
-static const TypeInfo s32k3x8evb_uart_class_info = {
-    .name = TYPE_S32K3X8EVB_UART,
+/* 
+ * Type registration information for the UART device.
+ *
+ * This structure registers the device type and links the class initialization.
+ */
+
+static const TypeInfo lpuart_class_info = {
+    .name = TYPE_S32K3X8_LPUART,
     .parent = TYPE_SYS_BUS_DEVICE,
-    .instance_size = sizeof(S32K3X8EVBUartState),
-    .class_init = s32k3x8evb_uart_class_init,
+    .instance_size = sizeof(S32K3X8LpuartState),
+    .class_init = lpuart_class_init,
 };
 
-/* Register the UART */
-static void s32k3x8evb_uart_register_types(void) {
-    type_register_static(&s32k3x8evb_uart_class_info);
+/*
+ * Register the UART device type in QEMU's type system.
+ *
+ * This function is auto-invoked during QEMU startup.
+ */
+
+static void lpuart_register_types(void) {
+    type_register_static(&lpuart_class_info);
 }
 
-type_init(s32k3x8evb_uart_register_types);
+type_init(lpuart_register_types);
