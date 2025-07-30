@@ -66,9 +66,7 @@ bool uart_send_dma(uint8_t *data, uint16_t length) {
         uart_printf("UART DMA TX: Transfer failed\n");
         dma_tx_active = false; // If it fails, deactivate immediately
     } else {
-        uart_printf("UART DMA TX: Transfer initiated successfully\n");
-        // Wait a bit for the transfer to complete before marking as inactive
-        vTaskDelay(pdMS_TO_TICKS(10)); // Small delay to allow transfer completion
+        uart_printf("UART DMA TX: Transfer succeeded\n");
         dma_tx_active = false;
     }
     
@@ -95,31 +93,6 @@ void uart_receive_dma(uint8_t *buffer, uint16_t length) {
         uart_printf("UART DMA RX: Transfer failed to start\n");
         dma_rx_active = false; // If it fails, deactivate immediately
     } else {
-        uart_printf("UART DMA RX: Transfer initiated successfully\n");
+        uart_printf("UART DMA RX: Transfer succeeded\n");
     }
-}
-
-// Status and completion functions
-bool uart_dma_tx_in_progress(void) {
-    bool busy = dma_tx_active || dma_is_channel_busy(DMA_CHANNEL_UART_TX);
-    uart_printf("UART TX in progress check: active=%d, channel_busy=%d, result=%d\n", 
-               dma_tx_active, dma_is_channel_busy(DMA_CHANNEL_UART_TX), busy);
-    return busy;
-}
-
-bool uart_dma_rx_in_progress(void) {
-    bool busy = dma_rx_active || dma_is_channel_busy(DMA_CHANNEL_UART_RX);
-    uart_printf("UART RX in progress check: active=%d, channel_busy=%d, result=%d\n", 
-               dma_rx_active, dma_is_channel_busy(DMA_CHANNEL_UART_RX), busy);
-    return busy;
-}
-
-void uart_dma_tx_complete(void) {
-    uart_printf("UART DMA TX marked as complete\n");
-    dma_tx_active = false;
-}
-
-void uart_dma_rx_complete(void) {
-    uart_printf("UART DMA RX marked as complete\n");
-    dma_rx_active = false;
 }

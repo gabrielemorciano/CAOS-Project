@@ -3,6 +3,7 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+#include <stddef.h> 
 
 // Base addresses for EDMA controller
 #define EDMA_BASE 0x4020C000U
@@ -14,7 +15,6 @@
 #define CH2_CSR (*(volatile uint32_t *)(EDMA_BASE + 0x108)) // Channel 2 (UART RX)
 
 // TCD registers helper macros - calculate offset for any channel
-// Each TCD is 32 bytes (0x20), but we use 0x40 to match your original spacing
 #define TCD_CHANNEL_OFFSET(ch) (ch * 0x40)
 
 // TCD Register definitions with proper volatile casting
@@ -38,20 +38,6 @@
 #define DMA_CHANNEL_UART_TX 1 // UART Transmit
 #define DMA_CHANNEL_UART_RX 2 // UART Receive
 
-// TCD Control and Status Register bits
-#define TCD_CSR_START       (1 << 0)    // Channel Start
-#define TCD_CSR_INTMAJOR    (1 << 1)    // Enable interrupt when major loop complete
-#define TCD_CSR_DONE        (1 << 1)    // Channel Done (same bit, different context)
-
-// TCD ATTR register values for different transfer sizes
-#define TCD_ATTR_SIZE_8BIT  0   // 8-bit transfers
-#define TCD_ATTR_SIZE_16BIT 1   // 16-bit transfers  
-#define TCD_ATTR_SIZE_32BIT 2   // 32-bit transfers
-#define TCD_ATTR_SIZE_64BIT 3   // 64-bit transfers
-
-// Helper macro to create ATTR value
-#define TCD_ATTR_VALUE(ssize, dsize) ((ssize << 8) | dsize)
-
 // Global buffers for memory-to-memory DMA test
 extern uint32_t src_buffer[8];
 extern uint32_t dst_buffer[8];
@@ -62,6 +48,7 @@ bool dma_uart_tx_transfer(uint32_t src_addr, uint32_t dst_addr, uint16_t length)
 bool dma_uart_rx_transfer(uint32_t src_addr, uint32_t dst_addr, uint16_t length);
 bool dma_is_channel_busy(uint8_t channel);
 void dma_wait_for_completion(uint8_t channel, uint32_t timeout_ms);
+bool dma_uart_rx_single_byte(uint8_t *buffer, size_t position);
 
 // Debug functions
 void dma_print_tcd_config(uint8_t channel);

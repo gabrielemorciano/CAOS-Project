@@ -22,9 +22,5 @@ void uart_printf(const char *format, ...);
 // DMA support using real EDMA
 bool uart_send_dma(uint8_t *data, uint16_t length);
 void uart_receive_dma(uint8_t *buffer, uint16_t length);
-bool uart_dma_tx_in_progress(void);
-bool uart_dma_rx_in_progress(void);
-void uart_dma_tx_complete(void);
-void uart_dma_rx_complete(void);
 
 #endif /* UART_H */

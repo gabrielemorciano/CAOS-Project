@@ -29,11 +29,6 @@ void dma_test_transfer(void)
     }
     uart_printf("\n");
 
-    // Clear destination buffer first
-    for (size_t i = 0; i < num_elements; i++) {
-        dst_buffer[i] = 0;
-    }
-
     // CRITICAL: Reset DMA channel first
     CH_CSR(DMA_CHANNEL_MEM2MEM) = 0;  // Clear any previous state
     
@@ -112,10 +107,12 @@ bool dma_uart_tx_transfer(uint32_t src_addr, uint32_t dst_addr, uint16_t length)
     TCD_BITER(DMA_CHANNEL_UART_TX)    = length;                 // Beginning iteration count
     TCD_CSR(DMA_CHANNEL_UART_TX)      = (1 << 1);              // Enable interrupt on major loop complete
 
+    uart_printf("DMA TX transfer started\n");
+
+    uart_printf("Waiting for DMA channel %d completion...\n", DMA_CHANNEL_UART_TX);
+
     // Start DMA transfer
     CH_CSR(DMA_CHANNEL_UART_TX) = 1;  // Set START bit
-
-    uart_printf("DMA TX transfer started\n");
 
     // Wait for completion
     dma_wait_for_completion(DMA_CHANNEL_UART_TX, 1000);
@@ -175,20 +172,17 @@ void dma_wait_for_completion(uint8_t channel, uint32_t timeout_ms) {
     TickType_t start_time = xTaskGetTickCount();
     TickType_t timeout = start_time + pdMS_TO_TICKS(timeout_ms);
     
-    uart_printf("Waiting for DMA channel %d completion...\n", channel);
-    
     while (!(CH_CSR(channel) & (1 << 1))) {  // Wait for DONE bit
         if (xTaskGetTickCount() >= timeout) {
             uart_printf("DMA Channel %d Timeout after %d ms\n", channel, timeout_ms);
             uart_printf("CH_CSR: 0x%08X\n", CH_CSR(channel));
             break;
         }
-        vTaskDelay(1);
     }
     
-    TickType_t end_time = xTaskGetTickCount();
-    uint32_t elapsed = pdTICKS_TO_MS(end_time - start_time);
-    uart_printf("DMA channel %d completed in %d ms\n", channel, elapsed);
+    // TickType_t end_time = xTaskGetTickCount();
+    // uint32_t elapsed = pdTICKS_TO_MS(end_time - start_time);
+    // uart_printf("DMA channel %d completed in %d ms\n", channel, elapsed);
 }
 
 // Debug function to print TCD configuration
@@ -228,4 +222,44 @@ void dma_reset_channel(uint8_t channel) {
     TCD_BITER(channel) = 0;
     
     uart_printf("DMA Channel %d reset complete\n", channel);
+}
+
+bool dma_uart_rx_single_byte(uint8_t *buffer, size_t position) {
+    if (dma_is_channel_busy(DMA_CHANNEL_UART_RX) || buffer == NULL) {
+        uart_printf("DMA RX channel busy or invalid buffer\n");
+        return false;
+    }
+
+    // Reset DMA channel
+    CH_CSR(DMA_CHANNEL_UART_RX) = 0;
+
+    // Configure TCD for single byte transfer from UART to buffer
+    TCD_SADDR(DMA_CHANNEL_UART_RX)    = UART_DATA_REG;             // Source: UART DATA register
+    TCD_SOFF(DMA_CHANNEL_UART_RX)     = 0;                         // Source offset: 0 (same register)
+    TCD_ATTR(DMA_CHANNEL_UART_RX)     = (0 << 8) | 0;             // 8-bit transfers
+    TCD_NBYTES(DMA_CHANNEL_UART_RX)   = 1;                         // 1 byte per transfer
+    TCD_SLAST(DMA_CHANNEL_UART_RX)    = 0;                         // No source adjustment
+    
+    TCD_DADDR(DMA_CHANNEL_UART_RX)    = (uint32_t)&buffer[position]; // Destination: specific buffer position
+    TCD_DOFF(DMA_CHANNEL_UART_RX)     = 0;                         // No destination offset (single position)
+    TCD_DLASTSGA(DMA_CHANNEL_UART_RX) = 0;                         // No destination adjustment
+    
+    TCD_CITER(DMA_CHANNEL_UART_RX)    = 1;                         // 1 iteration
+    TCD_BITER(DMA_CHANNEL_UART_RX)    = 1;                         // 1 iteration
+    TCD_CSR(DMA_CHANNEL_UART_RX)      = (1 << 1);                 // Enable interrupt on completion
+
+    // Start DMA transfer
+    CH_CSR(DMA_CHANNEL_UART_RX) = 1;  // Set START bit
+
+    // Wait for completion
+    dma_wait_for_completion(DMA_CHANNEL_UART_RX, 100);
+
+    // Check if completed successfully and clear DONE bit
+    if (CH_CSR(DMA_CHANNEL_UART_RX) & (1 << 1)) {
+        CH_CSR(DMA_CHANNEL_UART_RX) |= (1 << 1);  // Clear DONE bit
+        return true;
+    } else {
+        uart_printf("DMA RX single byte transfer timeout\n");
+        return false;
+    }
 }

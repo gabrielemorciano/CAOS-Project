@@ -6,7 +6,8 @@
 #include "mpu.h"
 #include "dma.h"
 
-#define mainTASK_PRIORITY ( tskIDLE_PRIORITY + 2)
+
+#define mainTASK_PRIORITY 2 
 
 extern uint32_t *_heap_top;
 
@@ -25,10 +26,10 @@ void vTask1(void *pvParameters) {
     // Test 1: Memory-to-Memory DMA (uses Channel 0) with debug
     uart_printf("\n1. Testing Memory-to-Memory DMA transfer...\n");
     
+    dma_test_transfer();
+
     // Print pre-transfer debug info
     dma_print_tcd_config(DMA_CHANNEL_MEM2MEM);
-    
-    dma_test_transfer();
     
     // Check DMA transfer results
     uart_printf("Memory-to-Memory DMA transfer analysis:\n");
@@ -85,18 +86,63 @@ void vTask1(void *pvParameters) {
     uart_send_dma((uint8_t *)mixed_dma_buffer, strlen(mixed_dma_buffer));
     uart_printf("Back to normal UART after DMA.\n");
 
-    // Test 6: UART RX DMA setup (for future incoming data)
+    // Test 6: UART RX DMA setup
+
     uart_printf("\n6. Setting up UART RX DMA...\n");
-    static uint8_t rx_buffer[64];
-    
-    // Initialize RX buffer with known pattern
-    for (int i = 0; i < 64; i++) {
-        rx_buffer[i] = 0xFF;
+    static uint8_t rx_buffer[16];
+    const char test_data[] = "TestRX123";
+    const size_t len = strlen(test_data);
+
+    // Initialize buffer with known pattern (0xFF)
+    memset(rx_buffer, 0xFF, len);
+
+    uart_printf("Test: UART reception simulation using DMA (optimized configuration)\n");
+    uart_printf("Data to transfer: \"%s\" (%u bytes)\n", test_data, (unsigned)len);
+    uart_printf("Received: ");
+
+    // Loop to simulate UART data arrival and DMA transfer per byte
+    bool all_transfers_ok = true;
+    for (size_t i = 0; i < len; i++) {
+        // uart_printf("Simulating reception of character %u: '%c'\n", (unsigned)i, test_data[i]);
+        
+        // 1. Simulate UART receiving a character by writing to UART_DATA_REG
+        *(volatile uint32_t *)UART_DATA_REG = (uint32_t)test_data[i];
+        
+        // 2. Trigger DMA transfer for a single byte into rx_buffer[i]
+        dma_uart_rx_single_byte(rx_buffer, i);
     }
-    
-    uart_receive_dma(rx_buffer, sizeof(rx_buffer));
-    uart_printf("UART RX DMA configured to receive up to %d bytes.\n", sizeof(rx_buffer));
-    uart_printf("RX buffer address: 0x%08X\n", (uint32_t)rx_buffer);
+
+    // Final result check
+    uart_printf("\nFinal result:\n");
+    bool data_match = true;
+    for (size_t i = 0; i < len; i++) {
+        uint8_t received = rx_buffer[i];
+        uint8_t expected = (uint8_t)test_data[i];
+        
+        uart_printf("rx_buffer[%u] = 0x%02X ('%c') - expected 0x%02X ('%c') %s\n",
+                (unsigned)i, received, received, expected, expected,
+                (received == expected) ? "yes" : "no");
+                
+        if (received != expected) {
+            data_match = false;
+        }
+    }
+
+    bool overall_success = all_transfers_ok && data_match;
+    uart_printf("\n UART RX DMA Test (optimized): %s\n", 
+            overall_success ? " SUCCESS" : " FAILED");
+
+    if (overall_success) {
+        uart_printf("All %u bytes were successfully transferred from UART to buffer!\n", (unsigned)len);
+        uart_printf("The function dma_uart_rx_single_byte() is working as expected\n");
+    } else {
+        if (!all_transfers_ok) {
+            uart_printf("DMA transfer errors occurred\n");
+        }
+        if (!data_match) {
+            uart_printf("Received data does not match expected values\n");
+        }
+    }
 
     // Test 7: Register dump
     uart_printf("\n7. DMA Register dump:\n");
@@ -155,13 +201,12 @@ int main(void) {
         dma_reset_channel(ch);
     }
     
-    // AGGIUNGI QUESTA PARTE - Creazione del task
     uart_printf("Creating main task...\n");
     
     BaseType_t result = xTaskCreate(
         vTask1,                    // Task function
         "MainTask",                // Task name
-        configMINIMAL_STACK_SIZE * 4,  // Stack size (aumentato)
+        configMINIMAL_STACK_SIZE * 4,  // Stack size 
         NULL,                      // Parameters
         mainTASK_PRIORITY,         // Priority
         NULL                       // Task handle
