@@ -23,9 +23,6 @@ void uart_send_char(char c) {
     // Wait for TX Complete
     while (!(*status_reg & UART_STATUS_TX_COMPLETE)); // Wait until transmit complete flag is set
     
-    // Clear TX Complete Flag by Writing to Status Register
-    *status_reg = *status_reg & ~UART_STATUS_TX_COMPLETE; // Clear TX complete flag
-    
     // Write character to UART
     *data_reg = (uint32_t)c;
     
