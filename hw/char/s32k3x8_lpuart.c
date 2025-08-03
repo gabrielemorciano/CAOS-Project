@@ -16,7 +16,6 @@ static const MemoryRegionOps lpuart_ops = {
     .endianness = DEVICE_LITTLE_ENDIAN,
 };
 
-
 /*
  * MMIO read callback for the UART registers.
  *
@@ -48,8 +47,6 @@ uint64_t lpuart_read(void *opaque, hwaddr addr, unsigned size) {
     }
 }
 
-
-
 /*
  * MMIO write callback for the UART registers.
  *
@@ -62,7 +59,6 @@ uint64_t lpuart_read(void *opaque, hwaddr addr, unsigned size) {
  *   val    - Value to write to the register.
  *   size   - Size of the write access.
  */
-
 void lpuart_write(void *opaque, hwaddr addr, uint64_t val, unsigned size)
 {
     S32K3X8LpuartState *s = opaque;
@@ -108,9 +104,7 @@ void lpuart_write(void *opaque, hwaddr addr, uint64_t val, unsigned size)
         default:
             break;
     }
-}
-
-
+} // <-- AGGIUNGI questa parentesi che mancava!
 
 /*
  * Realize (initialize) the UART device.
@@ -123,29 +117,27 @@ void lpuart_write(void *opaque, hwaddr addr, uint64_t val, unsigned size)
  *   dev  - The device state for the UART.
  *   errp - Pointer to error reporting structure.
  */
-
 void lpuart_realize(DeviceState *dev, Error **errp) {
-    S32K3X8LpuartState *s = S32K3X8_LPUART(dev);
+    S32K3X8LpuartState *state = S32K3X8_LPUART(dev); // Rinominato da 's' a 'state'
 
     // Set initial UART state
-    s->baud_rate = 115200;
-    s->control = 0;
-    s->status = LPUART_STATUS_TX_COMPLETE;  // Start in TX ready state
-    s->data = 0;
-    s->output = stdout; // Output goes to standard output
+    state->baud_rate = 115200;
+    state->control = 0;
+    state->status = LPUART_STATUS_TX_COMPLETE;  // Start in TX ready state
+    state->data = 0;
+    state->output = stdout; // Output goes to standard output
 
     // Register the MMIO region for this device
-    memory_region_init_io(&s->mem, OBJECT(s), &lpuart_ops, s,
+    memory_region_init_io(&state->mem, OBJECT(state), &lpuart_ops, state,
                           "s32k3x8_lpuart", 0x1000);
-    sysbus_init_mmio(SYS_BUS_DEVICE(s), &s->mem);
+    sysbus_init_mmio(SYS_BUS_DEVICE(state), &state->mem);
 
     // Initialize the IRQ line for the device
-    sysbus_init_irq(SYS_BUS_DEVICE(s), &s->irq); 
+    sysbus_init_irq(SYS_BUS_DEVICE(state), &state->irq); 
 
     // Map MMIO region to base address
-    sysbus_mmio_map(SYS_BUS_DEVICE(s), 0, S32K3X8_LPUART0_BASE);
+    sysbus_mmio_map(SYS_BUS_DEVICE(state), 0, S32K3X8_LPUART0_BASE);
 }
-
 
 /*
  * Initialize the UART device class.
@@ -157,8 +149,7 @@ void lpuart_realize(DeviceState *dev, Error **errp) {
  *   klass - The object class for the UART device.
  *   data  - Additional data.
  */
-
- void lpuart_class_init(ObjectClass *klass, void *data) {
+void lpuart_class_init(ObjectClass *klass, void *data) {
     DeviceClass *dc = DEVICE_CLASS(klass);
     dc->realize = lpuart_realize;
 }
@@ -168,7 +159,6 @@ void lpuart_realize(DeviceState *dev, Error **errp) {
  *
  * This structure registers the device type and links the class initialization.
  */
-
 static const TypeInfo lpuart_class_info = {
     .name = TYPE_S32K3X8_LPUART,
     .parent = TYPE_SYS_BUS_DEVICE,
@@ -181,7 +171,6 @@ static const TypeInfo lpuart_class_info = {
  *
  * This function is auto-invoked during QEMU startup.
  */
-
 static void lpuart_register_types(void) {
     type_register_static(&lpuart_class_info);
 }

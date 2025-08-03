@@ -13,11 +13,14 @@
 #include "hw/qdev-properties.h"     // Library to include qdev-core.h for DeviceState (handling device properties in QEMU's device model)
 #include "hw/qdev-clock.h"          // Deals with clock management for QEMU devices, handling time and synchronization
 #include "qom/object.h"             // Library to use TypeInfo (object system in QEMU, allowing type introspection and manipulation)
+#include "hw/arm/s32k3x8_mpu.h"  /* MPU device header */
 
 
 #define TYPE_S32K3X8_MACHINE MACHINE_TYPE_NAME("s32k3x8")  // QEMU machine type name
 OBJECT_DECLARE_TYPE(S32K3X8MachineState, MachineClass, S32K3X8_MACHINE)   // Declare a new object type and associate it with the MachineClass
 
+/* MPU base address in system control space (same as CPU register map) */
+#define S32K3X8_MPU_BASE  0xE000ED90
 
 #define SYSCLK_FRQ 24000000             // Main SYSCLK frequency in Hz
 #define FLASH_BASE_ADDRESS 0x00000000
@@ -33,6 +36,7 @@ struct S32K3X8MachineState {
     Clock *sysclk;
     SysBusDevice *uart;  // Add UART device
     SysBusDevice *dma; //DMA controller
+    SysBusDevice *mpu;
     qemu_irq irq;        // Add IRQ line
 };
 

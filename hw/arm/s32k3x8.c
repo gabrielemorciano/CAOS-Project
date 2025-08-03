@@ -1,6 +1,7 @@
 #include "hw/arm/s32k3x8.h"
 #include "hw/char/s32k3x8_lpuart.h"
 #include "hw/dma/s32k3x8_dma.h"
+#include "hw/arm/s32k3x8_mpu.h"
 
 /* Initialize the auxiliary RAM region @mr and map it into
  * the memory map at @base.
@@ -157,6 +158,13 @@ static void s32k3x8_common_init(MachineState *machine)          // Initializes a
     sysbus_realize_and_unref(mms->dma, &error_fatal);
     sysbus_mmio_map(mms->dma, 0, 0x4020C000);
     sysbus_mmio_map(mms->dma, 1, 0x40210000);
+
+    // MPU 
+    mms->mpu = SYS_BUS_DEVICE(qdev_new(TYPE_S32K3X8_MPU));
+    sysbus_realize(mms->mpu, &error_fatal);
+    sysbus_mmio_map(mms->mpu, 0, S32K3X8_MPU_BASE); 
+    printf("S32K3X8: MPU initialized at 0x%08X\n", S32K3X8_MPU_BASE);
+        
     
 }
 
