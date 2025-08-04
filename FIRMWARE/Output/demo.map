@@ -1596,25 +1596,25 @@ LOAD linker stubs
  .debug_line    0x000000000000622f      0x972 ./Output/dma.o
  .debug_line    0x0000000000006ba1      0x3ae ./Output/mpu.o
 
-.debug_str      0x0000000000000000    0x15fef
- .debug_str     0x0000000000000000    0x127ff ./Output/main.o
-                                      0x12a7a (size before relaxing)
- .debug_str     0x00000000000127ff      0x12a ./Output/startup.o
-                                       0x4194 (size before relaxing)
- .debug_str     0x0000000000012929      0x248 ./Output/list.o
-                                       0xfefe (size before relaxing)
- .debug_str     0x0000000000012b71     0x21ef ./Output/tasks.o
-                                      0x136a5 (size before relaxing)
- .debug_str     0x0000000000014d60      0x73b ./Output/heap_4.o
-                                      0x11a51 (size before relaxing)
- .debug_str     0x000000000001549b      0x8c4 ./Output/port.o
-                                       0xf4e4 (size before relaxing)
- .debug_str     0x0000000000015d5f       0xa7 ./Output/uart.o
-                                      0x1294e (size before relaxing)
- .debug_str     0x0000000000015e06       0x99 ./Output/dma.o
-                                       0xf3c4 (size before relaxing)
- .debug_str     0x0000000000015e9f      0x150 ./Output/mpu.o
-                                       0x41aa (size before relaxing)
+.debug_str      0x0000000000000000    0x15fe6
+ .debug_str     0x0000000000000000    0x127f6 ./Output/main.o
+                                      0x12a71 (size before relaxing)
+ .debug_str     0x00000000000127f6      0x12a ./Output/startup.o
+                                       0x418b (size before relaxing)
+ .debug_str     0x0000000000012920      0x248 ./Output/list.o
+                                       0xfef5 (size before relaxing)
+ .debug_str     0x0000000000012b68     0x21ef ./Output/tasks.o
+                                      0x1369c (size before relaxing)
+ .debug_str     0x0000000000014d57      0x73b ./Output/heap_4.o
+                                      0x11a48 (size before relaxing)
+ .debug_str     0x0000000000015492      0x8c4 ./Output/port.o
+                                       0xf4db (size before relaxing)
+ .debug_str     0x0000000000015d56       0xa7 ./Output/uart.o
+                                      0x12945 (size before relaxing)
+ .debug_str     0x0000000000015dfd       0x99 ./Output/dma.o
+                                       0xf3bb (size before relaxing)
+ .debug_str     0x0000000000015e96      0x150 ./Output/mpu.o
+                                       0x41a1 (size before relaxing)
 
 .comment        0x0000000000000000       0x88
  .comment       0x0000000000000000       0x88 ./Output/main.o

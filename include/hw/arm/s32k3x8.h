@@ -34,10 +34,10 @@ struct S32K3X8MachineState {
     MemoryRegion sram2;
     MemoryRegion flash;
     Clock *sysclk;
-    SysBusDevice *uart;  // Add UART device
-    SysBusDevice *dma; //DMA controller
-    SysBusDevice *mpu;
-    qemu_irq irq;        // Add IRQ line
+    SysBusDevice *uart;  // UART device
+    SysBusDevice *dma; // DMA controller
+    SysBusDevice *mpu;  // MPU controller
+    qemu_irq irq;        // IRQ line
 };
 
 #endif // S32K3X8EVB_H

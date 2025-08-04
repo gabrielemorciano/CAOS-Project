@@ -104,7 +104,7 @@ void lpuart_write(void *opaque, hwaddr addr, uint64_t val, unsigned size)
         default:
             break;
     }
-} // <-- AGGIUNGI questa parentesi che mancava!
+}
 
 /*
  * Realize (initialize) the UART device.
@@ -118,25 +118,25 @@ void lpuart_write(void *opaque, hwaddr addr, uint64_t val, unsigned size)
  *   errp - Pointer to error reporting structure.
  */
 void lpuart_realize(DeviceState *dev, Error **errp) {
-    S32K3X8LpuartState *state = S32K3X8_LPUART(dev); // Rinominato da 's' a 'state'
+    S32K3X8LpuartState *s = S32K3X8_LPUART(dev);
 
     // Set initial UART state
-    state->baud_rate = 115200;
-    state->control = 0;
-    state->status = LPUART_STATUS_TX_COMPLETE;  // Start in TX ready state
-    state->data = 0;
-    state->output = stdout; // Output goes to standard output
+    s->baud_rate = 115200;
+    s->control = 0;
+    s->status = LPUART_STATUS_TX_COMPLETE;  // Start in TX ready state
+    s->data = 0;
+    s->output = stdout; // Output goes to standard output
 
     // Register the MMIO region for this device
-    memory_region_init_io(&state->mem, OBJECT(state), &lpuart_ops, state,
+    memory_region_init_io(&s->mem, OBJECT(s), &lpuart_ops, s,
                           "s32k3x8_lpuart", 0x1000);
-    sysbus_init_mmio(SYS_BUS_DEVICE(state), &state->mem);
+    sysbus_init_mmio(SYS_BUS_DEVICE(s), &s->mem);
 
     // Initialize the IRQ line for the device
-    sysbus_init_irq(SYS_BUS_DEVICE(state), &state->irq); 
+    sysbus_init_irq(SYS_BUS_DEVICE(s), &s->irq); 
 
     // Map MMIO region to base address
-    sysbus_mmio_map(SYS_BUS_DEVICE(state), 0, S32K3X8_LPUART0_BASE);
+    sysbus_mmio_map(SYS_BUS_DEVICE(s), 0, S32K3X8_LPUART0_BASE);
 }
 
 /*

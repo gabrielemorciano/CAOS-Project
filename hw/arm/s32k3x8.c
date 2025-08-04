@@ -163,7 +163,6 @@ static void s32k3x8_common_init(MachineState *machine)          // Initializes a
     mms->mpu = SYS_BUS_DEVICE(qdev_new(TYPE_S32K3X8_MPU));
     sysbus_realize(mms->mpu, &error_fatal);
     sysbus_mmio_map(mms->mpu, 0, S32K3X8_MPU_BASE); 
-    printf("S32K3X8: MPU initialized at 0x%08X\n", S32K3X8_MPU_BASE);
         
     
 }
