@@ -1,6 +1,23 @@
 #include "qemu/osdep.h"
 #include "hw/dma/s32k3x8_dma.h"
 
+static void edma_update_irq(S32K3EDMAState *s, int ch)
+{
+    bool irq_pend = false;
+
+    /* Interrupt on major-loop-complete? */
+    if (s->CH_DONE[ch] && (s->tcd[ch].CSR & EDMA_TCD_CSR_INTMAJOR)) {
+        irq_pend = true;
+    }
+    
+    /* Error conditions */
+    if (s->CH_CSR[ch] & EDMA_CSR_ERROR) {
+        irq_pend = true;
+    }
+    
+    qemu_set_irq(s->irq[ch], irq_pend);
+}
+
 static void edma_transfer(S32K3EDMAState *s, int ch)
 {
     EDMATCD *tcd = &s->tcd[ch]; // Get the Transfer Control Descriptor (TCD) for the channel
@@ -33,7 +50,7 @@ static void edma_transfer(S32K3EDMAState *s, int ch)
 
     s->CH_DONE[ch] = 1; // Mark the channel as done
     s->CH_CSR[ch] &= ~0x1;         // Clear the START bit
-    s->CH_CSR[ch] |= (1 << 1);     // Set the INTMAJOR bit to indicate transfer completion
+    edma_update_irq(s, ch);
 }
 
 
@@ -128,9 +145,40 @@ static void edma_init(Object *obj)
     sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->tcd_mem); // Map TCD region to system bus
 }
 
+static void edma_realize(DeviceState *dev, Error **errp)
+{
+    S32K3EDMAState *s = S32K3_EDMA(dev);
+    
+    /* Initialize control registers */
+    s->CSR = 0;
+    s->ES = 0;
+    
+    /* Initialize TCD structures */
+    for (int i = 0; i < EDMA_NUM_CHANNELS; i++) {
+        memset(&s->tcd[i], 0, sizeof(EDMATCD));
+        s->CH_CSR[i] = 0;
+        s->CH_DONE[i] = 0;
+    }
+
+    /* Initialize memory regions */
+    memory_region_init_io(&s->iomem, OBJECT(s), &edma_ctrl_ops, s,
+                          "s32k3-edma", EDMA_REG_SIZE);
+    sysbus_init_mmio(SYS_BUS_DEVICE(s), &s->iomem);
+    
+    memory_region_init_io(&s->tcd_mem, OBJECT(s), &edma_tcd_ops, s,
+                          "s32k3-edma-tcd", 0x1000);
+    sysbus_init_mmio(SYS_BUS_DEVICE(s), &s->tcd_mem);
+
+    /* CRITICAL: Initialize IRQ lines - one per channel */
+    for (int i = 0; i < EDMA_NUM_CHANNELS; i++) {
+        sysbus_init_irq(SYS_BUS_DEVICE(s), &s->irq[i]);
+    }
+}
+
 static void edma_class_init(ObjectClass *klass, void *data)
 {
     DeviceClass *dc = DEVICE_CLASS(klass);
+    dc->realize = edma_realize;
     dc->desc = "S32K3x8 eDMA";
 }
 

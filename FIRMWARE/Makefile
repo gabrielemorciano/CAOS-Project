@@ -68,7 +68,7 @@ OBJS := $(filter %.o,$(patsubst %.c,$(OUTPUT_DIR)/%.o,$(notdir $(SOURCE_FILES)))
 
 # QEMU execution settings
 QEMU             := ../build/qemu-system-arm
-QEMU_FLAGS       := -M s32k3x8 -nographic
+QEMU_FLAGS       := -M s32k3x8 -nographic 
 QEMU_EXEC        := $(QEMU) $(QEMU_FLAGS) -kernel $(ELF)
 
 .PHONY: all clean cleanobj qemu_start qemu_debug gdb_start

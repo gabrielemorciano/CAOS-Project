@@ -26,59 +26,81 @@ extern uint32_t _estack; // Top of the stack (initial SP value)
 // Interrupt Vector Table placed in the .isr_vector section and marked as used to avoid linker removal
 const uint32_t* isr_vector[] __attribute__((section(".isr_vector"), used)) =
 {
-    ( uint32_t * ) &_estack,                // Stack pointer
-    ( uint32_t * ) &Reset_Handler,          // Reset Handler
-    ( uint32_t * ) &Default_Handler,        // NMI Handler
-    ( uint32_t * ) &HardFault_Handler,      // HardFault Handler
-    ( uint32_t * ) &MemManage_Handler,      // MemManage Handler
-    ( uint32_t * ) &Default_Handler,        // BusFault Handlercle
-    ( uint32_t * ) &Default_Handler,        // UsageFault Handler
-    0,                                      // Reserved
-    0,                                      // Reserved
-    0,                                      // Reserved
-    0,                                      // Reserved
-    ( uint32_t * ) &vPortSVCHandler,        // SVC Handler (FreeRTOS)
-    ( uint32_t * ) &Default_Handler,        // DebugMon Handler
-    0,                                      // Reserved
-    ( uint32_t * ) &xPortPendSVHandler,     // PendSV Handler (FreeRTOS)
-    ( uint32_t * ) &xPortSysTickHandler,    // SysTick Handler (FreeRTOS)
-    // Add your hardware-specific interrupt handlers here
-    0,                                      // Placeholder for interrupt 0
-    0,                                      // Placeholder for interrupt 1
-    0,                                      // Placeholder for interrupt 2
-    0,                                      // Placeholder for interrupt 3
+    ( uint32_t * ) &_estack,                // 0: Stack pointer
+    ( uint32_t * ) &Reset_Handler,          // 1: Reset Handler
+    ( uint32_t * ) &Default_Handler,        // 2: NMI Handler
+    ( uint32_t * ) &HardFault_Handler,      // 3: HardFault Handler
+    ( uint32_t * ) &MemManage_Handler,      // 4: MemManage Handler
+    ( uint32_t * ) &Default_Handler,        // 5: BusFault Handler
+    ( uint32_t * ) &Default_Handler,        // 6: UsageFault Handler
+    0,                                      // 7: Reserved
+    0,                                      // 8: Reserved
+    0,                                      // 9: Reserved
+    0,                                      // 10: Reserved
+    ( uint32_t * ) &vPortSVCHandler,        // 11: SVC Handler (FreeRTOS)
+    ( uint32_t * ) &Default_Handler,        // 12: DebugMon Handler
+    0,                                      // 13: Reserved
+    ( uint32_t * ) &xPortPendSVHandler,     // 14: PendSV Handler (FreeRTOS)
+    ( uint32_t * ) &xPortSysTickHandler,    // 15: SysTick Handler (FreeRTOS)
+    
+    // External Interrupts (IRQ 0-15)
+    ( uint32_t * ) &Default_Handler,        // 16: IRQ 0
+    ( uint32_t * ) &Default_Handler,        // 17: IRQ 1
+    ( uint32_t * ) &Default_Handler,        // 18: IRQ 2
+    ( uint32_t * ) &Default_Handler,        // 19: IRQ 3
+    ( uint32_t * ) &Default_Handler,        // 20: IRQ 4 - DMA TCD 0
+    ( uint32_t * ) &Default_Handler,        // 21: IRQ 5 - DMA TCD 1
+    ( uint32_t * ) &Default_Handler,        // 22: IRQ 6 - DMA TCD 2
+    ( uint32_t * ) &Default_Handler,        // 23: IRQ 7 - DMA TCD 3
+    ( uint32_t * ) &Default_Handler,        // 24: IRQ 8
+    ( uint32_t * ) &Default_Handler,        // 25: IRQ 9
+    ( uint32_t * ) &Default_Handler,        // 26: IRQ 10
+    ( uint32_t * ) &Default_Handler,        // 27: IRQ 11
+    ( uint32_t * ) &Default_Handler,        // 28: IRQ 12
+    ( uint32_t * ) &Default_Handler,        // 29: IRQ 13
+    ( uint32_t * ) &Default_Handler,        // 30: IRQ 14
+    ( uint32_t * ) &Default_Handler,        // 31: IRQ 15
+    
+    [32 ... 156] = ( uint32_t * ) &Default_Handler,  // IRQ 16-140
+    ( uint32_t * ) &Default_Handler,        // 157: IRQ 141 - LPUART0
+    [158 ... 175] = ( uint32_t * ) &Default_Handler, 
 };
 
    // System reset handler: runs after MCU reset
-   void Reset_Handler(void)
-   {
-       // Set the Vector Table Offset Register to point to the vector table
-       SCB_VTOR = (uint32_t)&isr_vector;
-       uart_printf("isr_vector address: %x\n", &isr_vector);
-       
-       // Confirm VTOR value
-       uart_printf("SCB_VTOR = %x\n", SCB_VTOR);
-       
-       // Copy initialized data from Flash (_sidata) to SRAM (_sdata to _edata)
-       uint32_t *src = &_sidata;
-       uint32_t *dst = &_sdata;
-       while (dst < &_edata)
-       {
-           *dst++ = *src++;
-       }
-   
-       // Zero-initialize the .bss section
-       dst = &_sbss;
-       while (dst < &_ebss)
-       {
-           *dst++ = 0;
-       }
-       
-       // Initialize Memory Protection Unit
-       mpu_init();
+void Reset_Handler(void)
+{
+    // Set the Vector Table Offset Register to point to the vector table
+    SCB_VTOR = (uint32_t)&isr_vector;
+    
+    // Copy initialized data from Flash (_sidata) to SRAM (_sdata to _edata)
+    uint32_t *src = &_sidata;
+    uint32_t *dst = &_sdata;
+    while (dst < &_edata)
+    {
+        *dst++ = *src++;
+    }
 
-       main();
-   }
+    // Zero-initialize the .bss section
+    dst = &_sbss;
+    while (dst < &_ebss)
+    {
+        *dst++ = 0;
+    }
+    
+    // Initialize UART BEFORE any uart_printf calls
+    uart_init(115200);
+    
+    // Now we can safely use uart_printf
+    uart_printf("=== System Boot ===\n");
+    uart_printf("isr_vector address: 0x%08X\n", (uint32_t)&isr_vector);
+    uart_printf("SCB_VTOR = 0x%08X\n", SCB_VTOR);
+    
+    // Initialize Memory Protection Unit
+    mpu_init();
+    
+    // Jump to main
+    main();
+}
 
 // Default handler: enters infinite loop on unhandled exceptions
 void Default_Handler(void)

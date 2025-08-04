@@ -103,6 +103,7 @@ static void s32k3x8_common_init(MachineState *machine)          // Initializes a
     armv7m = DEVICE(&mms->armv7m);  // Convert the child object to a generic device type for further interactions
     qdev_connect_clock_in(armv7m, "cpuclk", mms->sysclk);   // Connect the system clock to the CPU clock
     qdev_prop_set_string(armv7m, "cpu-type", machine->cpu_type);
+    qdev_prop_set_uint32(armv7m, "num-irq", 200);
 
     /*
     * Link the system memory to the CPU object.
@@ -150,14 +151,20 @@ static void s32k3x8_common_init(MachineState *machine)          // Initializes a
     // UART
     mms->uart = SYS_BUS_DEVICE(sysbus_create_simple(TYPE_S32K3X8_LPUART, 0x40328000 , NULL));
 
-    // Initialize UART interrupt handling: connect GPIO output for UART IRQ.
-    qdev_init_gpio_out(DEVICE(mms->uart), &mms->irq, 1);
+    // Connect LPUART0 to vector 157 (not IRQ 141)
+    sysbus_connect_irq(mms->uart, 0, qdev_get_gpio_in(armv7m, 141));
 
     // DMA
     mms->dma = SYS_BUS_DEVICE(qdev_new(TYPE_S32K3_EDMA));
     sysbus_realize_and_unref(mms->dma, &error_fatal);
     sysbus_mmio_map(mms->dma, 0, 0x4020C000);
     sysbus_mmio_map(mms->dma, 1, 0x40210000);
+
+    const int dma_vectors[EDMA_NUM_CHANNELS] = {4, 5, 6, 7};
+    for (int ch = 0; ch < EDMA_NUM_CHANNELS; ch++) {
+        qemu_irq in = qdev_get_gpio_in(armv7m, dma_vectors[ch]);
+        sysbus_connect_irq(mms->dma, ch, in);
+    }
 
     // MPU 
     mms->mpu = SYS_BUS_DEVICE(qdev_new(TYPE_S32K3X8_MPU));

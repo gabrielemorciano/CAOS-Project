@@ -3,14 +3,17 @@
 
 #include "hw/sysbus.h"
 #include "qemu/timer.h"
+#include "hw/irq.h"
 #include "qemu/log.h"
 #include "qemu/module.h"
 #include <stdint.h>
 
-#define EDMA_NUM_CHANNELS 32    // Define the number of eDMA channels
+#define EDMA_NUM_CHANNELS 4    // Define the number of eDMA channels
 #define EDMA_BASE_ADDR    0x4020C000    // Define the base address of the eDMA controller
 #define TCD_BASE_ADDR     0x40210000    // Define the base address of the TCD memory
 #define EDMA_REG_SIZE     0x1800    // Define the size of the register space
+#define EDMA_CSR_ERROR        (1 << 2)
+#define EDMA_TCD_CSR_INTMAJOR (1 << 1)
 #define TYPE_S32K3_EDMA "s32k3-edma"
 
 typedef struct QEMU_PACKED {    // Define the structure for a TCD (Transfer Control Descriptor)
@@ -38,6 +41,7 @@ struct S32K3EDMAState {
 
     uint32_t CSR;   // Global control and status register (not per channel)
     uint32_t ES;    // Error status register
+    qemu_irq irq[EDMA_NUM_CHANNELS];
 };
 
 OBJECT_DECLARE_SIMPLE_TYPE(S32K3EDMAState, S32K3_EDMA)  // Declare a QEMU object type for the eDMA device

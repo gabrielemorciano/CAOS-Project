@@ -10,83 +10,81 @@ static const MemoryRegionOps mpu_ops = {
     },
 };
 
+static bool mpu_is_access_allowed(S32K3X8MpuState *s, hwaddr addr, bool is_write) {
+    for (int i = 0; i < MPU_REGIONS_MAX; i++) {
+        if (!s->regions[i].enabled) {
+            continue;
+        }
+
+        uint32_t base = s->regions[i].base_addr;
+        uint32_t rasr = s->regions[i].attr_size;
+        uint32_t size_encoding = (rasr >> 1) & 0x1F; // bits [5:1]
+        uint32_t region_size = 1 << (size_encoding + 1);
+
+        if (addr >= base && addr < (base + region_size)) {
+            uint32_t ap = (rasr >> 24) & 0x7;
+            // Basic check: AP=0 (no access), AP=1 (priv RW), AP=3 (full access)
+            if (ap == 0) return false; // No access at all
+            if (ap == 1 && is_write) return false; // Privileged R/W only
+            return true; // Allowed
+        }
+    }
+    // No region matched
+    return false;
+}
+
+
 uint64_t s32k3x8_mpu_read(void *opaque, hwaddr addr, unsigned size)
 {
     S32K3X8MpuState *s = S32K3X8_MPU(opaque);
-    
-    switch (addr) {
-    case OFF_TYPE:
-        // 8 regions supported, separate instruction and data regions
-        return (MPU_REGIONS_MAX << 8) | 0x1;
-        
-    case OFF_CTRL:
-        return s->mpu_ctrl;
-        
-    case OFF_RNR:
-        return s->mpu_rnr;
-        
-    case OFF_RBAR:
-        // If the region number is out of bounds, return 0
-        if (s->mpu_rnr >= MPU_REGIONS_MAX) {
-            return 0;
-        }
-        // Return the base address of the currently selected region
-        return s->regions[s->mpu_rnr].base_addr;
-        
-    case OFF_RASR:
-        // If the region number is invalid, return 0
-        if (s->mpu_rnr >= MPU_REGIONS_MAX) {
-            return 0;
-        }
-        // Return the attribute and size configuration of the selected region
-        return s->regions[s->mpu_rnr].attr_size;
-        
-    default:
+
+    if (!mpu_is_access_allowed(s, addr, false)) {
+        cpu_abort(CPU(s), "MPU: Memory read violation at address 0x%" HWADDR_PRIx "\n", addr);
         return 0;
     }
+
+    switch (addr) {
+    case OFF_TYPE:  return (MPU_REGIONS_MAX << 8) | 0x1;
+    case OFF_CTRL:  return s->mpu_ctrl;
+    case OFF_RNR:   return s->mpu_rnr;
+    case OFF_RBAR:  return s->mpu_rnr < MPU_REGIONS_MAX ? s->regions[s->mpu_rnr].base_addr : 0;
+    case OFF_RASR:  return s->mpu_rnr < MPU_REGIONS_MAX ? s->regions[s->mpu_rnr].attr_size : 0;
+    default:        return 0;
+    }
 }
 
-void s32k3x8_mpu_write(void *opaque, hwaddr addr,
-                       uint64_t val, unsigned size)
+
+void s32k3x8_mpu_write(void *opaque, hwaddr addr, uint64_t val, unsigned size)
 {
     S32K3X8MpuState *s = S32K3X8_MPU(opaque);
-    
+
+    if (!mpu_is_access_allowed(s, addr, true)) {
+        cpu_abort(CPU(s), "MPU: Memory write violation at address 0x%" HWADDR_PRIx "\n", addr);
+        return;
+    }
+
     switch (addr) {
     case OFF_CTRL:
-        // Only bits [2:0] are writable (EN, HFNMIENA, PRIVDEFENA)
         s->mpu_ctrl = val & 0x7;
         break;
-        
     case OFF_RNR:
-        // Write to the MPU_RNR (Region Number Register)
         s->mpu_rnr = val & 0x7;
         break;
-        
     case OFF_RBAR:
-        // Only valid if the currently selected region is in range
-        if (s->mpu_rnr >= MPU_REGIONS_MAX) {
-            return;
-        }
-        // Base address must be aligned to 32 bytes (lower 5 bits = 0)
-        s->regions[s->mpu_rnr].base_addr = val & 0xFFFFFFE0;
+        if (s->mpu_rnr < MPU_REGIONS_MAX)
+            s->regions[s->mpu_rnr].base_addr = val & 0xFFFFFFE0;
         break;
-        
     case OFF_RASR:
-        // Only valid if the selected region index is valid
-        if (s->mpu_rnr >= MPU_REGIONS_MAX) {
-            return;
+        if (s->mpu_rnr < MPU_REGIONS_MAX) {
+            s->regions[s->mpu_rnr].attr_size = val;
+            s->regions[s->mpu_rnr].enabled = (val & 0x1) != 0;
         }
-        // Store full register value (attributes and size)
-        s->regions[s->mpu_rnr].attr_size = val;
-
-        // Extract enable bit (bit 0)
-        s->regions[s->mpu_rnr].enabled = (val & 0x1) != 0;
         break;
-        
     default:
         break;
     }
 }
+
 
 void s32k3x8_mpu_reset(DeviceState *dev)
 {

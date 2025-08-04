@@ -26,7 +26,6 @@ void uart_send_char(char c) {
     // Write character to UART
     *data_reg = (uint32_t)c;
     
-    while (!(*status_reg & UART_STATUS_TX_COMPLETE)); // Wait again for TX complete
 }
 
 // Send formatted text over UART 

@@ -11,7 +11,7 @@
 #define UART_STAT_REG   (UART_BASE_ADDR + 0x14)
 #define UART_DATA_REG   (UART_BASE_ADDR + 0x1C)
 
-#define UART_STATUS_TX_COMPLETE (1 << 0)
+#define UART_STATUS_TX_COMPLETE (1 << 23)
 #define UART_CTRL_INTERRUPT_ENABLE (1 << 1)
 
 // Function prototypes

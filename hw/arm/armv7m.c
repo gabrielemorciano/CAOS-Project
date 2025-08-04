@@ -552,6 +552,7 @@ static Property armv7m_properties[] = {
     DEFINE_PROP_BOOL("dsp", ARMv7MState, dsp, true),
     DEFINE_PROP_UINT32("mpu-ns-regions", ARMv7MState, mpu_ns_regions, UINT_MAX),
     DEFINE_PROP_UINT32("mpu-s-regions", ARMv7MState, mpu_s_regions, UINT_MAX),
+    DEFINE_PROP_UINT32("nvectors", ARMv7MState, nvic.num_irq, 240),
     DEFINE_PROP_END_OF_LIST(),
 };
 
@@ -573,6 +574,7 @@ static void armv7m_class_init(ObjectClass *klass, void *data)
     dc->realize = armv7m_realize;
     dc->vmsd = &vmstate_armv7m;
     device_class_set_props(dc, armv7m_properties);
+    
 }
 
 static const TypeInfo armv7m_info = {
