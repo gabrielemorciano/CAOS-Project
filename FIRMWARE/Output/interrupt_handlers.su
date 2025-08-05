@@ -1,0 +1,7 @@
+interrupt_handlers.c:26:6:DMA_CH0_IRQHandler	8	static
+interrupt_handlers.c:36:6:DMA_CH1_IRQHandler	8	static
+interrupt_handlers.c:46:6:DMA_CH2_IRQHandler	8	static
+interrupt_handlers.c:56:6:DMA_CH3_IRQHandler	8	static
+interrupt_handlers.c:68:6:LPUART0_IRQHandler	8	static
+interrupt_handlers.c:76:6:enable_interrupt_monitoring	0	static
+interrupt_handlers.c:82:6:disable_interrupt_monitoring	0	static

@@ -4,4 +4,3 @@ dma.c:117:6:dma_uart_rx_transfer	24	static
 dma.c:151:6:dma_is_channel_busy	0	static
 dma.c:157:6:dma_print_tcd_config	16	static
 dma.c:175:6:dma_reset_channel	0	static
-dma.c:195:6:dma_uart_rx_single_byte_freertos	16	static

@@ -12,7 +12,7 @@
 #define UART_DATA_REG   (UART_BASE_ADDR + 0x1C)
 
 #define UART_STATUS_TX_COMPLETE (1 << 23)
-#define UART_CTRL_INTERRUPT_ENABLE (1 << 1)
+#define UART_CTRL_INTERRUPT_ENABLE (1 << 22)
 
 // Function prototypes
 void uart_init(uint32_t baudrate);
