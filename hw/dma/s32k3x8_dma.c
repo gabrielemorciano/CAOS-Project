@@ -45,12 +45,37 @@ static void edma_transfer(S32K3EDMAState *s, int ch)
 
     // Perform the actual transfer
     for (int i = 0; i < citer; i++) {
-        uint32_t data = 0;
-        cpu_physical_memory_read(src, &data, nbytes);
-        cpu_physical_memory_write(dst, &data, nbytes);
+        uint8_t data_buffer[4] = {0}; // Buffer per gestire diversi tipi di dato
         
-        //printf("DMA CH%d: Transferred 0x%08X from 0x%08X to 0x%08X (iteration %d/%d)\n",
-               //ch, data, src, dst, i+1, citer);
+        // CORREZIONE: Gestisci diversi tipi di trasferimento
+        if (nbytes == 1) {
+            // 8-bit transfer
+            uint8_t data;
+            cpu_physical_memory_read(src, &data, 1);
+            cpu_physical_memory_write(dst, &data, 1);
+            printf("DMA CH%d: 8-bit transfer 0x%02X from 0x%08X to 0x%08X (iter %d/%d)\n",
+                   ch, data, src, dst, i+1, citer);
+        } else if (nbytes == 2) {
+            // 16-bit transfer
+            uint16_t data;
+            cpu_physical_memory_read(src, &data, 2);
+            cpu_physical_memory_write(dst, &data, 2);
+            printf("DMA CH%d: 16-bit transfer 0x%04X from 0x%08X to 0x%08X (iter %d/%d)\n",
+                   ch, data, src, dst, i+1, citer);
+        } else if (nbytes == 4) {
+            // 32-bit transfer
+            uint32_t data;
+            cpu_physical_memory_read(src, &data, 4);
+            cpu_physical_memory_write(dst, &data, 4);
+            printf("DMA CH%d: 32-bit transfer 0x%08X from 0x%08X to 0x%08X (iter %d/%d)\n",
+                   ch, data, src, dst, i+1, citer);
+        } else {
+            // Generic transfer
+            cpu_physical_memory_read(src, data_buffer, nbytes);
+            cpu_physical_memory_write(dst, data_buffer, nbytes);
+            printf("DMA CH%d: Generic transfer %d bytes from 0x%08X to 0x%08X (iter %d/%d)\n",
+                   ch, nbytes, src, dst, i+1, citer);
+        }
         
         src += soff;
         dst += doff;

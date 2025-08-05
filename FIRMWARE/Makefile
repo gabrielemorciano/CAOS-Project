@@ -57,6 +57,9 @@ SOURCE_FILES     := \
     $(DEMO_PROJECT)/startup.c \
     $(KERNEL_DIR)/list.c \
     $(KERNEL_DIR)/tasks.c \
+    $(KERNEL_DIR)/queue.c \
+    $(KERNEL_DIR)/event_groups.c \
+    $(KERNEL_DIR)/stream_buffer.c \
     $(KERNEL_DIR)/portable/MemMang/heap_4.c \
     $(KERNEL_PORT_DIR)/port.c \
     $(DEMO_PROJECT)/uart.c \

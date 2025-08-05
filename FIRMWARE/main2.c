@@ -14,12 +14,42 @@ SemaphoreHandle_t xSyncSemaphore;
 
 extern uint32_t *_heap_top;
 
+// Global interrupt counters for testing
+volatile uint32_t dma_interrupt_count[4] = {0, 0, 0, 0};
+volatile uint32_t uart_interrupt_count = 0;
+volatile bool interrupt_test_running = false;
+
 // Initialize buffers with known values
 uint32_t src_buffer[8] = { 1, 2, 3, 4, 5, 6, 7, 8 };
 uint32_t dst_buffer[8] = { 0xDEADBEEF, 0xDEADBEEF, 0xDEADBEEF, 0xDEADBEEF,
                            0xDEADBEEF, 0xDEADBEEF, 0xDEADBEEF, 0xDEADBEEF };
 
-                           
+ 
+void configure_dma_interrupts_properly(void) {
+    uart_printf("Configuring DMA interrupts properly...\n");
+
+    // First, ensure all DMA channels are in a clean state
+    for (int ch = 0; ch < 4; ch++) {
+        // Clear any pending interrupt flags in DMA controller
+        volatile uint32_t *ch_csr = (volatile uint32_t *)(EDMA_BASE + 0x100 + (ch * 4));
+        *ch_csr = (1 << 1);  // Write 1 to clear DONE bit if set
+        
+        uart_printf("DMA CH%d: Cleared, CSR = 0x%08X\n", ch, *ch_csr);
+    }
+
+    // Enable DMA interrupts in NVIC
+    volatile uint32_t *nvic_iser0 = (volatile uint32_t*)0xE000E100;
+    *nvic_iser0 |= (1 << 4);  // Enable DMA Channel 0 (IRQ 4)
+    *nvic_iser0 |= (1 << 5);  // Enable DMA Channel 1 (IRQ 5)
+    *nvic_iser0 |= (1 << 6);  // Enable DMA Channel 2 (IRQ 6)
+    *nvic_iser0 |= (1 << 7);  // Enable DMA Channel 3 (IRQ 7)
+
+    // Enable global interrupts
+    __asm volatile ("cpsie i" : : : "memory");
+
+    uart_printf("DMA interrupts enabled properly.\n");
+}
+
 void vTaskMemoryAlignmentTest(void *pvParameters) {
     // Test 1: Memory alignment test
     uart_printf("=== Testing memory alignment ===\n");
