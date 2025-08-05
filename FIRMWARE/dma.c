@@ -60,11 +60,8 @@ void dma_test_transfer(void)
                 TCD_NBYTES(DMA_CHANNEL_MEM2MEM), 
                 TCD_CITER(DMA_CHANNEL_MEM2MEM));
 
-    // Start the DMA transfer
-    CH_CSR(DMA_CHANNEL_MEM2MEM) = 1;  // Set START bit in channel control/status register
-
-    // Wait for transfer completion with a timeout of 1000 ms
-    dma_wait_for_completion(DMA_CHANNEL_MEM2MEM, 1000);
+    
+    CH_CSR(DMA_CHANNEL_MEM2MEM) = 1;
 
     // Clear DONE bit after completion
     if (CH_CSR(DMA_CHANNEL_MEM2MEM) & (1 << 1)) {
@@ -111,21 +108,9 @@ bool dma_uart_tx_transfer(uint32_t src_addr, uint32_t dst_addr, uint16_t length)
 
     uart_printf("Waiting for DMA channel %d completion...\n", DMA_CHANNEL_UART_TX);
 
-    // Start DMA transfer
     CH_CSR(DMA_CHANNEL_UART_TX) = 1;  // Set START bit
 
-    // Wait for completion
-    dma_wait_for_completion(DMA_CHANNEL_UART_TX, 1000);
-
-    // Check if completed successfully and clear DONE bit
-    if (CH_CSR(DMA_CHANNEL_UART_TX) & (1 << 1)) {
-        CH_CSR(DMA_CHANNEL_UART_TX) |= (1 << 1);  // Clear DONE bit
-        uart_printf("DMA TX transfer completed\n");
-        return true;
-    } else {
-        uart_printf("DMA TX transfer timeout\n");
-        return false;
-    }
+    return true;
 }
 
 // UART RX DMA Transfer 
@@ -167,23 +152,6 @@ bool dma_is_channel_busy(uint8_t channel) {
     return (CH_CSR(channel) & 1) != 0;  // Check if START bit is set
 }
 
-// Wait for DMA completion with timeout
-void dma_wait_for_completion(uint8_t channel, uint32_t timeout_ms) {
-    TickType_t start_time = xTaskGetTickCount();
-    TickType_t timeout = start_time + pdMS_TO_TICKS(timeout_ms);
-    
-    while (!(CH_CSR(channel) & (1 << 1))) {  // Wait for DONE bit
-        if (xTaskGetTickCount() >= timeout) {
-            uart_printf("DMA Channel %d Timeout after %d ms\n", channel, timeout_ms);
-            uart_printf("CH_CSR: 0x%08X\n", CH_CSR(channel));
-            break;
-        }
-    }
-    
-    // TickType_t end_time = xTaskGetTickCount();
-    // uint32_t elapsed = pdTICKS_TO_MS(end_time - start_time);
-    // uart_printf("DMA channel %d completed in %d ms\n", channel, elapsed);
-}
 
 // Debug function to print TCD configuration
 void dma_print_tcd_config(uint8_t channel) {
@@ -250,9 +218,6 @@ bool dma_uart_rx_single_byte(uint8_t *buffer, size_t position) {
 
     // Start DMA transfer
     CH_CSR(DMA_CHANNEL_UART_RX) = 1;  // Set START bit
-
-    // Wait for completion
-    dma_wait_for_completion(DMA_CHANNEL_UART_RX, 100);
 
     // Check if completed successfully and clear DONE bit
     if (CH_CSR(DMA_CHANNEL_UART_RX) & (1 << 1)) {

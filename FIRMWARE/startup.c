@@ -1,9 +1,15 @@
 #include <stdint.h>  
 #include "uart.h"
 #include "mpu.h"
+#include "dma.h"
+#include "uart.h"
 
 #define SCB_VTOR (*(volatile uint32_t*)0xE000ED08)  // Vector Table Offset Register
 extern uint32_t _sidata, _sdata, _edata, _sbss, _ebss, _heap_top,__StackLimit;
+extern volatile uint32_t dma_interrupt_count[4];
+extern volatile uint32_t uart_interrupt_count;
+extern volatile bool interrupt_test_running;
+
 
 // Exception handlers
 static void HardFault_Handler(void) __attribute__((naked));  // Naked function: implemented without compiler-generated prologue/epilogue
@@ -11,6 +17,118 @@ static void Default_Handler(void) __attribute__((naked));   // Default catch-all
 static void MemManage_Handler(void) __attribute__((naked)); // Memory Management Fault handler
 void Reset_Handler(void);  // Main system reset handler
 
+// Interrupt handler prototypes
+void DMA_Channel0_IRQHandler(void);
+void DMA_Channel1_IRQHandler(void);
+void DMA_Channel2_IRQHandler(void);
+void DMA_Channel3_IRQHandler(void);
+void LPUART0_IRQHandler(void);
+
+static volatile bool interrupt_handlers_active = true;
+
+// DMA Channel 0 interrupt handler
+void DMA_Channel0_IRQHandler(void) {
+    if (!interrupt_handlers_active) return;
+    
+    dma_interrupt_count[0]++;
+    
+    // Clear the interrupt source immediately
+    volatile uint32_t *ch0_csr = (volatile uint32_t *)(EDMA_BASE + 0x100);
+    uint32_t current_csr = *ch0_csr;
+    
+    if (current_csr & (1 << 1)) {  // If DONE bit is set
+        *ch0_csr = (1 << 1);  // Write 1 to clear DONE bit
+    }
+    
+    // Disable this interrupt temporarily if it fires too often
+    if (dma_interrupt_count[0] > 100) {
+        volatile uint32_t *nvic_icer0 = (volatile uint32_t*)0xE000E180;
+        *nvic_icer0 |= (1 << 4);  // Disable DMA Channel 0
+        interrupt_handlers_active = false;
+    }
+}
+
+// DMA Channel 1 interrupt handler
+void DMA_Channel1_IRQHandler(void) {
+    if (!interrupt_handlers_active) return;
+    
+    dma_interrupt_count[1]++;
+    
+    // Clear the interrupt source for channel 1
+    volatile uint32_t *ch1_csr = (volatile uint32_t *)(EDMA_BASE + 0x100 + 4);
+    uint32_t current_csr = *ch1_csr;
+    
+    if (current_csr & (1 << 1)) {  // If DONE bit is set
+        *ch1_csr = (1 << 1);  // Write 1 to clear DONE bit
+    }
+    
+    // Safety check
+    if (dma_interrupt_count[1] > 100) {
+        volatile uint32_t *nvic_icer0 = (volatile uint32_t*)0xE000E180;
+        *nvic_icer0 |= (1 << 5);  // Disable DMA Channel 1
+        interrupt_handlers_active = false;
+    }
+}
+
+// DMA Channel 2 interrupt handler
+void DMA_Channel2_IRQHandler(void) {
+    if (!interrupt_handlers_active) return;
+    
+    dma_interrupt_count[2]++;
+    
+    volatile uint32_t *ch2_csr = (volatile uint32_t *)(EDMA_BASE + 0x100 + 8);
+    uint32_t current_csr = *ch2_csr;
+    
+    if (current_csr & (1 << 1)) {
+        *ch2_csr = (1 << 1);
+    }
+    
+    if (dma_interrupt_count[2] > 100) {
+        volatile uint32_t *nvic_icer0 = (volatile uint32_t*)0xE000E180;
+        *nvic_icer0 |= (1 << 6);  // Disable DMA Channel 2
+        interrupt_handlers_active = false;
+    }
+}
+
+// DMA Channel 3 interrupt handler
+void DMA_Channel3_IRQHandler(void) {
+    if (!interrupt_handlers_active) return;
+    
+    dma_interrupt_count[3]++;
+    
+    volatile uint32_t *ch3_csr = (volatile uint32_t *)(EDMA_BASE + 0x100 + 12);
+    uint32_t current_csr = *ch3_csr;
+    
+    if (current_csr & (1 << 1)) {
+        *ch3_csr = (1 << 1);
+    }
+    
+    if (dma_interrupt_count[3] > 100) {
+        volatile uint32_t *nvic_icer0 = (volatile uint32_t*)0xE000E180;
+        *nvic_icer0 |= (1 << 7);  // Disable DMA Channel 3
+        interrupt_handlers_active = false;
+    }
+}
+
+// UART interrupt handler
+void LPUART0_IRQHandler(void) {
+    uart_interrupt_count++;
+    
+    // Clear UART interrupt sources
+    volatile uint32_t *uart_stat = (volatile uint32_t *)(UART_BASE_ADDR + 0x14);
+    volatile uint32_t *uart_data = (volatile uint32_t *)(UART_BASE_ADDR + 0x1C);
+    
+    uint32_t status = *uart_stat;
+    
+    if (status & (1 << 21)) {  // RDRF
+        volatile uint32_t received_data = *uart_data;
+        (void)received_data;
+    }
+    
+    if (status & (1 << 23)) {  // TC
+        *uart_stat |= (1 << 23);
+    }
+}
 
 // FreeRTOS interrupt handlers
 extern void xPortPendSVHandler( void ); // PendSV handler for context switching
@@ -48,10 +166,10 @@ const uint32_t* isr_vector[] __attribute__((section(".isr_vector"), used)) =
     ( uint32_t * ) &Default_Handler,        // 17: IRQ 1
     ( uint32_t * ) &Default_Handler,        // 18: IRQ 2
     ( uint32_t * ) &Default_Handler,        // 19: IRQ 3
-    ( uint32_t * ) &Default_Handler,        // 20: IRQ 4 - DMA TCD 0
-    ( uint32_t * ) &Default_Handler,        // 21: IRQ 5 - DMA TCD 1
-    ( uint32_t * ) &Default_Handler,        // 22: IRQ 6 - DMA TCD 2
-    ( uint32_t * ) &Default_Handler,        // 23: IRQ 7 - DMA TCD 3
+    ( uint32_t * ) &DMA_Channel0_IRQHandler,        // 20: IRQ 4 - DMA TCD 0
+    ( uint32_t * ) &DMA_Channel1_IRQHandler,        // 21: IRQ 5 - DMA TCD 1
+    ( uint32_t * ) &DMA_Channel2_IRQHandler,        // 22: IRQ 6 - DMA TCD 2
+    ( uint32_t * ) &DMA_Channel3_IRQHandler,        // 23: IRQ 7 - DMA TCD 3
     ( uint32_t * ) &Default_Handler,        // 24: IRQ 8
     ( uint32_t * ) &Default_Handler,        // 25: IRQ 9
     ( uint32_t * ) &Default_Handler,        // 26: IRQ 10
@@ -62,7 +180,7 @@ const uint32_t* isr_vector[] __attribute__((section(".isr_vector"), used)) =
     ( uint32_t * ) &Default_Handler,        // 31: IRQ 15
     
     [32 ... 156] = ( uint32_t * ) &Default_Handler,  // IRQ 16-140
-    ( uint32_t * ) &Default_Handler,        // 157: IRQ 141 - LPUART0
+    ( uint32_t * ) &LPUART0_IRQHandler,        // 157: IRQ 141 - LPUART0
     [158 ... 175] = ( uint32_t * ) &Default_Handler, 
 };
 

@@ -3,7 +3,7 @@ Archive member included to satisfy reference by file (symbol)
 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-memcpy-stub.o)
                               ./Output/startup.o (memcpy)
 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-memset.o)
-                              ./Output/main.o (memset)
+                              ./Output/startup.o (memset)
 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-strlen.o)
                               ./Output/main.o (strlen)
 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-vsnprintf.o)
@@ -89,6 +89,14 @@ Discarded input sections
  .text          0x0000000000000000        0x0 ./Output/main.o
  .data          0x0000000000000000        0x0 ./Output/main.o
  .bss           0x0000000000000000        0x0 ./Output/main.o
+ .rodata.test_interrupt_system.str1.1
+                0x0000000000000000      0x571 ./Output/main.o
+ .text.test_interrupt_system
+                0x0000000000000000      0x2d8 ./Output/main.o
+ .bss.interrupt_test_running
+                0x0000000000000000        0x1 ./Output/main.o
+ .group         0x0000000000000000        0xc ./Output/startup.o
+ .group         0x0000000000000000        0xc ./Output/startup.o
  .group         0x0000000000000000        0xc ./Output/startup.o
  .group         0x0000000000000000        0xc ./Output/startup.o
  .group         0x0000000000000000        0xc ./Output/startup.o
@@ -111,6 +119,8 @@ Discarded input sections
  .debug_macro   0x0000000000000000      0x1df ./Output/startup.o
  .debug_macro   0x0000000000000000       0x22 ./Output/startup.o
  .debug_macro   0x0000000000000000       0x2e ./Output/startup.o
+ .debug_macro   0x0000000000000000      0x174 ./Output/startup.o
+ .debug_macro   0x0000000000000000       0x82 ./Output/startup.o
  .group         0x0000000000000000        0xc ./Output/list.o
  .group         0x0000000000000000        0xc ./Output/list.o
  .group         0x0000000000000000        0xc ./Output/list.o
@@ -147,8 +157,6 @@ Discarded input sections
  .text          0x0000000000000000        0x0 ./Output/list.o
  .data          0x0000000000000000        0x0 ./Output/list.o
  .bss           0x0000000000000000        0x0 ./Output/list.o
- .text.vListInsert
-                0x0000000000000000       0x2e ./Output/list.o
  .debug_macro   0x0000000000000000      0xab4 ./Output/list.o
  .debug_macro   0x0000000000000000       0x17 ./Output/list.o
  .debug_macro   0x0000000000000000       0x22 ./Output/list.o
@@ -215,8 +223,6 @@ Discarded input sections
  .text          0x0000000000000000        0x0 ./Output/tasks.o
  .data          0x0000000000000000        0x0 ./Output/tasks.o
  .bss           0x0000000000000000        0x0 ./Output/tasks.o
- .text.prvAddCurrentTaskToDelayedList
-                0x0000000000000000       0x94 ./Output/tasks.o
  .text.prvTaskIsTaskSuspended
                 0x0000000000000000       0x40 ./Output/tasks.o
  .text.eTaskGetState
@@ -245,8 +251,6 @@ Discarded input sections
                 0x0000000000000000       0x24 ./Output/tasks.o
  .text.xTaskDelayUntil
                 0x0000000000000000       0xa4 ./Output/tasks.o
- .text.vTaskDelay
-                0x0000000000000000       0x4c ./Output/tasks.o
  .text.xTaskCatchUpTicks
                 0x0000000000000000       0x40 ./Output/tasks.o
  .text.vTaskSuspend
@@ -616,6 +620,16 @@ Discarded input sections
                 0x0000000000000000       0x6b ./Output/dma.o
  .text.dma_uart_rx_transfer
                 0x0000000000000000       0x88 ./Output/dma.o
+ .text.dma_is_channel_busy
+                0x0000000000000000       0x14 ./Output/dma.o
+ .rodata.dma_print_tcd_config.str1.1
+                0x0000000000000000       0xe4 ./Output/dma.o
+ .text.dma_print_tcd_config
+                0x0000000000000000      0x134 ./Output/dma.o
+ .rodata.dma_uart_rx_single_byte.str1.1
+                0x0000000000000000       0x4c ./Output/dma.o
+ .text.dma_uart_rx_single_byte
+                0x0000000000000000       0x8c ./Output/dma.o
  .debug_macro   0x0000000000000000      0xab4 ./Output/dma.o
  .debug_macro   0x0000000000000000       0x22 ./Output/dma.o
  .debug_macro   0x0000000000000000       0x8e ./Output/dma.o
@@ -668,8 +682,11 @@ Discarded input sections
  .text          0x0000000000000000        0x0 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-memset.o)
  .data          0x0000000000000000        0x0 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-memset.o)
  .bss           0x0000000000000000        0x0 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-memset.o)
+ .text          0x0000000000000000       0x10 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-strlen.o)
  .data          0x0000000000000000        0x0 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-strlen.o)
  .bss           0x0000000000000000        0x0 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-strlen.o)
+ .ARM.attributes
+                0x0000000000000000       0x17 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-strlen.o)
  .text          0x0000000000000000        0x0 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-vsnprintf.o)
  .data          0x0000000000000000        0x0 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-vsnprintf.o)
  .bss           0x0000000000000000        0x0 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-vsnprintf.o)
@@ -765,426 +782,447 @@ END GROUP
                 0x0000000000000000                isr_vector
                 0x00000000000002c0                . = ALIGN (0x4)
 
-.text           0x00000000000002c0      0xe3a
+.text           0x00000000000002c0      0xa72
  *(.text)
- .text          0x00000000000002c0       0x10 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-strlen.o)
-                0x00000000000002c0                strlen
- .text          0x00000000000002d0       0xa0 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-memchr.o)
-                0x00000000000002d0                memchr
+ .text          0x00000000000002c0       0xa0 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-memchr.o)
+                0x00000000000002c0                memchr
  *(.rodata*)
  .rodata.vTask1.str1.1
-                0x0000000000000370      0x5b2 ./Output/main.o
-                                        0x5c1 (size before relaxing)
+                0x0000000000000360      0x27d ./Output/main.o
+ .rodata.configure_dma_interrupts_properly.str1.1
+                0x00000000000005dd       0x6b ./Output/main.o
  .rodata.main.str1.1
-                0x0000000000000922      0x16d ./Output/main.o
+                0x0000000000000648      0x22c ./Output/main.o
  .rodata.MemManage_Handler.str1.1
-                0x0000000000000a8f       0xee ./Output/startup.o
+                0x0000000000000874       0xee ./Output/startup.o
  .rodata.HardFault_Handler.str1.1
-                0x0000000000000b7d      0x108 ./Output/startup.o
+                0x0000000000000962      0x108 ./Output/startup.o
  .rodata.Reset_Handler.str1.1
-                0x0000000000000c85       0x44 ./Output/startup.o
+                0x0000000000000a6a       0x44 ./Output/startup.o
  .rodata.vTaskStartScheduler.str1.1
-                0x0000000000000cc9        0x5 ./Output/tasks.o
+                0x0000000000000aae        0x5 ./Output/tasks.o
  .rodata.uart_send_dma.str1.1
-                0x0000000000000cce       0xb6 ./Output/uart.o
- .rodata.dma_wait_for_completion.str1.1
-                0x0000000000000d84       0x34 ./Output/dma.o
+                0x0000000000000ab3       0x77 ./Output/uart.o
  .rodata.dma_test_transfer.str1.1
-                0x0000000000000db8       0xb4 ./Output/dma.o
+                0x0000000000000b2a       0xb4 ./Output/dma.o
                                          0xb6 (size before relaxing)
  .rodata.dma_uart_tx_transfer.str1.1
-                0x0000000000000e6c       0xc9 ./Output/dma.o
- .rodata.dma_print_tcd_config.str1.1
-                0x0000000000000f35       0xba ./Output/dma.o
-                                         0xd4 (size before relaxing)
+                0x0000000000000bde       0x95 ./Output/dma.o
  .rodata.dma_reset_channel.str1.1
-                0x0000000000000fef       0x1f ./Output/dma.o
- .rodata.dma_uart_rx_single_byte.str1.1
-                0x000000000000100e       0x4c ./Output/dma.o
+                0x0000000000000c73       0x1f ./Output/dma.o
  .rodata.mpu_init.str1.1
-                0x000000000000105a       0x6d ./Output/mpu.o
+                0x0000000000000c92       0x6d ./Output/mpu.o
  .rodata._svfprintf_r.str1.1
-                0x00000000000010c7       0x11 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-svfprintf.o)
+                0x0000000000000cff       0x11 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-svfprintf.o)
  .rodata._printf_i.str1.1
-                0x00000000000010d8       0x22 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-vfprintf_i.o)
+                0x0000000000000d10       0x22 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-vfprintf_i.o)
  *(.constdata*)
-                0x00000000000010fa                _etext = .
-                0x00000000000010fa                _sidata = .
+                0x0000000000000d32                _etext = .
+                0x0000000000000d32                _sidata = .
 
-.glue_7         0x00000000000010fc        0x0
- .glue_7        0x00000000000010fc        0x0 linker stubs
+.glue_7         0x0000000000000d34        0x0
+ .glue_7        0x0000000000000d34        0x0 linker stubs
 
-.glue_7t        0x00000000000010fc        0x0
- .glue_7t       0x00000000000010fc        0x0 linker stubs
+.glue_7t        0x0000000000000d34        0x0
+ .glue_7t       0x0000000000000d34        0x0 linker stubs
 
-.vfp11_veneer   0x00000000000010fc        0x0
- .vfp11_veneer  0x00000000000010fc        0x0 linker stubs
+.vfp11_veneer   0x0000000000000d34        0x0
+ .vfp11_veneer  0x0000000000000d34        0x0 linker stubs
 
-.v4_bx          0x00000000000010fc        0x0
- .v4_bx         0x00000000000010fc        0x0 linker stubs
+.v4_bx          0x0000000000000d34        0x0
+ .v4_bx         0x0000000000000d34        0x0 linker stubs
 
-.text.vTask1    0x00000000000010fc      0x3b8
- .text.vTask1   0x00000000000010fc      0x3b8 ./Output/main.o
-                0x00000000000010fc                vTask1
+.text.vTask1    0x0000000000000d34      0x1ac
+ .text.vTask1   0x0000000000000d34      0x1ac ./Output/main.o
+                0x0000000000000d34                vTask1
+
+.text.configure_dma_interrupts_properly
+                0x0000000000000ee0       0x78
+ .text.configure_dma_interrupts_properly
+                0x0000000000000ee0       0x78 ./Output/main.o
+                0x0000000000000ee0                configure_dma_interrupts_properly
 
 .text.startup.main
-                0x00000000000014b4       0xe0
+                0x0000000000000f58      0x160
  .text.startup.main
-                0x00000000000014b4       0xe0 ./Output/main.o
-                0x00000000000014b4                main
+                0x0000000000000f58      0x160 ./Output/main.o
+                0x0000000000000f58                main
 
-.iplt           0x0000000000001594        0x0
- .iplt          0x0000000000001594        0x0 ./Output/main.o
+.iplt           0x00000000000010b8        0x0
+ .iplt          0x00000000000010b8        0x0 ./Output/main.o
 
 .text.Default_Handler
-                0x0000000000001594        0x2
+                0x00000000000010b8        0x2
  .text.Default_Handler
-                0x0000000000001594        0x2 ./Output/startup.o
+                0x00000000000010b8        0x2 ./Output/startup.o
 
 .text.MemManage_Handler
-                0x0000000000001598       0xa0
+                0x00000000000010bc       0xa0
  .text.MemManage_Handler
-                0x0000000000001598       0xa0 ./Output/startup.o
+                0x00000000000010bc       0xa0 ./Output/startup.o
 
 .text.HardFault_Handler
-                0x0000000000001638       0xa8
+                0x000000000000115c       0xa8
  .text.HardFault_Handler
-                0x0000000000001638       0xa8 ./Output/startup.o
+                0x000000000000115c       0xa8 ./Output/startup.o
 
 .text.Reset_Handler
-                0x00000000000016e0       0x90
+                0x0000000000001204       0x90
  .text.Reset_Handler
-                0x00000000000016e0       0x90 ./Output/startup.o
-                0x00000000000016e0                Reset_Handler
+                0x0000000000001204       0x90 ./Output/startup.o
+                0x0000000000001204                Reset_Handler
+
+.text.DMA_Channel0_IRQHandler
+                0x0000000000001294       0x48
+ .text.DMA_Channel0_IRQHandler
+                0x0000000000001294       0x48 ./Output/startup.o
+                0x0000000000001294                DMA_Channel0_IRQHandler
+
+.text.DMA_Channel1_IRQHandler
+                0x00000000000012dc       0x48
+ .text.DMA_Channel1_IRQHandler
+                0x00000000000012dc       0x48 ./Output/startup.o
+                0x00000000000012dc                DMA_Channel1_IRQHandler
+
+.text.DMA_Channel2_IRQHandler
+                0x0000000000001324       0x48
+ .text.DMA_Channel2_IRQHandler
+                0x0000000000001324       0x48 ./Output/startup.o
+                0x0000000000001324                DMA_Channel2_IRQHandler
+
+.text.DMA_Channel3_IRQHandler
+                0x000000000000136c       0x48
+ .text.DMA_Channel3_IRQHandler
+                0x000000000000136c       0x48 ./Output/startup.o
+                0x000000000000136c                DMA_Channel3_IRQHandler
+
+.text.LPUART0_IRQHandler
+                0x00000000000013b4       0x30
+ .text.LPUART0_IRQHandler
+                0x00000000000013b4       0x30 ./Output/startup.o
+                0x00000000000013b4                LPUART0_IRQHandler
 
 .text.vListInitialise
-                0x0000000000001770       0x16
+                0x00000000000013e4       0x16
  .text.vListInitialise
-                0x0000000000001770       0x16 ./Output/list.o
-                0x0000000000001770                vListInitialise
+                0x00000000000013e4       0x16 ./Output/list.o
+                0x00000000000013e4                vListInitialise
 
 .text.vListInitialiseItem
-                0x0000000000001786        0x6
+                0x00000000000013fa        0x6
  .text.vListInitialiseItem
-                0x0000000000001786        0x6 ./Output/list.o
-                0x0000000000001786                vListInitialiseItem
+                0x00000000000013fa        0x6 ./Output/list.o
+                0x00000000000013fa                vListInitialiseItem
 
 .text.vListInsertEnd
-                0x000000000000178c       0x18
+                0x0000000000001400       0x18
  .text.vListInsertEnd
-                0x000000000000178c       0x18 ./Output/list.o
-                0x000000000000178c                vListInsertEnd
+                0x0000000000001400       0x18 ./Output/list.o
+                0x0000000000001400                vListInsertEnd
+
+.text.vListInsert
+                0x0000000000001418       0x2e
+ .text.vListInsert
+                0x0000000000001418       0x2e ./Output/list.o
+                0x0000000000001418                vListInsert
 
 .text.uxListRemove
-                0x00000000000017a4       0x1e
+                0x0000000000001446       0x1e
  .text.uxListRemove
-                0x00000000000017a4       0x1e ./Output/list.o
-                0x00000000000017a4                uxListRemove
+                0x0000000000001446       0x1e ./Output/list.o
+                0x0000000000001446                uxListRemove
+
+.text.prvAddCurrentTaskToDelayedList
+                0x0000000000001464       0x94
+ .text.prvAddCurrentTaskToDelayedList
+                0x0000000000001464       0x94 ./Output/tasks.o
 
 .text.prvResetNextTaskUnblockTime
-                0x00000000000017c4       0x24
+                0x00000000000014f8       0x24
  .text.prvResetNextTaskUnblockTime
-                0x00000000000017c4       0x24 ./Output/tasks.o
+                0x00000000000014f8       0x24 ./Output/tasks.o
 
 .text.prvCheckTasksWaitingTermination
-                0x00000000000017e8       0x48
+                0x000000000000151c       0x48
  .text.prvCheckTasksWaitingTermination
-                0x00000000000017e8       0x48 ./Output/tasks.o
+                0x000000000000151c       0x48 ./Output/tasks.o
 
 .text.prvIdleTask
-                0x0000000000001830       0x28
+                0x0000000000001564       0x28
  .text.prvIdleTask
-                0x0000000000001830       0x28 ./Output/tasks.o
+                0x0000000000001564       0x28 ./Output/tasks.o
 
 .text.xTaskCreate
-                0x0000000000001858      0x1cc
+                0x000000000000158c      0x1cc
  .text.xTaskCreate
-                0x0000000000001858      0x1cc ./Output/tasks.o
-                0x0000000000001858                xTaskCreate
+                0x000000000000158c      0x1cc ./Output/tasks.o
+                0x000000000000158c                xTaskCreate
 
 .text.vTaskDelete
-                0x0000000000001a24       0xd0
+                0x0000000000001758       0xd0
  .text.vTaskDelete
-                0x0000000000001a24       0xd0 ./Output/tasks.o
-                0x0000000000001a24                vTaskDelete
+                0x0000000000001758       0xd0 ./Output/tasks.o
+                0x0000000000001758                vTaskDelete
 
 .text.vTaskStartScheduler
-                0x0000000000001af4       0x88
+                0x0000000000001828       0x88
  .text.vTaskStartScheduler
-                0x0000000000001af4       0x88 ./Output/tasks.o
-                0x0000000000001af4                vTaskStartScheduler
+                0x0000000000001828       0x88 ./Output/tasks.o
+                0x0000000000001828                vTaskStartScheduler
 
 .text.vTaskSuspendAll
-                0x0000000000001b7c       0x10
+                0x00000000000018b0       0x10
  .text.vTaskSuspendAll
-                0x0000000000001b7c       0x10 ./Output/tasks.o
-                0x0000000000001b7c                vTaskSuspendAll
+                0x00000000000018b0       0x10 ./Output/tasks.o
+                0x00000000000018b0                vTaskSuspendAll
 
 .text.xTaskGetTickCount
-                0x0000000000001b8c        0xc
+                0x00000000000018c0        0xc
  .text.xTaskGetTickCount
-                0x0000000000001b8c        0xc ./Output/tasks.o
-                0x0000000000001b8c                xTaskGetTickCount
+                0x00000000000018c0        0xc ./Output/tasks.o
+                0x00000000000018c0                xTaskGetTickCount
 
 .text.xTaskIncrementTick
-                0x0000000000001b98      0x188
+                0x00000000000018cc      0x188
  .text.xTaskIncrementTick
-                0x0000000000001b98      0x188 ./Output/tasks.o
-                0x0000000000001b98                xTaskIncrementTick
+                0x00000000000018cc      0x188 ./Output/tasks.o
+                0x00000000000018cc                xTaskIncrementTick
 
 .text.xTaskResumeAll
-                0x0000000000001d20      0x164
+                0x0000000000001a54      0x164
  .text.xTaskResumeAll
-                0x0000000000001d20      0x164 ./Output/tasks.o
-                0x0000000000001d20                xTaskResumeAll
+                0x0000000000001a54      0x164 ./Output/tasks.o
+                0x0000000000001a54                xTaskResumeAll
+
+.text.vTaskDelay
+                0x0000000000001bb8       0x4c
+ .text.vTaskDelay
+                0x0000000000001bb8       0x4c ./Output/tasks.o
+                0x0000000000001bb8                vTaskDelay
 
 .text.vTaskSwitchContext
-                0x0000000000001e84       0x78
+                0x0000000000001c04       0x78
  .text.vTaskSwitchContext
-                0x0000000000001e84       0x78 ./Output/tasks.o
-                0x0000000000001e84                vTaskSwitchContext
+                0x0000000000001c04       0x78 ./Output/tasks.o
+                0x0000000000001c04                vTaskSwitchContext
 
 .text.pvPortMalloc
-                0x0000000000001efc      0x194
+                0x0000000000001c7c      0x194
  .text.pvPortMalloc
-                0x0000000000001efc      0x194 ./Output/heap_4.o
-                0x0000000000001efc                pvPortMalloc
+                0x0000000000001c7c      0x194 ./Output/heap_4.o
+                0x0000000000001c7c                pvPortMalloc
 
 .text.vPortFree
-                0x0000000000002090       0xfc
+                0x0000000000001e10       0xfc
  .text.vPortFree
-                0x0000000000002090       0xfc ./Output/heap_4.o
-                0x0000000000002090                vPortFree
+                0x0000000000001e10       0xfc ./Output/heap_4.o
+                0x0000000000001e10                vPortFree
 
 .text.vPortSVCHandler
-                0x000000000000218c       0x20
+                0x0000000000001f0c       0x20
  .text.vPortSVCHandler
-                0x000000000000218c       0x20 ./Output/port.o
-                0x000000000000218c                vPortSVCHandler
+                0x0000000000001f0c       0x20 ./Output/port.o
+                0x0000000000001f0c                vPortSVCHandler
 
 .text.prvPortStartFirstTask
-                0x00000000000021ac       0x28
+                0x0000000000001f2c       0x28
  .text.prvPortStartFirstTask
-                0x00000000000021ac       0x28 ./Output/port.o
+                0x0000000000001f2c       0x28 ./Output/port.o
 
 .text.xPortPendSVHandler
-                0x00000000000021d4       0x60
+                0x0000000000001f54       0x60
  .text.xPortPendSVHandler
-                0x00000000000021d4       0x60 ./Output/port.o
-                0x00000000000021d4                xPortPendSVHandler
+                0x0000000000001f54       0x60 ./Output/port.o
+                0x0000000000001f54                xPortPendSVHandler
 
 .text.vPortEnableVFP
-                0x0000000000002234       0x14
+                0x0000000000001fb4       0x14
  .text.vPortEnableVFP
-                0x0000000000002234       0x14 ./Output/port.o
+                0x0000000000001fb4       0x14 ./Output/port.o
 
 .text.prvTaskExitError
-                0x0000000000002248       0x40
+                0x0000000000001fc8       0x40
  .text.prvTaskExitError
-                0x0000000000002248       0x40 ./Output/port.o
+                0x0000000000001fc8       0x40 ./Output/port.o
 
 .text.pxPortInitialiseStack
-                0x0000000000002288       0x24
+                0x0000000000002008       0x24
  .text.pxPortInitialiseStack
-                0x0000000000002288       0x24 ./Output/port.o
-                0x0000000000002288                pxPortInitialiseStack
+                0x0000000000002008       0x24 ./Output/port.o
+                0x0000000000002008                pxPortInitialiseStack
 
 .text.vPortEnterCritical
-                0x00000000000022ac       0x40
+                0x000000000000202c       0x40
  .text.vPortEnterCritical
-                0x00000000000022ac       0x40 ./Output/port.o
-                0x00000000000022ac                vPortEnterCritical
+                0x000000000000202c       0x40 ./Output/port.o
+                0x000000000000202c                vPortEnterCritical
 
 .text.vPortExitCritical
-                0x00000000000022ec       0x28
+                0x000000000000206c       0x28
  .text.vPortExitCritical
-                0x00000000000022ec       0x28 ./Output/port.o
-                0x00000000000022ec                vPortExitCritical
+                0x000000000000206c       0x28 ./Output/port.o
+                0x000000000000206c                vPortExitCritical
 
 .text.xPortSysTickHandler
-                0x0000000000002314       0x2c
+                0x0000000000002094       0x2c
  .text.xPortSysTickHandler
-                0x0000000000002314       0x2c ./Output/port.o
-                0x0000000000002314                xPortSysTickHandler
+                0x0000000000002094       0x2c ./Output/port.o
+                0x0000000000002094                xPortSysTickHandler
 
 .text.vPortSetupTimerInterrupt
-                0x0000000000002340       0x16
+                0x00000000000020c0       0x16
  .text.vPortSetupTimerInterrupt
-                0x0000000000002340       0x16 ./Output/port.o
-                0x0000000000002340                vPortSetupTimerInterrupt
+                0x00000000000020c0       0x16 ./Output/port.o
+                0x00000000000020c0                vPortSetupTimerInterrupt
 
 .text.xPortStartScheduler
-                0x0000000000002358      0x174
+                0x00000000000020d8      0x174
  .text.xPortStartScheduler
-                0x0000000000002358      0x174 ./Output/port.o
-                0x0000000000002358                xPortStartScheduler
+                0x00000000000020d8      0x174 ./Output/port.o
+                0x00000000000020d8                xPortStartScheduler
 
 .text.uart_init
-                0x00000000000024cc       0x10
+                0x000000000000224c       0x10
  .text.uart_init
-                0x00000000000024cc       0x10 ./Output/uart.o
-                0x00000000000024cc                uart_init
+                0x000000000000224c       0x10 ./Output/uart.o
+                0x000000000000224c                uart_init
 
 .text.uart_send_char
-                0x00000000000024dc       0x10
+                0x000000000000225c       0x10
  .text.uart_send_char
-                0x00000000000024dc       0x10 ./Output/uart.o
-                0x00000000000024dc                uart_send_char
+                0x000000000000225c       0x10 ./Output/uart.o
+                0x000000000000225c                uart_send_char
 
 .text.uart_printf
-                0x00000000000024ec       0x36
+                0x000000000000226c       0x36
  .text.uart_printf
-                0x00000000000024ec       0x36 ./Output/uart.o
-                0x00000000000024ec                uart_printf
+                0x000000000000226c       0x36 ./Output/uart.o
+                0x000000000000226c                uart_printf
 
 .text.uart_send_dma
-                0x0000000000002524       0x70
+                0x00000000000022a4       0x50
  .text.uart_send_dma
-                0x0000000000002524       0x70 ./Output/uart.o
-                0x0000000000002524                uart_send_dma
-
-.text.dma_is_channel_busy
-                0x0000000000002594       0x14
- .text.dma_is_channel_busy
-                0x0000000000002594       0x14 ./Output/dma.o
-                0x0000000000002594                dma_is_channel_busy
-
-.text.dma_wait_for_completion
-                0x00000000000025a8       0x44
- .text.dma_wait_for_completion
-                0x00000000000025a8       0x44 ./Output/dma.o
-                0x00000000000025a8                dma_wait_for_completion
+                0x00000000000022a4       0x50 ./Output/uart.o
+                0x00000000000022a4                uart_send_dma
 
 .text.dma_test_transfer
-                0x00000000000025ec      0x140
+                0x00000000000022f4      0x134
  .text.dma_test_transfer
-                0x00000000000025ec      0x140 ./Output/dma.o
-                0x00000000000025ec                dma_test_transfer
+                0x00000000000022f4      0x134 ./Output/dma.o
+                0x00000000000022f4                dma_test_transfer
 
 .text.dma_uart_tx_transfer
-                0x000000000000272c       0xc0
+                0x0000000000002428       0x8c
  .text.dma_uart_tx_transfer
-                0x000000000000272c       0xc0 ./Output/dma.o
-                0x000000000000272c                dma_uart_tx_transfer
-
-.text.dma_print_tcd_config
-                0x00000000000027ec      0x134
- .text.dma_print_tcd_config
-                0x00000000000027ec      0x134 ./Output/dma.o
-                0x00000000000027ec                dma_print_tcd_config
+                0x0000000000002428       0x8c ./Output/dma.o
+                0x0000000000002428                dma_uart_tx_transfer
 
 .text.dma_reset_channel
-                0x0000000000002920       0xa0
+                0x00000000000024b4       0xa0
  .text.dma_reset_channel
-                0x0000000000002920       0xa0 ./Output/dma.o
-                0x0000000000002920                dma_reset_channel
+                0x00000000000024b4       0xa0 ./Output/dma.o
+                0x00000000000024b4                dma_reset_channel
 
-.text.dma_uart_rx_single_byte
-                0x00000000000029c0       0x94
- .text.dma_uart_rx_single_byte
-                0x00000000000029c0       0x94 ./Output/dma.o
-                0x00000000000029c0                dma_uart_rx_single_byte
-
-.text.mpu_init  0x0000000000002a54      0x114
+.text.mpu_init  0x0000000000002554      0x114
  .text.mpu_init
-                0x0000000000002a54      0x114 ./Output/mpu.o
-                0x0000000000002a54                mpu_init
+                0x0000000000002554      0x114 ./Output/mpu.o
+                0x0000000000002554                mpu_init
 
-.text.memcpy    0x0000000000002b68       0x1c
- .text.memcpy   0x0000000000002b68       0x1c /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-memcpy-stub.o)
-                0x0000000000002b68                memcpy
+.text.memcpy    0x0000000000002668       0x1c
+ .text.memcpy   0x0000000000002668       0x1c /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-memcpy-stub.o)
+                0x0000000000002668                memcpy
 
-.text.memset    0x0000000000002b84       0x10
- .text.memset   0x0000000000002b84       0x10 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-memset.o)
-                0x0000000000002b84                memset
+.text.memset    0x0000000000002684       0x10
+ .text.memset   0x0000000000002684       0x10 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-memset.o)
+                0x0000000000002684                memset
 
 .text._vsnprintf_r
-                0x0000000000002b94       0x56
+                0x0000000000002694       0x56
  .text._vsnprintf_r
-                0x0000000000002b94       0x56 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-vsnprintf.o)
-                0x0000000000002b94                _vsnprintf_r
-                0x0000000000002b94                _vsniprintf_r
+                0x0000000000002694       0x56 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-vsnprintf.o)
+                0x0000000000002694                _vsnprintf_r
+                0x0000000000002694                _vsniprintf_r
 
 .text.vsnprintf
-                0x0000000000002bec       0x1c
+                0x00000000000026ec       0x1c
  .text.vsnprintf
-                0x0000000000002bec       0x1c /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-vsnprintf.o)
-                0x0000000000002bec                vsnprintf
-                0x0000000000002bec                vsniprintf
+                0x00000000000026ec       0x1c /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-vsnprintf.o)
+                0x00000000000026ec                vsnprintf
+                0x00000000000026ec                vsniprintf
 
 .text.__ssputs_r
-                0x0000000000002c08       0xb4
+                0x0000000000002708       0xb4
  .text.__ssputs_r
-                0x0000000000002c08       0xb4 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-svfprintf.o)
-                0x0000000000002c08                __ssputs_r
+                0x0000000000002708       0xb4 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-svfprintf.o)
+                0x0000000000002708                __ssputs_r
 
 .text._svfprintf_r
-                0x0000000000002cbc      0x1fc
+                0x00000000000027bc      0x1fc
  .text._svfprintf_r
-                0x0000000000002cbc      0x1fc /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-svfprintf.o)
-                0x0000000000002cbc                _svfprintf_r
-                0x0000000000002cbc                _svfiprintf_r
+                0x00000000000027bc      0x1fc /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-svfprintf.o)
+                0x00000000000027bc                _svfprintf_r
+                0x00000000000027bc                _svfiprintf_r
 
 .text._printf_common
-                0x0000000000002eb8       0xda
+                0x00000000000029b8       0xda
  .text._printf_common
-                0x0000000000002eb8       0xda /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-vfprintf_i.o)
-                0x0000000000002eb8                _printf_common
+                0x00000000000029b8       0xda /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-vfprintf_i.o)
+                0x00000000000029b8                _printf_common
 
 .text._printf_i
-                0x0000000000002f94      0x23c
+                0x0000000000002a94      0x23c
  .text._printf_i
-                0x0000000000002f94      0x23c /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-vfprintf_i.o)
-                0x0000000000002f94                _printf_i
+                0x0000000000002a94      0x23c /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-vfprintf_i.o)
+                0x0000000000002a94                _printf_i
 
-.text.memmove   0x00000000000031d0       0x34
- .text.memmove  0x00000000000031d0       0x34 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-memmove.o)
-                0x00000000000031d0                memmove
+.text.memmove   0x0000000000002cd0       0x34
+ .text.memmove  0x0000000000002cd0       0x34 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-memmove.o)
+                0x0000000000002cd0                memmove
 
-.text._free_r   0x0000000000003204       0x98
- .text._free_r  0x0000000000003204       0x98 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-freer.o)
-                0x0000000000003204                _free_r
+.text._free_r   0x0000000000002d04       0x98
+ .text._free_r  0x0000000000002d04       0x98 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-freer.o)
+                0x0000000000002d04                _free_r
 
 .text._malloc_r
-                0x000000000000329c       0xb4
+                0x0000000000002d9c       0xb4
  .text._malloc_r
-                0x000000000000329c       0xb4 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-mallocr.o)
-                0x000000000000329c                _malloc_r
+                0x0000000000002d9c       0xb4 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-mallocr.o)
+                0x0000000000002d9c                _malloc_r
 
 .text._realloc_r
-                0x0000000000003350       0x4c
+                0x0000000000002e50       0x4c
  .text._realloc_r
-                0x0000000000003350       0x4c /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-reallocr.o)
-                0x0000000000003350                _realloc_r
+                0x0000000000002e50       0x4c /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-reallocr.o)
+                0x0000000000002e50                _realloc_r
 
-.text._sbrk_r   0x000000000000339c       0x20
- .text._sbrk_r  0x000000000000339c       0x20 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-sbrkr.o)
-                0x000000000000339c                _sbrk_r
+.text._sbrk_r   0x0000000000002e9c       0x20
+ .text._sbrk_r  0x0000000000002e9c       0x20 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-sbrkr.o)
+                0x0000000000002e9c                _sbrk_r
 
 .text.__malloc_lock
-                0x00000000000033bc        0x2
+                0x0000000000002ebc        0x2
  .text.__malloc_lock
-                0x00000000000033bc        0x2 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-mlock.o)
-                0x00000000000033bc                __malloc_lock
+                0x0000000000002ebc        0x2 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-mlock.o)
+                0x0000000000002ebc                __malloc_lock
 
 .text.__malloc_unlock
-                0x00000000000033be        0x2
+                0x0000000000002ebe        0x2
  .text.__malloc_unlock
-                0x00000000000033be        0x2 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-mlock.o)
-                0x00000000000033be                __malloc_unlock
+                0x0000000000002ebe        0x2 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-mlock.o)
+                0x0000000000002ebe                __malloc_unlock
 
 .text._malloc_usable_size_r
-                0x00000000000033c0       0x10
+                0x0000000000002ec0       0x10
  .text._malloc_usable_size_r
-                0x00000000000033c0       0x10 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-msizer.o)
-                0x00000000000033c0                _malloc_usable_size_r
+                0x0000000000002ec0       0x10 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-msizer.o)
+                0x0000000000002ec0                _malloc_usable_size_r
 
-.text._sbrk     0x00000000000033d0       0x1c
- .text._sbrk    0x00000000000033d0       0x1c /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libnosys.a(sbrk.o)
-                0x00000000000033d0                _sbrk
+.text._sbrk     0x0000000000002ed0       0x1c
+ .text._sbrk    0x0000000000002ed0       0x1c /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libnosys.a(sbrk.o)
+                0x0000000000002ed0                _sbrk
 
-.rel.dyn        0x00000000000033ec        0x0
- .rel.iplt      0x00000000000033ec        0x0 ./Output/main.o
+.rel.dyn        0x0000000000002eec        0x0
+ .rel.iplt      0x0000000000002eec        0x0 ./Output/main.o
 
 .data           0x0000000020400000        0x0
                 0x0000000020400000                . = ALIGN (0x8)
@@ -1208,26 +1246,31 @@ END GROUP
 .igot.plt       0x0000000020400040        0x0
  .igot.plt      0x0000000020400040        0x0 ./Output/main.o
 
+.data.interrupt_handlers_active
+                0x0000000020400040        0x1
+ .data.interrupt_handlers_active
+                0x0000000020400040        0x1 ./Output/startup.o
+
 .data.uxTopUsedPriority
-                0x0000000020400040        0x4
+                0x0000000020400044        0x4
  .data.uxTopUsedPriority
-                0x0000000020400040        0x4 ./Output/tasks.o
+                0x0000000020400044        0x4 ./Output/tasks.o
 
 .data.uxCriticalNesting
-                0x0000000020400044        0x4
+                0x0000000020400048        0x4
  .data.uxCriticalNesting
-                0x0000000020400044        0x4 ./Output/port.o
+                0x0000000020400048        0x4 ./Output/port.o
 
 .data._impure_ptr
-                0x0000000020400048        0x4
+                0x000000002040004c        0x4
  .data._impure_ptr
-                0x0000000020400048        0x4 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-impure.o)
-                0x0000000020400048                _impure_ptr
+                0x000000002040004c        0x4 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-impure.o)
+                0x000000002040004c                _impure_ptr
 
 .data.impure_data
-                0x000000002040004c       0x60
+                0x0000000020400050       0x60
  .data.impure_data
-                0x000000002040004c       0x60 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-impure.o)
+                0x0000000020400050       0x60 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-impure.o)
 
 .bss            0x0000000020440000        0x0
                 0x0000000020440000                . = ALIGN (0x8)
@@ -1237,181 +1280,188 @@ END GROUP
                 0x0000000020440000                _ebss = .
                 0x0000000020440000                PROVIDE (end = .)
 
-.bss.rx_buffer.0
+.bss.dma_interrupt_count
                 0x0000000020440000       0x10
- .bss.rx_buffer.0
+ .bss.dma_interrupt_count
                 0x0000000020440000       0x10 ./Output/main.o
+                0x0000000020440000                dma_interrupt_count
+
+.bss.uart_interrupt_count
+                0x0000000020440010        0x4
+ .bss.uart_interrupt_count
+                0x0000000020440010        0x4 ./Output/main.o
+                0x0000000020440010                uart_interrupt_count
 
 .bss.pxCurrentTCB
-                0x0000000020440010        0x4
+                0x0000000020440014        0x4
  .bss.pxCurrentTCB
-                0x0000000020440010        0x4 ./Output/tasks.o
-                0x0000000020440010                pxCurrentTCB
+                0x0000000020440014        0x4 ./Output/tasks.o
+                0x0000000020440014                pxCurrentTCB
 
 .bss.pxDelayedTaskList
-                0x0000000020440014        0x4
- .bss.pxDelayedTaskList
-                0x0000000020440014        0x4 ./Output/tasks.o
-
-.bss.pxOverflowDelayedTaskList
                 0x0000000020440018        0x4
- .bss.pxOverflowDelayedTaskList
+ .bss.pxDelayedTaskList
                 0x0000000020440018        0x4 ./Output/tasks.o
 
+.bss.pxOverflowDelayedTaskList
+                0x000000002044001c        0x4
+ .bss.pxOverflowDelayedTaskList
+                0x000000002044001c        0x4 ./Output/tasks.o
+
 .bss.pxReadyTasksLists
-                0x000000002044001c       0xa0
+                0x0000000020440020       0xa0
  .bss.pxReadyTasksLists
-                0x000000002044001c       0xa0 ./Output/tasks.o
+                0x0000000020440020       0xa0 ./Output/tasks.o
 
 .bss.uxCurrentNumberOfTasks
-                0x00000000204400bc        0x4
- .bss.uxCurrentNumberOfTasks
-                0x00000000204400bc        0x4 ./Output/tasks.o
-
-.bss.uxDeletedTasksWaitingCleanUp
                 0x00000000204400c0        0x4
- .bss.uxDeletedTasksWaitingCleanUp
+ .bss.uxCurrentNumberOfTasks
                 0x00000000204400c0        0x4 ./Output/tasks.o
 
-.bss.uxSchedulerSuspended
+.bss.uxDeletedTasksWaitingCleanUp
                 0x00000000204400c4        0x4
- .bss.uxSchedulerSuspended
+ .bss.uxDeletedTasksWaitingCleanUp
                 0x00000000204400c4        0x4 ./Output/tasks.o
 
-.bss.uxTaskNumber
+.bss.uxSchedulerSuspended
                 0x00000000204400c8        0x4
- .bss.uxTaskNumber
+ .bss.uxSchedulerSuspended
                 0x00000000204400c8        0x4 ./Output/tasks.o
 
-.bss.uxTopReadyPriority
+.bss.uxTaskNumber
                 0x00000000204400cc        0x4
- .bss.uxTopReadyPriority
+ .bss.uxTaskNumber
                 0x00000000204400cc        0x4 ./Output/tasks.o
 
+.bss.uxTopReadyPriority
+                0x00000000204400d0        0x4
+ .bss.uxTopReadyPriority
+                0x00000000204400d0        0x4 ./Output/tasks.o
+
 .bss.xDelayedTaskList1
-                0x00000000204400d0       0x14
+                0x00000000204400d4       0x14
  .bss.xDelayedTaskList1
-                0x00000000204400d0       0x14 ./Output/tasks.o
+                0x00000000204400d4       0x14 ./Output/tasks.o
 
 .bss.xDelayedTaskList2
-                0x00000000204400e4       0x14
+                0x00000000204400e8       0x14
  .bss.xDelayedTaskList2
-                0x00000000204400e4       0x14 ./Output/tasks.o
+                0x00000000204400e8       0x14 ./Output/tasks.o
 
 .bss.xIdleTaskHandles
-                0x00000000204400f8        0x4
- .bss.xIdleTaskHandles
-                0x00000000204400f8        0x4 ./Output/tasks.o
-
-.bss.xNextTaskUnblockTime
                 0x00000000204400fc        0x4
- .bss.xNextTaskUnblockTime
+ .bss.xIdleTaskHandles
                 0x00000000204400fc        0x4 ./Output/tasks.o
 
-.bss.xNumOfOverflows
+.bss.xNextTaskUnblockTime
                 0x0000000020440100        0x4
- .bss.xNumOfOverflows
+ .bss.xNextTaskUnblockTime
                 0x0000000020440100        0x4 ./Output/tasks.o
 
-.bss.xPendedTicks
+.bss.xNumOfOverflows
                 0x0000000020440104        0x4
- .bss.xPendedTicks
+ .bss.xNumOfOverflows
                 0x0000000020440104        0x4 ./Output/tasks.o
 
+.bss.xPendedTicks
+                0x0000000020440108        0x4
+ .bss.xPendedTicks
+                0x0000000020440108        0x4 ./Output/tasks.o
+
 .bss.xPendingReadyList
-                0x0000000020440108       0x14
+                0x000000002044010c       0x14
  .bss.xPendingReadyList
-                0x0000000020440108       0x14 ./Output/tasks.o
+                0x000000002044010c       0x14 ./Output/tasks.o
 
 .bss.xSchedulerRunning
-                0x000000002044011c        0x4
+                0x0000000020440120        0x4
  .bss.xSchedulerRunning
-                0x000000002044011c        0x4 ./Output/tasks.o
+                0x0000000020440120        0x4 ./Output/tasks.o
 
 .bss.xSuspendedTaskList
-                0x0000000020440120       0x14
+                0x0000000020440124       0x14
  .bss.xSuspendedTaskList
-                0x0000000020440120       0x14 ./Output/tasks.o
+                0x0000000020440124       0x14 ./Output/tasks.o
 
 .bss.xTasksWaitingTermination
-                0x0000000020440134       0x14
+                0x0000000020440138       0x14
  .bss.xTasksWaitingTermination
-                0x0000000020440134       0x14 ./Output/tasks.o
+                0x0000000020440138       0x14 ./Output/tasks.o
 
 .bss.xTickCount
-                0x0000000020440148        0x4
- .bss.xTickCount
-                0x0000000020440148        0x4 ./Output/tasks.o
-
-.bss.xYieldPendings
                 0x000000002044014c        0x4
- .bss.xYieldPendings
+ .bss.xTickCount
                 0x000000002044014c        0x4 ./Output/tasks.o
 
-.bss.pxEnd      0x0000000020440150        0x4
- .bss.pxEnd     0x0000000020440150        0x4 ./Output/heap_4.o
+.bss.xYieldPendings
+                0x0000000020440150        0x4
+ .bss.xYieldPendings
+                0x0000000020440150        0x4 ./Output/tasks.o
 
-.bss.ucHeap     0x0000000020440154     0x8000
- .bss.ucHeap    0x0000000020440154     0x8000 ./Output/heap_4.o
+.bss.pxEnd      0x0000000020440154        0x4
+ .bss.pxEnd     0x0000000020440154        0x4 ./Output/heap_4.o
+
+.bss.ucHeap     0x0000000020440158     0x8000
+ .bss.ucHeap    0x0000000020440158     0x8000 ./Output/heap_4.o
 
 .bss.xFreeBytesRemaining
-                0x0000000020448154        0x4
- .bss.xFreeBytesRemaining
-                0x0000000020448154        0x4 ./Output/heap_4.o
-
-.bss.xMinimumEverFreeBytesRemaining
                 0x0000000020448158        0x4
- .bss.xMinimumEverFreeBytesRemaining
+ .bss.xFreeBytesRemaining
                 0x0000000020448158        0x4 ./Output/heap_4.o
 
-.bss.xNumberOfSuccessfulAllocations
+.bss.xMinimumEverFreeBytesRemaining
                 0x000000002044815c        0x4
- .bss.xNumberOfSuccessfulAllocations
+ .bss.xMinimumEverFreeBytesRemaining
                 0x000000002044815c        0x4 ./Output/heap_4.o
 
-.bss.xNumberOfSuccessfulFrees
+.bss.xNumberOfSuccessfulAllocations
                 0x0000000020448160        0x4
- .bss.xNumberOfSuccessfulFrees
+ .bss.xNumberOfSuccessfulAllocations
                 0x0000000020448160        0x4 ./Output/heap_4.o
 
-.bss.xStart     0x0000000020448164        0x8
- .bss.xStart    0x0000000020448164        0x8 ./Output/heap_4.o
+.bss.xNumberOfSuccessfulFrees
+                0x0000000020448164        0x4
+ .bss.xNumberOfSuccessfulFrees
+                0x0000000020448164        0x4 ./Output/heap_4.o
+
+.bss.xStart     0x0000000020448168        0x8
+ .bss.xStart    0x0000000020448168        0x8 ./Output/heap_4.o
 
 .bss.ucMaxSysCallPriority
-                0x000000002044816c        0x1
+                0x0000000020448170        0x1
  .bss.ucMaxSysCallPriority
-                0x000000002044816c        0x1 ./Output/port.o
+                0x0000000020448170        0x1 ./Output/port.o
 
 .bss.ulMaxPRIGROUPValue
-                0x0000000020448170        0x4
+                0x0000000020448174        0x4
  .bss.ulMaxPRIGROUPValue
-                0x0000000020448170        0x4 ./Output/port.o
+                0x0000000020448174        0x4 ./Output/port.o
 
 .bss.dma_tx_active
-                0x0000000020448174        0x1
+                0x0000000020448178        0x1
  .bss.dma_tx_active
-                0x0000000020448174        0x1 ./Output/uart.o
+                0x0000000020448178        0x1 ./Output/uart.o
 
 .bss.__malloc_free_list
-                0x0000000020448178        0x4
+                0x000000002044817c        0x4
  .bss.__malloc_free_list
-                0x0000000020448178        0x4 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-mallocr.o)
-                0x0000000020448178                __malloc_free_list
+                0x000000002044817c        0x4 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-mallocr.o)
+                0x000000002044817c                __malloc_free_list
 
 .bss.__malloc_sbrk_start
-                0x000000002044817c        0x4
+                0x0000000020448180        0x4
  .bss.__malloc_sbrk_start
-                0x000000002044817c        0x4 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-mallocr.o)
-                0x000000002044817c                __malloc_sbrk_start
+                0x0000000020448180        0x4 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-mallocr.o)
+                0x0000000020448180                __malloc_sbrk_start
 
-.bss.errno      0x0000000020448180        0x4
- .bss.errno     0x0000000020448180        0x4 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-reent.o)
-                0x0000000020448180                errno
+.bss.errno      0x0000000020448184        0x4
+ .bss.errno     0x0000000020448184        0x4 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-reent.o)
+                0x0000000020448184                errno
 
 .bss.heap_end.0
-                0x0000000020448184        0x4
+                0x0000000020448188        0x4
  .bss.heap_end.0
-                0x0000000020448184        0x4 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libnosys.a(sbrk.o)
+                0x0000000020448188        0x4 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libnosys.a(sbrk.o)
 
 .heap           0x0000000020480000     0x8000
                 0x0000000020480000                . = ALIGN (0x8)
@@ -1432,89 +1482,91 @@ END GROUP
 OUTPUT(Output/demo.elf elf32-littlearm)
 LOAD linker stubs
 
-.debug_info     0x0000000000000000     0x6761
- .debug_info    0x0000000000000000      0xc14 ./Output/main.o
- .debug_info    0x0000000000000c14      0x428 ./Output/startup.o
- .debug_info    0x000000000000103c      0x2be ./Output/list.o
- .debug_info    0x00000000000012fa     0x3881 ./Output/tasks.o
- .debug_info    0x0000000000004b7b      0x75b ./Output/heap_4.o
- .debug_info    0x00000000000052d6      0x626 ./Output/port.o
- .debug_info    0x00000000000058fc      0x476 ./Output/uart.o
- .debug_info    0x0000000000005d72      0x86c ./Output/dma.o
- .debug_info    0x00000000000065de      0x183 ./Output/mpu.o
+.debug_info     0x0000000000000000     0x6c90
+ .debug_info    0x0000000000000000      0xf69 ./Output/main.o
+ .debug_info    0x0000000000000f69      0x786 ./Output/startup.o
+ .debug_info    0x00000000000016ef      0x2be ./Output/list.o
+ .debug_info    0x00000000000019ad     0x3881 ./Output/tasks.o
+ .debug_info    0x000000000000522e      0x75b ./Output/heap_4.o
+ .debug_info    0x0000000000005989      0x626 ./Output/port.o
+ .debug_info    0x0000000000005faf      0x447 ./Output/uart.o
+ .debug_info    0x00000000000063f6      0x717 ./Output/dma.o
+ .debug_info    0x0000000000006b0d      0x183 ./Output/mpu.o
 
-.debug_abbrev   0x0000000000000000     0x1435
- .debug_abbrev  0x0000000000000000      0x220 ./Output/main.o
- .debug_abbrev  0x0000000000000220      0x18d ./Output/startup.o
- .debug_abbrev  0x00000000000003ad      0x105 ./Output/list.o
- .debug_abbrev  0x00000000000004b2      0x4f4 ./Output/tasks.o
- .debug_abbrev  0x00000000000009a6      0x33e ./Output/heap_4.o
- .debug_abbrev  0x0000000000000ce4      0x299 ./Output/port.o
- .debug_abbrev  0x0000000000000f7d      0x1e7 ./Output/uart.o
- .debug_abbrev  0x0000000000001164      0x1cc ./Output/dma.o
- .debug_abbrev  0x0000000000001330      0x105 ./Output/mpu.o
+.debug_abbrev   0x0000000000000000     0x1544
+ .debug_abbrev  0x0000000000000000      0x2a7 ./Output/main.o
+ .debug_abbrev  0x00000000000002a7      0x249 ./Output/startup.o
+ .debug_abbrev  0x00000000000004f0      0x105 ./Output/list.o
+ .debug_abbrev  0x00000000000005f5      0x4f4 ./Output/tasks.o
+ .debug_abbrev  0x0000000000000ae9      0x33e ./Output/heap_4.o
+ .debug_abbrev  0x0000000000000e27      0x299 ./Output/port.o
+ .debug_abbrev  0x00000000000010c0      0x1e7 ./Output/uart.o
+ .debug_abbrev  0x00000000000012a7      0x198 ./Output/dma.o
+ .debug_abbrev  0x000000000000143f      0x105 ./Output/mpu.o
 
 .debug_loclists
-                0x0000000000000000     0x2444
+                0x0000000000000000     0x262d
  .debug_loclists
-                0x0000000000000000      0x207 ./Output/main.o
+                0x0000000000000000      0x395 ./Output/main.o
  .debug_loclists
-                0x0000000000000207       0x71 ./Output/list.o
+                0x0000000000000395       0xc3 ./Output/startup.o
  .debug_loclists
-                0x0000000000000278     0x19e4 ./Output/tasks.o
+                0x0000000000000458       0x71 ./Output/list.o
  .debug_loclists
-                0x0000000000001c5c      0x370 ./Output/heap_4.o
+                0x00000000000004c9     0x19e4 ./Output/tasks.o
  .debug_loclists
-                0x0000000000001fcc       0x9d ./Output/port.o
+                0x0000000000001ead      0x370 ./Output/heap_4.o
  .debug_loclists
-                0x0000000000002069      0x11e ./Output/uart.o
+                0x000000000000221d       0x9d ./Output/port.o
  .debug_loclists
-                0x0000000000002187      0x285 ./Output/dma.o
+                0x00000000000022ba      0x101 ./Output/uart.o
  .debug_loclists
-                0x000000000000240c       0x38 ./Output/mpu.o
+                0x00000000000023bb      0x23a ./Output/dma.o
+ .debug_loclists
+                0x00000000000025f5       0x38 ./Output/mpu.o
 
-.debug_aranges  0x0000000000000000      0x428
+.debug_aranges  0x0000000000000000      0x458
  .debug_aranges
-                0x0000000000000000       0x28 ./Output/main.o
+                0x0000000000000000       0x38 ./Output/main.o
  .debug_aranges
-                0x0000000000000028       0x38 ./Output/startup.o
+                0x0000000000000038       0x60 ./Output/startup.o
  .debug_aranges
-                0x0000000000000060       0x40 ./Output/list.o
+                0x0000000000000098       0x40 ./Output/list.o
  .debug_aranges
-                0x00000000000000a0      0x1f0 ./Output/tasks.o
+                0x00000000000000d8      0x1f0 ./Output/tasks.o
  .debug_aranges
-                0x0000000000000290       0x60 ./Output/heap_4.o
+                0x00000000000002c8       0x60 ./Output/heap_4.o
  .debug_aranges
-                0x00000000000002f0       0x80 ./Output/port.o
+                0x0000000000000328       0x80 ./Output/port.o
  .debug_aranges
-                0x0000000000000370       0x40 ./Output/uart.o
+                0x00000000000003a8       0x40 ./Output/uart.o
  .debug_aranges
-                0x00000000000003b0       0x58 ./Output/dma.o
+                0x00000000000003e8       0x50 ./Output/dma.o
  .debug_aranges
-                0x0000000000000408       0x20 ./Output/mpu.o
+                0x0000000000000438       0x20 ./Output/mpu.o
 
 .debug_rnglists
-                0x0000000000000000      0x587
+                0x0000000000000000      0x5f6
  .debug_rnglists
-                0x0000000000000000       0x7e ./Output/main.o
+                0x0000000000000000       0xd5 ./Output/main.o
  .debug_rnglists
-                0x000000000000007e       0x28 ./Output/startup.o
+                0x00000000000000d5       0x46 ./Output/startup.o
  .debug_rnglists
-                0x00000000000000a6       0x2b ./Output/list.o
+                0x000000000000011b       0x2b ./Output/list.o
  .debug_rnglists
-                0x00000000000000d1      0x30b ./Output/tasks.o
+                0x0000000000000146      0x30b ./Output/tasks.o
  .debug_rnglists
-                0x00000000000003dc       0x52 ./Output/heap_4.o
+                0x0000000000000451       0x52 ./Output/heap_4.o
  .debug_rnglists
-                0x000000000000042e       0x77 ./Output/port.o
+                0x00000000000004a3       0x77 ./Output/port.o
  .debug_rnglists
-                0x00000000000004a5       0x37 ./Output/uart.o
+                0x000000000000051a       0x37 ./Output/uart.o
  .debug_rnglists
-                0x00000000000004dc       0x97 ./Output/dma.o
+                0x0000000000000551       0x91 ./Output/dma.o
  .debug_rnglists
-                0x0000000000000573       0x14 ./Output/mpu.o
+                0x00000000000005e2       0x14 ./Output/mpu.o
 
-.debug_macro    0x0000000000000000     0x46f7
+.debug_macro    0x0000000000000000     0x470f
  .debug_macro   0x0000000000000000      0x29e ./Output/main.o
  .debug_macro   0x000000000000029e      0xab4 ./Output/main.o
  .debug_macro   0x0000000000000d52      0x174 ./Output/main.o
@@ -1565,55 +1617,55 @@ LOAD linker stubs
  .debug_macro   0x00000000000034ec       0x22 ./Output/main.o
  .debug_macro   0x000000000000350e       0x2e ./Output/main.o
  .debug_macro   0x000000000000353c       0x82 ./Output/main.o
- .debug_macro   0x00000000000035be       0x94 ./Output/startup.o
- .debug_macro   0x0000000000003652       0x58 ./Output/startup.o
- .debug_macro   0x00000000000036aa      0x193 ./Output/list.o
- .debug_macro   0x000000000000383d       0x52 ./Output/list.o
- .debug_macro   0x000000000000388f       0x94 ./Output/list.o
- .debug_macro   0x0000000000003923       0x16 ./Output/list.o
- .debug_macro   0x0000000000003939      0x10e ./Output/list.o
- .debug_macro   0x0000000000003a47       0x8d ./Output/list.o
- .debug_macro   0x0000000000003ad4       0x57 ./Output/list.o
- .debug_macro   0x0000000000003b2b       0x16 ./Output/list.o
- .debug_macro   0x0000000000003b41       0x29 ./Output/list.o
- .debug_macro   0x0000000000003b6a      0x2b2 ./Output/tasks.o
- .debug_macro   0x0000000000003e1c       0x98 ./Output/tasks.o
- .debug_macro   0x0000000000003eb4       0x17 ./Output/tasks.o
- .debug_macro   0x0000000000003ecb      0x223 ./Output/heap_4.o
- .debug_macro   0x00000000000040ee      0x1cf ./Output/port.o
- .debug_macro   0x00000000000042bd      0x27f ./Output/uart.o
- .debug_macro   0x000000000000453c      0x113 ./Output/dma.o
- .debug_macro   0x000000000000464f       0xa8 ./Output/mpu.o
+ .debug_macro   0x00000000000035be       0xac ./Output/startup.o
+ .debug_macro   0x000000000000366a       0x58 ./Output/startup.o
+ .debug_macro   0x00000000000036c2      0x193 ./Output/list.o
+ .debug_macro   0x0000000000003855       0x52 ./Output/list.o
+ .debug_macro   0x00000000000038a7       0x94 ./Output/list.o
+ .debug_macro   0x000000000000393b       0x16 ./Output/list.o
+ .debug_macro   0x0000000000003951      0x10e ./Output/list.o
+ .debug_macro   0x0000000000003a5f       0x8d ./Output/list.o
+ .debug_macro   0x0000000000003aec       0x57 ./Output/list.o
+ .debug_macro   0x0000000000003b43       0x16 ./Output/list.o
+ .debug_macro   0x0000000000003b59       0x29 ./Output/list.o
+ .debug_macro   0x0000000000003b82      0x2b2 ./Output/tasks.o
+ .debug_macro   0x0000000000003e34       0x98 ./Output/tasks.o
+ .debug_macro   0x0000000000003ecc       0x17 ./Output/tasks.o
+ .debug_macro   0x0000000000003ee3      0x223 ./Output/heap_4.o
+ .debug_macro   0x0000000000004106      0x1cf ./Output/port.o
+ .debug_macro   0x00000000000042d5      0x27f ./Output/uart.o
+ .debug_macro   0x0000000000004554      0x113 ./Output/dma.o
+ .debug_macro   0x0000000000004667       0xa8 ./Output/mpu.o
 
-.debug_line     0x0000000000000000     0x6f44
- .debug_line    0x0000000000000000      0x833 ./Output/main.o
- .debug_line    0x0000000000000833      0x42f ./Output/startup.o
- .debug_line    0x0000000000000c62      0x563 ./Output/list.o
- .debug_line    0x00000000000011c5     0x370f ./Output/tasks.o
- .debug_line    0x00000000000048d4      0xa6d ./Output/heap_4.o
- .debug_line    0x0000000000005341      0x8a3 ./Output/port.o
- .debug_line    0x0000000000005be4      0x640 ./Output/uart.o
- .debug_line    0x0000000000006224      0x972 ./Output/dma.o
- .debug_line    0x0000000000006b96      0x3ae ./Output/mpu.o
+.debug_line     0x0000000000000000     0x72b5
+ .debug_line    0x0000000000000000      0xa43 ./Output/main.o
+ .debug_line    0x0000000000000a43      0x63c ./Output/startup.o
+ .debug_line    0x000000000000107f      0x563 ./Output/list.o
+ .debug_line    0x00000000000015e2     0x370f ./Output/tasks.o
+ .debug_line    0x0000000000004cf1      0xa6d ./Output/heap_4.o
+ .debug_line    0x000000000000575e      0x8a3 ./Output/port.o
+ .debug_line    0x0000000000006001      0x62c ./Output/uart.o
+ .debug_line    0x000000000000662d      0x8da ./Output/dma.o
+ .debug_line    0x0000000000006f07      0x3ae ./Output/mpu.o
 
-.debug_str      0x0000000000000000    0x15fe7
- .debug_str     0x0000000000000000    0x127f7 ./Output/main.o
-                                      0x12a72 (size before relaxing)
- .debug_str     0x00000000000127f7      0x12a ./Output/startup.o
-                                       0x4196 (size before relaxing)
- .debug_str     0x0000000000012921      0x248 ./Output/list.o
+.debug_str      0x0000000000000000    0x1618c
+ .debug_str     0x0000000000000000    0x128ae ./Output/main.o
+                                      0x12b43 (size before relaxing)
+ .debug_str     0x00000000000128ae      0x228 ./Output/startup.o
+                                       0x4ab9 (size before relaxing)
+ .debug_str     0x0000000000012ad6      0x248 ./Output/list.o
                                        0xfef5 (size before relaxing)
- .debug_str     0x0000000000012b69     0x21ef ./Output/tasks.o
+ .debug_str     0x0000000000012d1e     0x21d2 ./Output/tasks.o
                                       0x1369c (size before relaxing)
- .debug_str     0x0000000000014d58      0x73b ./Output/heap_4.o
+ .debug_str     0x0000000000014ef0      0x73b ./Output/heap_4.o
                                       0x11a48 (size before relaxing)
- .debug_str     0x0000000000015493      0x8c4 ./Output/port.o
+ .debug_str     0x000000000001562b      0x8c4 ./Output/port.o
                                        0xf4db (size before relaxing)
- .debug_str     0x0000000000015d57       0xa7 ./Output/uart.o
+ .debug_str     0x0000000000015eef       0xa7 ./Output/uart.o
                                       0x12946 (size before relaxing)
- .debug_str     0x0000000000015dfe       0x99 ./Output/dma.o
-                                       0xf3bc (size before relaxing)
- .debug_str     0x0000000000015e97      0x150 ./Output/mpu.o
+ .debug_str     0x0000000000015f96       0xa6 ./Output/dma.o
+                                       0xf355 (size before relaxing)
+ .debug_str     0x000000000001603c      0x150 ./Output/mpu.o
                                        0x41a2 (size before relaxing)
 
 .comment        0x0000000000000000       0x88
@@ -1668,43 +1720,41 @@ LOAD linker stubs
  .ARM.attributes
                 0x00000000000001f4       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-memset.o)
  .ARM.attributes
-                0x0000000000000226       0x17 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-strlen.o)
+                0x0000000000000226       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-vsnprintf.o)
  .ARM.attributes
-                0x000000000000023d       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-vsnprintf.o)
+                0x0000000000000258       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-impure.o)
  .ARM.attributes
-                0x000000000000026f       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-impure.o)
+                0x000000000000028a       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-svfprintf.o)
  .ARM.attributes
-                0x00000000000002a1       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-svfprintf.o)
+                0x00000000000002bc       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-vfprintf_i.o)
  .ARM.attributes
-                0x00000000000002d3       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-vfprintf_i.o)
+                0x00000000000002ee       0x1c /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-memchr.o)
  .ARM.attributes
-                0x0000000000000305       0x1c /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-memchr.o)
+                0x000000000000030a       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-memmove.o)
  .ARM.attributes
-                0x0000000000000321       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-memmove.o)
+                0x000000000000033c       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-freer.o)
  .ARM.attributes
-                0x0000000000000353       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-freer.o)
+                0x000000000000036e       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-mallocr.o)
  .ARM.attributes
-                0x0000000000000385       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-mallocr.o)
+                0x00000000000003a0       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-reallocr.o)
  .ARM.attributes
-                0x00000000000003b7       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-reallocr.o)
+                0x00000000000003d2       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-sbrkr.o)
  .ARM.attributes
-                0x00000000000003e9       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-sbrkr.o)
+                0x0000000000000404       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-mlock.o)
  .ARM.attributes
-                0x000000000000041b       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-mlock.o)
+                0x0000000000000436       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-msizer.o)
  .ARM.attributes
-                0x000000000000044d       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-nano-msizer.o)
+                0x0000000000000468       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-reent.o)
  .ARM.attributes
-                0x000000000000047f       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(lib_a-reent.o)
- .ARM.attributes
-                0x00000000000004b1       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libnosys.a(sbrk.o)
+                0x000000000000049a       0x32 /usr/local/NXP/S32DS.3.6.2/S32DS/build_tools/gcc_v11.4/gcc-11.4-arm32-eabi/bin/../lib/gcc/arm-none-eabi/11.4.0/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libnosys.a(sbrk.o)
 
-.debug_frame    0x0000000000000000      0xb60
- .debug_frame   0x0000000000000000       0x5c ./Output/main.o
- .debug_frame   0x000000000000005c       0x64 ./Output/startup.o
- .debug_frame   0x00000000000000c0       0x6c ./Output/list.o
- .debug_frame   0x000000000000012c      0x650 ./Output/tasks.o
- .debug_frame   0x000000000000077c       0xf8 ./Output/heap_4.o
- .debug_frame   0x0000000000000874      0x100 ./Output/port.o
- .debug_frame   0x0000000000000974       0xb4 ./Output/uart.o
- .debug_frame   0x0000000000000a28      0x108 ./Output/dma.o
- .debug_frame   0x0000000000000b30       0x30 ./Output/mpu.o
+.debug_frame    0x0000000000000000      0xbf0
+ .debug_frame   0x0000000000000000       0xbc ./Output/main.o
+ .debug_frame   0x00000000000000bc       0xbc ./Output/startup.o
+ .debug_frame   0x0000000000000178       0x6c ./Output/list.o
+ .debug_frame   0x00000000000001e4      0x650 ./Output/tasks.o
+ .debug_frame   0x0000000000000834       0xf8 ./Output/heap_4.o
+ .debug_frame   0x000000000000092c      0x100 ./Output/port.o
+ .debug_frame   0x0000000000000a2c       0xb4 ./Output/uart.o
+ .debug_frame   0x0000000000000ae0       0xe0 ./Output/dma.o
+ .debug_frame   0x0000000000000bc0       0x30 ./Output/mpu.o

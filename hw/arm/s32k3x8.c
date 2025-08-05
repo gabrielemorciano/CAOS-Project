@@ -151,7 +151,6 @@ static void s32k3x8_common_init(MachineState *machine)          // Initializes a
     // UART
     mms->uart = SYS_BUS_DEVICE(sysbus_create_simple(TYPE_S32K3X8_LPUART, 0x40328000 , NULL));
 
-    // Connect LPUART0 to vector 157 (not IRQ 141)
     sysbus_connect_irq(mms->uart, 0, qdev_get_gpio_in(armv7m, 141));
 
     // DMA

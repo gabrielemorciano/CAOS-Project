@@ -1,2 +1,4 @@
-main.c:19:6:vTask1	128	static
-main.c:182:5:main	16	static
+main.c:198:6:vTask1	48	static
+main.c:24:6:configure_dma_interrupts_properly	24	static
+main.c:50:6:test_interrupt_system	112	static
+main.c:286:5:main	24	static

@@ -58,13 +58,7 @@ bool uart_send_dma(uint8_t *data, uint16_t length) {
     // Use DMA transfer function
     bool success = dma_uart_tx_transfer((uint32_t)data, UART_DATA_REG, length);
     
-    if (!success) {
-        uart_printf("UART DMA TX: Transfer failed\n");
-        dma_tx_active = false; // If it fails, deactivate immediately
-    } else {
-        uart_printf("UART DMA TX: Transfer succeeded\n");
-        dma_tx_active = false;
-    }
+    dma_tx_active = false;
     
     return success;
 }

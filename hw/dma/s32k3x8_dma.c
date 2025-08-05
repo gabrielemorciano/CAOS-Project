@@ -8,59 +8,90 @@ static void edma_update_irq(S32K3EDMAState *s, int ch)
     /* Interrupt on major-loop-complete? */
     if (s->CH_DONE[ch] && (s->tcd[ch].CSR & EDMA_TCD_CSR_INTMAJOR)) {
         irq_pend = true;
+        //printf("DMA CH%d: IRQ pending (DONE=%d, INTMAJOR=%d)\n", 
+               //ch, s->CH_DONE[ch], !!(s->tcd[ch].CSR & EDMA_TCD_CSR_INTMAJOR));
     }
     
     /* Error conditions */
     if (s->CH_CSR[ch] & EDMA_CSR_ERROR) {
         irq_pend = true;
+        //printf("DMA CH%d: Error interrupt pending\n", ch);
     }
     
+    //printf("DMA CH%d: Setting IRQ to %s\n", ch, irq_pend ? "HIGH" : "LOW");
     qemu_set_irq(s->irq[ch], irq_pend);
 }
 
 static void edma_transfer(S32K3EDMAState *s, int ch)
 {
-    EDMATCD *tcd = &s->tcd[ch]; // Get the Transfer Control Descriptor (TCD) for the channel
+    EDMATCD *tcd = &s->tcd[ch];
 
-    uint32_t src = tcd->SADDR;  // Source address
-    uint32_t dst = tcd->DADDR;  // Destination address
+    uint32_t src = tcd->SADDR;
+    uint32_t dst = tcd->DADDR;
+    uint16_t citer = tcd->CITER;
+    uint16_t nbytes = tcd->NBYTES;
+    int16_t soff = tcd->SOFF;
+    int16_t doff = tcd->DOFF;
+    int32_t slast = tcd->SLAST;
+    int32_t dlast_sga = tcd->DLAST_SGA;
 
-    uint16_t citer = tcd->CITER;    // Current iteration count
-    uint16_t nbytes = tcd->NBYTES;  // Number of bytes per transfer
-    int16_t soff = tcd->SOFF;   // Source address offset per transfer
-    int16_t doff = tcd->DOFF;   // Destination address offset per transfer
-    int32_t slast = tcd->SLAST; // Address adjustment after major loop
-    int32_t dlast_sga = tcd->DLAST_SGA; // Destination address adjustment after major loop
+    //printf("DMA CH%d: Transfer config - CITER=%d, NBYTES=%d, SADDR=0x%08X, DADDR=0x%08X\n",
+           //ch, citer, nbytes, src, dst);
 
-    for (int i = 0; i < citer; i++) {
-        uint32_t data = 0;  // Temporary variable to hold the data being transferred
-
-        cpu_physical_memory_read(src, &data, nbytes);   // Read data from the source address
-        cpu_physical_memory_write(dst, &data, nbytes);  // Write data to the destination address
-
-        src += soff;    // Update source address for the next iteration
-        dst += doff;    // Update destination address for the next iteration
+    if (citer == 0 || nbytes == 0) {
+        //printf("DMA CH%d: Invalid transfer parameters, aborting\n", ch);
+        return;
     }
 
-    src += slast;   // Apply source address correction after the loop
-    dst += dlast_sga;   // Apply destination address correction after the loop
+    // Perform the actual transfer
+    for (int i = 0; i < citer; i++) {
+        uint32_t data = 0;
+        cpu_physical_memory_read(src, &data, nbytes);
+        cpu_physical_memory_write(dst, &data, nbytes);
+        
+        //printf("DMA CH%d: Transferred 0x%08X from 0x%08X to 0x%08X (iteration %d/%d)\n",
+               //ch, data, src, dst, i+1, citer);
+        
+        src += soff;
+        dst += doff;
+    }
 
-    tcd->SADDR = src;   // Save updated source address
-    tcd->DADDR = dst;   // Save updated destination address
+    // Apply final address adjustments
+    src += slast;
+    dst += dlast_sga;
 
-    s->CH_DONE[ch] = 1; // Mark the channel as done
-    s->CH_CSR[ch] &= ~0x1;         // Clear the START bit
-    edma_update_irq(s, ch);
+    // Update TCD with final addresses
+    tcd->SADDR = src;
+    tcd->DADDR = dst;
+
+    // Set completion status
+    s->CH_DONE[ch] = 1;                // Set internal DONE flag
+    s->CH_CSR[ch] |= (1 << 1);         // Set DONE bit in CSR
+    s->CH_CSR[ch] &= ~(1 << 0);        // Clear START bit
+    
+    //printf("DMA CH%d: Transfer completed. Final CSR = 0x%08X\n", 
+           //ch, s->CH_CSR[ch]);
+    
+    // Only trigger interrupt if INTMAJOR is enabled
+    if (tcd->CSR & EDMA_TCD_CSR_INTMAJOR) {
+        //printf("DMA CH%d: Triggering interrupt (INTMAJOR enabled)\n", ch);
+        edma_update_irq(s, ch);
+    } else {
+        //printf("DMA CH%d: No interrupt (INTMAJOR disabled)\n", ch);
+    }
 }
-
 
 static uint64_t edma_ctrl_read(void *opaque, hwaddr addr, unsigned size)
 {
     S32K3EDMAState *s = opaque;
-    if (addr >= 0x100 && addr < 0x180) {    // Check if the address is in the valid CSR range
-        int ch = (addr - 0x100) / 4;    // Calculate the channel index based on address offset
-        return s->CH_CSR[ch];   // Return the channel's control/status register value
+    if (addr >= 0x100 && addr < 0x180) {
+        int ch = (addr - 0x100) / 4;
+        uint32_t value = s->CH_CSR[ch];
+        //printf("DMA: Reading CH_CSR[%d] = 0x%08X (from addr 0x%08X)\n", 
+               //ch, value, (uint32_t)addr);
+        return value;
     }
+    //printf("DMA: Read from invalid address 0x%08X\n", (uint32_t)addr);
     return 0;
 }
 
@@ -69,10 +100,35 @@ static void edma_ctrl_write(void *opaque, hwaddr addr, uint64_t val, unsigned si
     S32K3EDMAState *s = opaque;
     if (addr >= 0x100 && addr < 0x180) {
         int ch = (addr - 0x100) / 4;
-        s->CH_CSR[ch] = val;    // Write the value to the control/status register
-        if (val & 0x1) { // If START bit is set
-            edma_transfer(s, ch);   // Trigger DMA transfer on this channel
+        
+        //printf("DMA: Writing 0x%08X to CH_CSR[%d] (addr 0x%08X)\n", 
+               //(uint32_t)val, ch, (uint32_t)addr);
+        
+        uint32_t old_csr = s->CH_CSR[ch];
+        
+        // Handle DONE bit clearing (write-1-to-clear)
+        if ((val & (1 << 1)) && (old_csr & (1 << 1))) {
+            //printf("DMA CH%d: Software clearing DONE bit\n", ch);
+            s->CH_DONE[ch] = 0;           // Clear internal DONE flag
+            s->CH_CSR[ch] &= ~(1 << 1);   // Clear DONE bit
+            edma_update_irq(s, ch);       // Update interrupt status
+            return;  // Don't process other bits when clearing DONE
         }
+        
+        // Store the new CSR value (but don't allow software to SET the DONE bit)
+        s->CH_CSR[ch] = (val & ~(1 << 1)) | (old_csr & (1 << 1));
+        
+        //printf("DMA CH%d: CSR updated from 0x%08X to 0x%08X\n", 
+               //ch, old_csr, s->CH_CSR[ch]);
+        
+        // Check if START bit is being set
+        if ((val & 0x1) && !(old_csr & 0x1)) {
+            //printf("DMA CH%d: START bit set, initiating transfer\n", ch);
+            s->CH_CSR[ch] |= 0x1;  // Ensure START bit is set
+            edma_transfer(s, ch);
+        }
+    } else {
+        //printf("DMA: Write to invalid address 0x%08X\n", (uint32_t)addr);
     }
 }
 
@@ -134,17 +190,6 @@ static const MemoryRegionOps edma_tcd_ops = {   // Define memory operations for 
     .endianness = DEVICE_NATIVE_ENDIAN,
 };
 
-static void edma_init(Object *obj)
-{
-    S32K3EDMAState *s = S32K3_EDMA(obj);
-
-    memory_region_init_io(&s->iomem, obj, &edma_ctrl_ops, s, "s32k3-edma", EDMA_REG_SIZE);  // Initialize control registers
-    sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->iomem);   // Map control region to system bus
-
-    memory_region_init_io(&s->tcd_mem, obj, &edma_tcd_ops, s, "s32k3-edma-tcd", 0x1000);    // Initialize TCD memory region
-    sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->tcd_mem); // Map TCD region to system bus
-}
-
 static void edma_realize(DeviceState *dev, Error **errp)
 {
     S32K3EDMAState *s = S32K3_EDMA(dev);
@@ -186,7 +231,6 @@ static const TypeInfo edma_info = { // Define type information for the eDMA devi
     .name          = TYPE_S32K3_EDMA,
     .parent        = TYPE_SYS_BUS_DEVICE,
     .instance_size = sizeof(S32K3EDMAState),
-    .instance_init = edma_init,
     .class_init    = edma_class_init,
 };
 

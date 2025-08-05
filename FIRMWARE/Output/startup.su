@@ -1,4 +1,9 @@
-startup.c:106:6:Default_Handler	0	static
-startup.c:151:6:MemManage_Handler	0	static
-startup.c:115:6:HardFault_Handler	0	static
-startup.c:70:6:Reset_Handler	16	static
+startup.c:224:6:Default_Handler	0	static
+startup.c:269:6:MemManage_Handler	0	static
+startup.c:233:6:HardFault_Handler	0	static
+startup.c:188:6:Reset_Handler	16	static
+startup.c:30:6:DMA_Channel0_IRQHandler	0	static
+startup.c:52:6:DMA_Channel1_IRQHandler	0	static
+startup.c:74:6:DMA_Channel2_IRQHandler	0	static
+startup.c:94:6:DMA_Channel3_IRQHandler	0	static
+startup.c:114:6:LPUART0_IRQHandler	8	static

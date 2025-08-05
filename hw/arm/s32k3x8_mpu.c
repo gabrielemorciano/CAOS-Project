@@ -1,4 +1,9 @@
 #include "hw/arm/s32k3x8_mpu.h"
+#include "hw/arm/armv7m.h"      // per ARMv7MState e generazione eccezione
+#include "hw/irq.h"             // per qdev_set_irq
+#include "exec/memory.h"        // per cpu_abort
+#include "qemu/log.h"
+
 
 static const MemoryRegionOps mpu_ops = {
     .read        = s32k3x8_mpu_read,
@@ -10,27 +15,36 @@ static const MemoryRegionOps mpu_ops = {
     },
 };
 
-static bool mpu_is_access_allowed(S32K3X8MpuState *s, hwaddr addr, bool is_write) {
+static bool mpu_check_access(S32K3X8MpuState *s, hwaddr addr, bool is_write)
+{
+    // scorri tutte le regioni abilitate ed effettua il controllo più restrittivo
     for (int i = 0; i < MPU_REGIONS_MAX; i++) {
         if (!s->regions[i].enabled) {
             continue;
         }
-
         uint32_t base = s->regions[i].base_addr;
-        uint32_t rasr = s->regions[i].attr_size;
-        uint32_t size_encoding = (rasr >> 1) & 0x1F; // bits [5:1]
-        uint32_t region_size = 1 << (size_encoding + 1);
-
-        if (addr >= base && addr < (base + region_size)) {
-            uint32_t ap = (rasr >> 24) & 0x7;
-            // Basic check: AP=0 (no access), AP=1 (priv RW), AP=3 (full access)
-            if (ap == 0) return false; // No access at all
-            if (ap == 1 && is_write) return false; // Privileged R/W only
-            return true; // Allowed
+        // estrai size in potenza di 2: SIZE field bits [5:1] per ARMv7-M
+        unsigned size_field = (s->regions[i].attr_size >> 1) & 0x1F;
+        uint32_t region_size = 1u << (size_field + 1);
+        if (addr >= base && addr < base + region_size) {
+            // estrai AP bits [26:24]
+            uint32_t ap = (s->regions[i].attr_size >> 24) & 0x7;
+            // AP == 0b000 oppure 0b101/110 non consentono accessi dati
+            bool allow = false;
+            switch (ap) {
+            case 0b011:  // full access
+            case 0b010:  // write-OK, read-OK
+                allow = true;
+                break;
+            // aggiungi altri casi se serve
+            default:
+                allow = false;
+            }
+            return allow;
         }
     }
-    // No region matched
-    return false;
+    // se non ricade in nessuna regione, rispetta la default map:
+    return (s->mpu_ctrl & 0x1) ? false : true;
 }
 
 
@@ -38,9 +52,8 @@ uint64_t s32k3x8_mpu_read(void *opaque, hwaddr addr, unsigned size)
 {
     S32K3X8MpuState *s = S32K3X8_MPU(opaque);
 
-    if (!mpu_is_access_allowed(s, addr, false)) {
-        cpu_abort(CPU(s), "MPU: Memory read violation at address 0x%" HWADDR_PRIx "\n", addr);
-        return 0;
+    if (!mpu_check_access(s, addr, false)) {
+        cpu_abort(CPU(s), "MPU: read violation at address 0x%" HWADDR_PRIx "\n", addr);
     }
 
     switch (addr) {
@@ -58,9 +71,8 @@ void s32k3x8_mpu_write(void *opaque, hwaddr addr, uint64_t val, unsigned size)
 {
     S32K3X8MpuState *s = S32K3X8_MPU(opaque);
 
-    if (!mpu_is_access_allowed(s, addr, true)) {
-        cpu_abort(CPU(s), "MPU: Memory write violation at address 0x%" HWADDR_PRIx "\n", addr);
-        return;
+    if (!mpu_check_access(s, addr, true)) {
+        cpu_abort(CPU(s), "MPU: write violation at address 0x%" HWADDR_PRIx "\n", addr);
     }
 
     switch (addr) {

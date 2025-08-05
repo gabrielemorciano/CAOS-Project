@@ -72,8 +72,6 @@ static uint64_t lpuart_read(void *opaque, hwaddr addr, unsigned size)
             return s->rx_data;
             
         default:
-            qemu_log_mask(LOG_GUEST_ERROR, 
-                         "s32k3x8_lpuart: Bad read offset 0x%" HWADDR_PRIx "\n", addr);
             return 0;
     }
 }
@@ -140,8 +138,6 @@ static void lpuart_write(void *opaque, hwaddr addr, uint64_t val, unsigned size)
             break;
 
         default:
-            qemu_log_mask(LOG_GUEST_ERROR, 
-                         "s32k3x8_lpuart: Bad write offset 0x%" HWADDR_PRIx "\n", addr);
             break;
     }
 }
