@@ -1062,35 +1062,35 @@ END GROUP
                 0x0000125c                _sbrk
  *(.rodata*)
  .rodata.vTaskMemoryAlignmentTest.str1.1
-                0x00001278      0xf1a ./Output/main.o
+                0x00001278      0xf1b ./Output/main.o
                                  0x7a (size before relaxing)
  .rodata.vTaskMpuTest.str1.1
-                0x00002192       0x64 ./Output/main.o
+                0x00002193       0x64 ./Output/main.o
  .rodata.vTaskMemToMemDMA.str1.1
-                0x00002192      0x1ae ./Output/main.o
+                0x00002193      0x1ae ./Output/main.o
  .rodata.vTaskUartTxDMA.str1.1
-                0x00002192       0xf5 ./Output/main.o
+                0x00002193       0xf5 ./Output/main.o
  .rodata.vTaskMixedUart.str1.1
-                0x00002192       0xb5 ./Output/main.o
+                0x00002193       0xb5 ./Output/main.o
  .rodata.vTaskUartRxDMA.str1.1
-                0x00002192      0x1f2 ./Output/main.o
+                0x00002193      0x1f3 ./Output/main.o
  .rodata.vTaskDMAStatusCheck.str1.1
-                0x00002192       0xab ./Output/main.o
+                0x00002193       0xab ./Output/main.o
  .rodata.vControllerTask.str1.1
-                0x00002192       0xb8 ./Output/main.o
+                0x00002193       0xb8 ./Output/main.o
  .rodata.configure_interrupts.str1.1
-                0x00002192       0x3d ./Output/main.o
+                0x00002193       0x3d ./Output/main.o
  .rodata.main.str1.1
-                0x00002192      0x1a6 ./Output/main.o
+                0x00002193      0x1a6 ./Output/main.o
  .rodata.MemManage_Handler.str1.1
-                0x00002192       0xee ./Output/startup.o
+                0x00002193       0xee ./Output/startup.o
  .rodata.HardFault_Handler.str1.1
-                0x00002192      0x108 ./Output/startup.o
+                0x00002193      0x108 ./Output/startup.o
  .rodata.Reset_Handler.str1.1
-                0x00002192       0x44 ./Output/startup.o
+                0x00002193       0x44 ./Output/startup.o
  .rodata.vTaskStartScheduler.str1.1
-                0x00002192        0x5 ./Output/tasks.o
- *fill*         0x00002192        0x2 
+                0x00002193        0x5 ./Output/tasks.o
+ *fill*         0x00002193        0x1 
  .rodata.uxTopUsedPriority
                 0x00002194        0x4 ./Output/tasks.o
  .rodata.uart_send_dma.str1.1
