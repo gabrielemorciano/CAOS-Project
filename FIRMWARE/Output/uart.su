@@ -1,5 +1,9 @@
 uart.c:13:6:uart_init	0	static
-uart.c:19:6:uart_send_char	0	static
-uart.c:32:6:uart_printf	1040	static
-uart.c:46:6:uart_send_dma	24	static
-uart.c:67:6:uart_receive_dma	16	static
+uart.c:18:6:uart_mmio_sim_rx	0	static
+uart.c:23:6:uart_send_char	0	static
+uart.c:36:6:uart_printf	1040	static
+uart.c:50:6:uart_send_dma	24	static
+uart.c:72:6:uart_receive_dma	24	static
+uart.c:105:6:uart_simulate_rx_byte	16	static
+uart.c:137:6:dma_uart_tx_complete	0	static
+uart.c:144:6:dma_uart_rx_complete	0	static

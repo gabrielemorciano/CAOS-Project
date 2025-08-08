@@ -1,5 +1,25 @@
 #include "qemu/osdep.h"
 #include "hw/dma/s32k3x8_dma.h"
+#include "exec/memory.h" 
+
+static void edma_transfer(S32K3EDMAState *s, int ch);
+static void edma_update_irq(S32K3EDMAState *s, int ch);
+
+/* Function to trigger DMA request from external devices (like UART) */
+void dma_trigger_request(Object *dma, int channel)
+{
+    S32K3EDMAState *s = S32K3_EDMA(dma);
+    
+    if (channel >= 0 && channel < EDMA_NUM_CHANNELS) {
+        printf("[DMA] External request triggered for channel %d\n", channel);
+        
+        /* Only start if channel is not already active */
+        if (!(s->CH_CSR[channel] & 0x1)) {
+            s->CH_CSR[channel] |= 0x1;  /* Set START bit */
+            edma_transfer(s, channel);
+        }
+    }
+}
 
 static void edma_update_irq(S32K3EDMAState *s, int ch)
 {
@@ -22,7 +42,7 @@ static void edma_update_irq(S32K3EDMAState *s, int ch)
     qemu_set_irq(s->irq[ch], irq_pend);
 }
 
-static void edma_transfer(S32K3EDMAState *s, int ch)
+void edma_transfer(S32K3EDMAState *s, int ch)
 {
     EDMATCD *tcd = &s->tcd[ch];
 

@@ -4,6 +4,12 @@
 #include "qemu/error-report.h"
 #include "qemu/log.h"
 #include "hw/irq.h"
+#include "qemu/osdep.h"
+#include "qom/object.h"
+#include "hw/qdev-properties.h"
+
+/* Forward declaration per DMA trigger function */
+void dma_trigger_request(Object *dma, int channel);
 
 /* Forward declarations */
 static uint64_t lpuart_read(void *opaque, hwaddr addr, unsigned size);
@@ -94,23 +100,20 @@ static void lpuart_write(void *opaque, hwaddr addr, uint64_t val, unsigned size)
             break;
 
         case S32K3X8_LPUART_DATA:
-            /* Store transmitted data */
             s->tx_data = val;
-            
-            /* Clear TDRE and TC flags (transmit data register now occupied, transmission not complete) */
             s->status &= ~(LPUART_STATUS_TDRE | LPUART_STATUS_TC);
             
-            /* Output character to stdout */
-            if (s->output) {
+            // Trigger DMA if enabled
+            if (s->dma && (s->control & LPUART_CTRL_DMA_EN)) {
+                dma_trigger_request(s->dma, DMA_CHANNEL_UART_TX);
+            } else {
+                // Fallback to non-DMA (manual) transmission
                 fputc((char)val, s->output);
-                fflush(s->output);
+                s->status |= LPUART_STATUS_TDRE | LPUART_STATUS_TC;
             }
-            
-            /* Simulate immediate transmission completion for simplicity */
-            s->status |= LPUART_STATUS_TDRE;  /* Ready for next character */
-            s->status |= LPUART_STATUS_TC;    /* Transmission complete */
-            
-            /* Update interrupt state */
+            if (s->control & LPUART_CTRL_LOOPBACK) {
+                lpuart_simulate_rx_data(s, (uint8_t)val);
+            }
             lpuart_update_irq(s);
             break;
 
@@ -140,6 +143,21 @@ static void lpuart_write(void *opaque, hwaddr addr, uint64_t val, unsigned size)
         default:
             break;
     }
+}
+void lpuart_simulate_rx_data(S32K3X8LpuartState *s, uint8_t data)
+{
+    // Simulate external data arriving at UART RX
+    s->rx_data = data;                        // Put data in RX register
+    s->status |= LPUART_STATUS_RDRF;          // Set "RX Data Register Full" flag
+    
+    
+    // If RX DMA is enabled, trigger DMA request
+    if (s->dma && (s->control & LPUART_CTRL_DMA_RX_EN)) {
+        dma_trigger_request(s->dma, DMA_CHANNEL_UART_RX);
+    }
+    
+    // Update interrupt status
+    lpuart_update_irq(s);
 }
 
 /*
@@ -175,6 +193,12 @@ static void lpuart_class_init(ObjectClass *klass, void *data)
     DeviceClass *dc = DEVICE_CLASS(klass);
     dc->realize = lpuart_realize;
     dc->desc = "S32K3X8 LPUART";
+    object_class_property_add_link(klass, "dma", TYPE_S32K3_EDMA,
+                               offsetof(S32K3X8LpuartState, dma),
+                               qdev_prop_allow_set_link_before_realize,
+                               OBJ_PROP_LINK_STRONG);
+
+    
 }
 
 static const TypeInfo lpuart_class_info = {

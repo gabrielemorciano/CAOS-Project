@@ -46,4 +46,6 @@ struct S32K3EDMAState {
 
 OBJECT_DECLARE_SIMPLE_TYPE(S32K3EDMAState, S32K3_EDMA)  // Declare a QEMU object type for the eDMA device
 
+void dma_trigger_request(Object *dma, int channel);
+
 #endif // S32K3_EDMA_H

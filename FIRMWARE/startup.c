@@ -54,18 +54,17 @@ void DMA_Channel1_IRQHandler(void) {
     
     dma_interrupt_count[1]++;
     
-    // Clear the interrupt source for channel 1
     volatile uint32_t *ch1_csr = (volatile uint32_t *)(EDMA_BASE + 0x100 + 4);
     uint32_t current_csr = *ch1_csr;
     
     if (current_csr & (1 << 1)) {  // If DONE bit is set
         *ch1_csr = (1 << 1);  // Write 1 to clear DONE bit
+        dma_uart_tx_complete();  // Ora funziona perché uart.h è incluso
     }
     
-    // Safety check
     if (dma_interrupt_count[1] > 100) {
         volatile uint32_t *nvic_icer0 = (volatile uint32_t*)0xE000E180;
-        *nvic_icer0 |= (1 << 5);  // Disable DMA Channel 1
+        *nvic_icer0 |= (1 << 5);
         interrupt_handlers_active = false;
     }
 }
@@ -81,11 +80,12 @@ void DMA_Channel2_IRQHandler(void) {
     
     if (current_csr & (1 << 1)) {
         *ch2_csr = (1 << 1);
+        dma_uart_rx_complete();  // Ora funziona perché uart.h è incluso
     }
     
     if (dma_interrupt_count[2] > 100) {
         volatile uint32_t *nvic_icer0 = (volatile uint32_t*)0xE000E180;
-        *nvic_icer0 |= (1 << 6);  // Disable DMA Channel 2
+        *nvic_icer0 |= (1 << 6);
         interrupt_handlers_active = false;
     }
 }

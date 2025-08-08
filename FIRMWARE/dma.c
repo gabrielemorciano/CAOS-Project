@@ -51,16 +51,6 @@ void dma_test_transfer(void)
 
     TCD_CSR(DMA_CHANNEL_MEM2MEM)      = (1 << 1);  // Set INTMAJOR bit to trigger interrupt after major loop
 
-    // Debug: Print TCD configuration
-    uart_printf("TCD Config - SADDR: 0x%08X, DADDR: 0x%08X\n", 
-                (uint32_t)TCD_SADDR(DMA_CHANNEL_MEM2MEM), 
-                (uint32_t)TCD_DADDR(DMA_CHANNEL_MEM2MEM));
-    uart_printf("ATTR: 0x%04X, NBYTES: %d, CITER: %d\n", 
-                TCD_ATTR(DMA_CHANNEL_MEM2MEM), 
-                TCD_NBYTES(DMA_CHANNEL_MEM2MEM), 
-                TCD_CITER(DMA_CHANNEL_MEM2MEM));
-
-    
     CH_CSR(DMA_CHANNEL_MEM2MEM) = 1;
 
     // Clear DONE bit after completion
@@ -75,6 +65,7 @@ void dma_test_transfer(void)
         if (i < num_elements - 1) uart_printf(", ");
     }
     uart_printf("\n");
+    dma_print_tcd_config(DMA_CHANNEL_MEM2MEM);
 }
 
 // UART TX DMA Transfer 
@@ -96,13 +87,15 @@ bool dma_uart_tx_transfer(uint32_t src_addr, uint32_t dst_addr, uint16_t length)
     TCD_NBYTES(DMA_CHANNEL_UART_TX)   = 1;                      // 1 byte per minor loop
     TCD_SLAST(DMA_CHANNEL_UART_TX)    = -(int32_t)length;       // Reset source after major loop
     
-    TCD_DADDR(DMA_CHANNEL_UART_TX)    = dst_addr;               // Destination: UART DATA register
+    TCD_DADDR(DMA_CHANNEL_UART_TX)    = UART_DATA_REG;               // Destination: UART DATA register
     TCD_DOFF(DMA_CHANNEL_UART_TX)     = 0;                      // Destination offset: 0 (same register)
     TCD_DLASTSGA(DMA_CHANNEL_UART_TX) = 0;                      // No destination adjustment
     
     TCD_CITER(DMA_CHANNEL_UART_TX)    = length;                 // Current iteration count
     TCD_BITER(DMA_CHANNEL_UART_TX)    = length;                 // Beginning iteration count
     TCD_CSR(DMA_CHANNEL_UART_TX)      = (1 << 1);              // Enable interrupt on major loop complete
+
+    dma_print_tcd_config(DMA_CHANNEL_UART_TX);
 
     uart_printf("DMA TX transfer started\n");
 
@@ -116,35 +109,27 @@ bool dma_uart_tx_transfer(uint32_t src_addr, uint32_t dst_addr, uint16_t length)
 // UART RX DMA Transfer 
 bool dma_uart_rx_transfer(uint32_t src_addr, uint32_t dst_addr, uint16_t length) {
     if (dma_is_channel_busy(DMA_CHANNEL_UART_RX) || length == 0) {
-        uart_printf("DMA RX channel busy or invalid length\n");
         return false;
     }
 
-    uart_printf("Starting UART DMA RX transfer of %d bytes\n", length);
+    dma_reset_channel(DMA_CHANNEL_UART_RX);
 
-    // Reset DMA channel first
-    CH_CSR(DMA_CHANNEL_UART_RX) = 0;
-
-    // Configure TCD for UART RX (UART DATA register to memory)
-    TCD_SADDR(DMA_CHANNEL_UART_RX)    = src_addr;               // Source: UART DATA register
-    TCD_SOFF(DMA_CHANNEL_UART_RX)     = 0;                      // Source offset: 0 (same register)
-    TCD_ATTR(DMA_CHANNEL_UART_RX)     = (0 << 8) | 0;          // 8-bit transfers
-    TCD_NBYTES(DMA_CHANNEL_UART_RX)   = 1;                      // 1 byte per minor loop
-    TCD_SLAST(DMA_CHANNEL_UART_RX)    = 0;                      // No source adjustment
+    // Configure for UART RX (UART -> Memory)
+    TCD_SADDR(DMA_CHANNEL_UART_RX) = src_addr;     // UART DATA register
+    TCD_SOFF(DMA_CHANNEL_UART_RX) = 0;             // Source offset (same register)
+    TCD_ATTR(DMA_CHANNEL_UART_RX) = (0 << 8) | 0;  // 8-bit transfers
+    TCD_NBYTES(DMA_CHANNEL_UART_RX) = 1;           // 1 byte per minor loop
+    TCD_SLAST(DMA_CHANNEL_UART_RX) = 0;            // No source adjustment
     
-    TCD_DADDR(DMA_CHANNEL_UART_RX)    = dst_addr;               // Destination: buffer
-    TCD_DOFF(DMA_CHANNEL_UART_RX)     = 1;                      // Destination offset: 1 byte per transfer
-    TCD_DLASTSGA(DMA_CHANNEL_UART_RX) = -(int32_t)length;       // Reset destination after major loop
+    TCD_DADDR(DMA_CHANNEL_UART_RX) = dst_addr;     // Destination buffer
+    TCD_DOFF(DMA_CHANNEL_UART_RX) = 1;             // Destination offset
+    TCD_DLASTSGA(DMA_CHANNEL_UART_RX) = -(int32_t)length;   // Reset destination after
     
-    TCD_CITER(DMA_CHANNEL_UART_RX)    = length;                 // Current iteration count
-    TCD_BITER(DMA_CHANNEL_UART_RX)    = length;                 // Beginning iteration count
-    TCD_CSR(DMA_CHANNEL_UART_RX)      = (1 << 1);              // Enable interrupt on major loop complete
+    TCD_CITER(DMA_CHANNEL_UART_RX) = length;
+    TCD_BITER(DMA_CHANNEL_UART_RX) = length;
+    TCD_CSR(DMA_CHANNEL_UART_RX) = (1 << 1);      // Enable interrupt
 
-    // Start DMA transfer
-    CH_CSR(DMA_CHANNEL_UART_RX) = 1;  // Set START bit
-
-    uart_printf("DMA RX transfer started\n");
-    return true;  // RX is usually asynchronous
+    return true;
 }
 
 // Check if DMA channel is busy

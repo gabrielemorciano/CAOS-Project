@@ -1,7 +1,10 @@
+#include "qemu/osdep.h"
+#include "hw/qdev-properties.h"
 #include "hw/arm/s32k3x8.h"
 #include "hw/char/s32k3x8_lpuart.h"
 #include "hw/dma/s32k3x8_dma.h"
 #include "hw/arm/s32k3x8_mpu.h"
+
 
 /* Initialize the auxiliary RAM region @mr and map it into
  * the memory map at @base.
@@ -148,27 +151,40 @@ static void s32k3x8_common_init(MachineState *machine)          // Initializes a
 
     armv7m_load_kernel(ARM_CPU(first_cpu), machine->kernel_filename, 0, FLASH_SIZE);
 
-    // UART
-    mms->uart = SYS_BUS_DEVICE(sysbus_create_simple(TYPE_S32K3X8_LPUART, 0x40328000 , NULL));
+    // Create DMA controller FIRST
+    mms->dma = SYS_BUS_DEVICE(qdev_new(TYPE_S32K3_EDMA));
 
+    // Create UART device (but don't realize it yet)
+    DeviceState *uart_dev = qdev_new(TYPE_S32K3X8_LPUART);
+
+    // Set the DMA property BEFORE realization
+    if (!object_property_set_link(OBJECT(uart_dev), "dma", OBJECT(mms->dma), &error_fatal)) {
+        error_report("Failed to connect UART to DMA controller");
+        exit(1);
+    }
+
+    // Now realize the UART device
+    mms->uart = SYS_BUS_DEVICE(uart_dev);
+    sysbus_realize_and_unref(mms->uart, &error_fatal);
+    sysbus_mmio_map(mms->uart, 0, 0x40328000);
     sysbus_connect_irq(mms->uart, 0, qdev_get_gpio_in(armv7m, 141));
 
-    // DMA
-    mms->dma = SYS_BUS_DEVICE(qdev_new(TYPE_S32K3_EDMA));
+    // Realize and map DMA controller
     sysbus_realize_and_unref(mms->dma, &error_fatal);
     sysbus_mmio_map(mms->dma, 0, 0x4020C000);
     sysbus_mmio_map(mms->dma, 1, 0x40210000);
 
+    // Connect DMA interrupts
     const int dma_vectors[EDMA_NUM_CHANNELS] = {4, 5, 6, 7};
     for (int ch = 0; ch < EDMA_NUM_CHANNELS; ch++) {
         qemu_irq in = qdev_get_gpio_in(armv7m, dma_vectors[ch]);
         sysbus_connect_irq(mms->dma, ch, in);
     }
 
-    // MPU 
+    // MPU initialization (unchanged)
     mms->mpu = SYS_BUS_DEVICE(qdev_new(TYPE_S32K3X8_MPU));
     sysbus_realize(mms->mpu, &error_fatal);
-    sysbus_mmio_map(mms->mpu, 0, S32K3X8_MPU_BASE); 
+    sysbus_mmio_map(mms->mpu, 0, S32K3X8_MPU_BASE);
         
     
 }

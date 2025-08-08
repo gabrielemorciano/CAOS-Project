@@ -1,8 +1,11 @@
 #ifndef HW_ARM_S32K3X8_LPUART_H
 #define HW_ARM_S32K3X8_LPUART_H
+
 #include "qemu/osdep.h"
 #include "hw/sysbus.h"
-#include "qom/object.h"
+#include "chardev/char.h"
+#include "qemu/units.h"
+#include "hw/qdev-properties.h"
 
 /* UART base address (used to map UART registers in memory) */
 #define S32K3X8_LPUART0_BASE 0x40328000
@@ -12,6 +15,10 @@
 #define S32K3X8_LPUART_STAT 0x14
 #define S32K3X8_LPUART_CTRL 0x18
 #define S32K3X8_LPUART_DATA 0x1C
+
+/* DMA Channel definitions */
+#define DMA_CHANNEL_UART_TX   1
+#define DMA_CHANNEL_UART_RX   2
 
 /* UART status register flags (STAT) */
 #define LPUART_STATUS_TDRE (1 << 23) /* Transmit Data Register Empty */
@@ -23,13 +30,17 @@
 #define LPUART_STATUS_FE (1 << 17) /* Framing Error Flag */
 #define LPUART_STATUS_PF (1 << 16) /* Parity Error Flag */
 
-/* UART control register flags (CTRL) */
-#define LPUART_CTRL_TIE (1 << 23) /* Transmit Interrupt Enable */
-#define LPUART_CTRL_TCIE (1 << 22) /* Transmission Complete Interrupt Enable */
-#define LPUART_CTRL_RIE (1 << 21) /* Receiver Interrupt Enable */
-#define LPUART_CTRL_ILIE (1 << 20) /* Idle Line Interrupt Enable */
-#define LPUART_CTRL_TE (1 << 19) /* Transmitter Enable */
-#define LPUART_CTRL_RE (1 << 18) /* Receiver Enable */
+/* UART Control Register bits */
+#define LPUART_CTRL_RE        (1 << 18)  // Receiver Enable
+#define LPUART_CTRL_TE        (1 << 19)  // Transmitter Enable
+#define LPUART_CTRL_RIE       (1 << 21)  // Receiver Interrupt Enable
+#define LPUART_CTRL_TIE       (1 << 23)  // Transmitter Interrupt Enable
+#define LPUART_CTRL_TCIE      (1 << 22)  // Transmission Complete Interrupt Enable
+#define LPUART_CTRL_ILIE      (1 << 20)  // Idle Line Interrupt Enable
+#define LPUART_CTRL_DMA_EN    (1 << 24)  // DMA Enable for TX
+#define LPUART_CTRL_DMA_RX_EN (1 << 25)  // DMA Enable for RX
+#define LPUART_CTRL_LOOPBACK  (1 << 26)
+
 
 /* Structure representing the UART's internal state */
 typedef struct S32K3X8LpuartState {
@@ -46,10 +57,17 @@ typedef struct S32K3X8LpuartState {
     /* Device configuration */
     FILE *output; /* Output stream (stdout by default) */
     qemu_irq irq; /* IRQ line used to signal interrupts to the CPU */
+
+    /* DMA connection */
+    Object *dma;
 } S32K3X8LpuartState;
 
 /* Object type definitions (QEMU-specific) */
 #define TYPE_S32K3X8_LPUART "s32k3x8_lpuart"
+#define TYPE_S32K3_EDMA "s32k3-edma"
+
 OBJECT_DECLARE_TYPE(S32K3X8LpuartState, s32k3x8_lpuart, S32K3X8_LPUART)
+
+void lpuart_simulate_rx_data(S32K3X8LpuartState *s, uint8_t data);
 
 #endif

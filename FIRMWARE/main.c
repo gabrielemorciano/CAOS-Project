@@ -53,6 +53,7 @@ void configure_interrupts(void) {
 
 void vTaskMemoryAlignmentTest(void *pvParameters) {
     // Test 1: Memory alignment test
+    (void) pvParameters;
     uart_printf("=== Testing memory alignment ===\n");
     uart_printf("src_buffer address: 0x%08X (aligned: %s)\n", 
                (uint32_t)src_buffer, 
@@ -79,9 +80,6 @@ void vTaskMemToMemDMA(void *pvParameters) {
     TickType_t t0 = xTaskGetTickCount();
     
     dma_test_transfer();
-    
-    // Print pre-transfer debug info
-    dma_print_tcd_config(DMA_CHANNEL_MEM2MEM);
     
     // Wait for interrupt with timeout
     vTaskDelay(pdMS_TO_TICKS(50));
@@ -113,7 +111,7 @@ void vTaskMemToMemDMA(void *pvParameters) {
         uart_printf("Channel %d CSR: 0x%08X\n", ch, CH_CSR(ch));
     }
 
-    uart_printf("\n8. Second memory-to-memory transfer test...\n");
+    uart_printf("Retrying memory-to-memory transfer test...\n");
     
     // Change source data
     for (size_t i = 0; i < num_elements; i++) {
@@ -132,6 +130,17 @@ void vTaskMemToMemDMA(void *pvParameters) {
     uart_printf("Second transfer IRQ: %s (+%lu)\n", 
                 irq_after > irq_before ? "✓ FIRED" : "✗ MISSING", 
                 irq_after - irq_before);
+    uart_printf("Second Memory-to-Memory DMA transfer analysis:\n");
+    bool transfer_success2 = true;
+    for (size_t i = 0; i < num_elements; i++) {
+        uart_printf("dst_buffer[%d] = %d (expected: %d) %s\n", 
+                   i, dst_buffer[i], src_buffer[i],
+                   (dst_buffer[i] == src_buffer[i]) ? "yes" : "no");
+        if (dst_buffer[i] != src_buffer[i]) {
+            transfer_success2 = false;
+        }
+    }
+    uart_printf("Memory-to-Memory transfer: %s\n", transfer_success2 ? "SUCCESS" : "FAILED");
     
     xSemaphoreGive(xSyncSemaphore);
     vTaskDelete(NULL);
@@ -139,16 +148,14 @@ void vTaskMemToMemDMA(void *pvParameters) {
 
 void vTaskUartTxDMA(void *pvParameters) {
     // Test 4: UART DMA transmission (uses Channel 1) with interrupt monitoring
+    (void) pvParameters;
     uart_printf("=== Testing UART transmission using DMA with IRQ ===\n");
     
     // Reset the UART TX channel first
     dma_reset_channel(DMA_CHANNEL_UART_TX);
 
-    char dma_uart_buffer[] = "Hello from UART DMA with IRQ!\n";
+    char dma_uart_buffer[] = "Hello from UART DMA with IRQ!";
     uart_printf("About to send: \"%s\" (%d bytes)\n", dma_uart_buffer, strlen(dma_uart_buffer));
-    
-    // Print UART TX TCD before transfer
-    dma_print_tcd_config(DMA_CHANNEL_UART_TX);
     
     // Monitor interrupt count
     uint32_t irq_before = dma_interrupt_count[DMA_CHANNEL_UART_TX];
@@ -162,7 +169,7 @@ void vTaskUartTxDMA(void *pvParameters) {
         uint32_t irq_after = dma_interrupt_count[DMA_CHANNEL_UART_TX];
         uint32_t latency = pdTICKS_TO_MS(xTaskGetTickCount() - t0);
         
-        uart_printf("UART DMA transmission completed successfully.\n");
+        uart_printf("\nUART DMA transmission completed successfully.\n");
         uart_printf("UART TX IRQ: %s (+%lu), Latency: ~%lums\n", 
                     irq_after > irq_before ? "✓ FIRED" : "✗ MISSING", 
                     irq_after - irq_before, latency);
@@ -175,91 +182,75 @@ void vTaskUartTxDMA(void *pvParameters) {
 }
 
 void vTaskUartRxDMA(void *pvParameters) {
-    // Test 5: UART RX DMA setup with interrupt monitoring
-    uart_printf("=== UART reception simulation using DMA with IRQ ===\n"); 
-    uart_printf("Setting up UART RX DMA...\n");
-    static uint8_t rx_buffer[16];
-    const char test_data[] = "TestRX123";
+    (void)pvParameters;
+
+    const char test_data[] = "RX_TEST";
     const size_t len = strlen(test_data);
+    static uint8_t rx_buffer[16];
+    memset(rx_buffer, 0xCC, sizeof(rx_buffer));
 
-    // Initialize buffer with known pattern (0xFF)
-    memset(rx_buffer, 0xFF, len);
+    uart_printf("=== UART RX DMA Test (Per-byte simulated RX) ===\n");
 
-    uart_printf("Data to transfer: \"%s\" (%u bytes)\n", test_data, (unsigned)len);
-    uart_printf("Received: ");
+    for (size_t i = 0; i < len; ++i) {
+        uart_printf("Configuring DMA for byte %zu: '%c'\n", i, test_data[i]);
 
-    // Monitor RX channel interrupts
-    uint32_t irq_before = dma_interrupt_count[DMA_CHANNEL_UART_RX];
+        if (!uart_receive_dma(&rx_buffer[i], 1)) {
+            uart_printf("DMA RX config FAILED for byte %zu\n", i);
+            continue;
+        }
 
-    // Loop to simulate UART data arrival and DMA transfer per byte
-    bool all_transfers_ok = true;
-    for (size_t i = 0; i < len; i++) {
-        uart_printf("Processing byte %u: '%c' (0x%02X)\n", 
-                   (unsigned)i, test_data[i], (uint8_t)test_data[i]);
-        // Carico il byte di test in un buffer temporaneo in RAM
-        static uint8_t tx_mem_buf[16];
-        tx_mem_buf[i] = (uint8_t)test_data[i];
+        /* Abilita il DMA sulla UART (assicurati che uart_receive_dma abbia impostato
+           dma_rx_active = true prima possibile) */
+        volatile uint32_t *ctrl = (volatile uint32_t *)UART_CTRL_REG;
+        *ctrl |= LPUART_CTRL_DMA_RX_EN;
 
+        /* Ora simuliamo il byte — usiamo loopback write in uart_simulate_rx_byte()
+           che farà partire l'emulazione RX sul device host */
+        uart_simulate_rx_byte((uint8_t)test_data[i]);
+
+        /* Aspetta che il DMA completi, con timeout */
+        TickType_t t0 = xTaskGetTickCount();
+        const TickType_t timeout = pdMS_TO_TICKS(200);
+        while (dma_rx_active && (xTaskGetTickCount() - t0) < timeout) {
+            vTaskDelay(pdMS_TO_TICKS(1));
+        }
+
+        if (dma_rx_active) {
+            uart_printf("[UART RX] WARNING: DMA RX still active after %lu ms (timeout)\n",
+                        pdTICKS_TO_MS(timeout));
+            /* Forza reset canale per evitare blocco dei successivi test */
+            dma_reset_channel(DMA_CHANNEL_UART_RX);
+            dma_rx_active = false;
+        } else {
+            uart_printf("[UART RX] DMA RX finished\n");
+        }
+
+        /* piccola pausa per stabilità (opzionale) */
         vTaskDelay(pdMS_TO_TICKS(5));
-
-        dma_reset_channel(DMA_CHANNEL_UART_RX);
-
-        // Chiamo la normale funzione di RX (memory-to-memory) su 1 byte
-        bool transfer_ok = dma_uart_rx_transfer(
-            (uint32_t)&tx_mem_buf[i],      // src in RAM
-            (uint32_t)&rx_buffer[i],       // dst in RAM
-            1                               // lunghezza = 1
-        );
-            
-        // 5) Delay tra i trasferimenti
-        vTaskDelay(pdMS_TO_TICKS(10));
-    }
-    
-    
-
-    uint32_t irq_after = dma_interrupt_count[DMA_CHANNEL_UART_RX];
-    uart_printf("\nUART RX IRQ: %s (+%lu)\n", 
-                irq_after > irq_before ? "✓ FIRED" : "✗ MISSING", 
-                irq_after - irq_before);
-
-    // Final result check
-    uart_printf("\nFinal result:\n");
-    bool data_match = true;
-    for (size_t i = 0; i < len; i++) {
-        uint8_t received = rx_buffer[i];
-        uint8_t expected = (uint8_t)test_data[i];
-        
-        uart_printf("rx_buffer[%u] = 0x%02X ('%c') - expected 0x%02X ('%c') %s\n",
-                (unsigned)i, received, received, expected, expected,
-                (received == expected) ? "yes" : "no");
-                
-        if (received != expected) {
-            data_match = false;
-        }
     }
 
-    bool overall_success = all_transfers_ok && data_match;
-    uart_printf("\n UART RX DMA Test (optimized): %s\n", 
-            overall_success ? " SUCCESS" : " FAILED");
+    // 🔍 Verifica IRQ e dati ricevuti
+    bool irq_ok  = (dma_interrupt_count[DMA_CHANNEL_UART_RX] == len);
+    bool data_ok = (memcmp(rx_buffer, test_data, len) == 0);
 
-    if (overall_success) {
-        uart_printf("All %u bytes were successfully transferred from UART to buffer!\n", (unsigned)len);
-        uart_printf("The function dma_uart_rx_single_byte() is working as expected\n");
-        xSemaphoreGive(xSyncSemaphore);
-        vTaskDelete(NULL);
-    } else {
-        if (!all_transfers_ok) {
-            uart_printf("DMA transfer errors occurred\n");
-        }
-        if (!data_match) {
-            uart_printf("Received data does not match expected values\n");
-        }
-        vTaskDelete(NULL);
-    }
+    uart_printf("DMA RX IRQ count = %lu (expected %zu) -> %s\n",
+                dma_interrupt_count[DMA_CHANNEL_UART_RX],
+                len,
+                irq_ok ? "OK" : "FAIL");
+    uart_printf("RX buffer = \"%.*s\" -> %s\n",
+                (int)len, rx_buffer,
+                data_ok ? "OK" : "FAIL");
+    uart_printf("UART RX DMA Test: %s\n\n",
+                (irq_ok && data_ok) ? "SUCCESS" : "FAILED");
+
+    xSemaphoreGive(xSyncSemaphore);
+    vTaskDelete(NULL);
 }
+
 
 void vTaskDMAStatusCheck(void *pvParameters) {
     // Test 6: Check DMA channel status and interrupt summary
+    (void) pvParameters;
     uart_printf("=== Checking DMA channel status and IRQ summary ===\n");
     uart_printf("Mem2Mem: %s\n", dma_is_channel_busy(DMA_CHANNEL_MEM2MEM) ? "BUSY" : "IDLE");
     uart_printf("UART TX: %s\n", dma_is_channel_busy(DMA_CHANNEL_UART_TX) ? "BUSY" : "IDLE");
@@ -278,6 +269,7 @@ void vTaskDMAStatusCheck(void *pvParameters) {
 
 void vTaskMixedUart(void *pvParameters) {
     // Test 7: Mixed UART usage (normal + DMA) with interrupt monitoring
+    (void) pvParameters;
     uart_printf("=== Testing mixed UART usage with IRQ ===\n");
     uart_printf("This message uses normal UART (uart_printf).\n");
     
@@ -299,6 +291,7 @@ void vTaskMixedUart(void *pvParameters) {
 
 void vTaskMpuTest(void *pvParameters) {
     // Test 8: MPU protection test
+    (void) pvParameters;
     uart_printf("=== Testing MPU protection ===\n");
     uart_printf("Attempting to access heap guard page...\n");
     uint32_t *heap_guard = (uint32_t *)((uint32_t)&_heap_top + 0x100);
@@ -311,6 +304,7 @@ void vTaskMpuTest(void *pvParameters) {
 }
 
 void vControllerTask(void *pvParameters) {
+    (void) pvParameters;
 
     xTaskCreate(vTaskMemoryAlignmentTest, "MemAlign", configMINIMAL_STACK_SIZE * 4, NULL, mainTASK_PRIORITY, NULL);
     xSemaphoreTake(xSyncSemaphore, portMAX_DELAY);

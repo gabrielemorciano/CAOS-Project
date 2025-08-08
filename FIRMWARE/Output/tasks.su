@@ -6,9 +6,9 @@
 ../FreeRTOS/tasks.c:1720:16:xTaskCreate	40	static
 ../FreeRTOS/tasks.c:2193:10:vTaskDelete	24	static
 ../FreeRTOS/tasks.c:2488:16:eTaskGetState	24	static
-../FreeRTOS/tasks.c:2620:17:uxTaskPriorityGet	8	static
+../FreeRTOS/tasks.c:2620:17:uxTaskPriorityGet	16	static
 ../FreeRTOS/tasks.c:2648:17:uxTaskPriorityGetFromISR	8	static
-../FreeRTOS/tasks.c:2698:17:uxTaskBasePriorityGet	8	static
+../FreeRTOS/tasks.c:2698:17:uxTaskBasePriorityGet	16	static
 ../FreeRTOS/tasks.c:2726:17:uxTaskBasePriorityGetFromISR	8	static
 ../FreeRTOS/tasks.c:2776:10:vTaskPrioritySet	24	static
 ../FreeRTOS/tasks.c:3362:10:vTaskResume	24	static
@@ -22,10 +22,10 @@
 ../FreeRTOS/tasks.c:4204:8:pcTaskGetName	0	static
 ../FreeRTOS/tasks.c:4703:12:xTaskIncrementTick	40	static
 ../FreeRTOS/tasks.c:3988:12:xTaskResumeAll	40	static
-../FreeRTOS/tasks.c:2346:16:xTaskDelayUntil	8	static
+../FreeRTOS/tasks.c:2346:16:xTaskDelayUntil	16	static
 ../FreeRTOS/tasks.c:2438:10:vTaskDelay	8	static
 ../FreeRTOS/tasks.c:4579:12:xTaskCatchUpTicks	8	static
-../FreeRTOS/tasks.c:5087:10:vTaskSwitchContext	16	static
+../FreeRTOS/tasks.c:5087:10:vTaskSwitchContext	12	static
 ../FreeRTOS/tasks.c:3129:10:vTaskSuspend	16	static
 ../FreeRTOS/tasks.c:5274:6:vTaskPlaceOnEventList	8	static
 ../FreeRTOS/tasks.c:5303:6:vTaskPlaceOnUnorderedEventList	8	static
@@ -52,8 +52,8 @@
 ../FreeRTOS/tasks.c:7651:14:ulTaskGenericNotifyTake	24	static
 ../FreeRTOS/tasks.c:7753:16:xTaskGenericNotifyWait	32	static
 ../FreeRTOS/tasks.c:7867:16:xTaskGenericNotify	24	static
-../FreeRTOS/tasks.c:7987:16:xTaskGenericNotifyFromISR	24	static
+../FreeRTOS/tasks.c:7987:16:xTaskGenericNotifyFromISR	32	static
 ../FreeRTOS/tasks.c:8169:10:vTaskGenericNotifyGiveFromISR	24	static
 ../FreeRTOS/tasks.c:8301:16:xTaskGenericNotifyStateClear	8	static
-../FreeRTOS/tasks.c:8340:14:ulTaskGenericNotifyValueClear	16	static
+../FreeRTOS/tasks.c:8340:14:ulTaskGenericNotifyValueClear	24	static
 ../FreeRTOS/tasks.c:8718:6:vTaskResetState	0	static
