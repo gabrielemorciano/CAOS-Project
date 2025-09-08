@@ -64,17 +64,20 @@ SOURCE_FILES     := \
     $(KERNEL_PORT_DIR)/port.c \
     $(DEMO_PROJECT)/uart.c \
     $(DEMO_PROJECT)/dma.c \
-    $(DEMO_PROJECT)/mpu.c
+    $(DEMO_PROJECT)/mpu.c 
+    
 
 # Object file outputs (filter out any non-.c entries to avoid stray '.')
 OBJS := $(filter %.o,$(patsubst %.c,$(OUTPUT_DIR)/%.o,$(notdir $(SOURCE_FILES))))
 
-# QEMU execution settings
-QEMU             := ../build/qemu-system-arm
-QEMU_FLAGS       := -M s32k3x8 \
-                    -nographic \
-                    -serial mon:stdio \
-                    -chardev pty,id=uart0 
+# QEMU execution settings - check for both signed and unsigned versions
+QEMU_BASE_PATH := ../build
+QEMU_SIGNED := $(QEMU_BASE_PATH)/qemu-system-arm
+QEMU_UNSIGNED := $(QEMU_BASE_PATH)/qemu-system-arm-unsigned
+
+# Use the unsigned version if it exists, otherwise use the signed version
+QEMU := $(if $(shell test -f $(QEMU_SIGNED) && echo exists),$(QEMU_SIGNED),$(QEMU_UNSIGNED))
+QEMU_FLAGS       := -M s32k3x8 -nographic 
 QEMU_EXEC        := $(QEMU) $(QEMU_FLAGS) -kernel $(ELF)
 
 .PHONY: all clean cleanobj qemu_start qemu_debug gdb_start

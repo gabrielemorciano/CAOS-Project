@@ -1,6 +1,6 @@
-dma.c:136:6:dma_is_channel_busy	0	static
-dma.c:142:6:dma_print_tcd_config	16	static
-dma.c:8:6:dma_test_transfer	32	static
-dma.c:72:6:dma_uart_tx_transfer	24	static
-dma.c:160:6:dma_reset_channel	0	static
-dma.c:110:6:dma_uart_rx_transfer	24	static
+dma.c:143:6:dma_is_channel_busy	0	static
+dma.c:148:6:dma_print_tcd_config	16	static
+dma.c:4:6:dma_test_transfer	32	static
+dma.c:82:6:dma_uart_tx_transfer	24	static
+dma.c:166:6:dma_reset_channel	0	static
+dma.c:118:6:dma_uart_rx_transfer	24	static
