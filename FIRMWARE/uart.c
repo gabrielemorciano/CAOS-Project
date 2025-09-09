@@ -105,8 +105,6 @@ void uart_simulate_rx_byte(uint8_t data) {
     // Write to SIMRX (QEMU will call lpuart_simulate_rx_data())
     *simrx = data;
 
-    // Short delay to let emulation process the injected byte
-    vTaskDelay(pdMS_TO_TICKS(1));
 }
 
 // Callback from DMA ISR when TX completes

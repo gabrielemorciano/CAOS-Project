@@ -1,92 +1,141 @@
-# group23
+# S32K3X8EVB Emulation in QEMU with FreeRTOS
 
+This project emulates the **NXP S32K3X8EVB** board within **QEMU**.
+In addition to the board's main components, such as the CPU and memory, several peripherals have been implemented, including:
+- **UART** (Universal Asynchronous Receiver-Transmitter)
+- **DMA** (Direct Memory Access)
+A **Memory Protection Unit (MPU)** has also been implemented, responsible for memory protection.
 
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+## Repository Structure
 
 ```
-cd existing_repo
-git remote add origin https://baltig.polito.it/caos2024/group23.git
-git branch -M main
-git push -uf origin main
+.
+├── FIRMWARE/
+| ├── Output/                 # Output repository
+│ ├── dma.c                 # DMA driver - source code
+│ ├── dma.h                 # DMA driver - header
+│ ├── linker.ld             # Linker script
+│ ├── main.c                # Demo application
+│ ├── Makefile              # Makefile with build instructions
+│ ├── mpu.c                 # MPU driver - source code
+│ ├── mpu.h                 # MPU driver - header
+│ ├── startup.c             # Cortex-M7 startup code
+│ ├── uart.c                # UART driver - source code
+│ └── uart.h                # UART driver - header
+├── FreeRTOS/               # FreeRTOS files
+└── qemu                    # QEMU directory with custom model
 ```
 
-## Integrate with your tools
+## Getting Started
 
-- [ ] [Set up project integrations](https://baltig.polito.it/caos2024/group23/-/settings/integrations)
+### Prerequisites
 
-## Collaborate with your team
+Before building and running the project, make sure the following tools and dependencies are installed on your system:
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Automatically merge when pipeline succeeds](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+- **Linux-based operating system** (e.g., Ubuntu, Debian, Fedora)  
+- **Git** – for cloning the repository and managing submodules  
+- **QEMU** – used to emulate the target hardware platform  
+- **FreeRTOS** – real-time operating system (included as a submodule)  
+- **ARM GCC Toolchain** (`gcc-arm-none-eabi`) – cross-compiler for Cortex-M processors  
+- **Make** – for building the application and managing the build process  
+- **Ninja build system** – required to build QEMU efficiently  
 
-## Test and Deploy
+### Clone the repository
 
-Use the built-in continuous integration in GitLab.
+To get started, clone the repository (including the required submodules) using the following command:
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+```bash
+git clone --recurse-submodules <repository-url>
+````
 
-***
+Then move into the project directory:
 
-# Editing this README
+```bash
+cd <repository-name>
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!).  Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## Build and run the project
 
-## Suggestions for a good README
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+### 1. Build QEMU with the board model
 
-## Name
-Choose a self-explaining name for your project.
+To build QEMU with support for the S32K3X8EVB board, run the following commands inside the group37/qemu/ directory:
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+```bash
+cd ./qemu
+./configure --target-list=arm-softmmu
+make -j
+```
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+- `./configure --target-list=arm-softmm`: configures QEMU, enabling the ARM system emulator target (arm-softmmu).
+- `make -j`: builds QEMU in parallel, using multiple CPU cores.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+After this step, the qemu-system-arm executable will be available inside the qemu/build/ directory.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### 2. Check if the board is seen by QEMU
+To check if QEMU correctly recognizes the S32K3X8EVB board, run:
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+```bash
+./qemu-system-arm -M help | grep s32k3x8evb
+```
+This command lists all supported boards and filters the output for *s32k3x8evb*.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+If everything was built correctly, the command should output a line such as:
+```bash
+s32k3x8evb           NXP S32K348 EVB Board
+```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+If nothing is shown, the board was not included correctly in the QEMU build.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### 3. Build and run the application 
+To compile and run the **demo application**, move into the `group37/app/` directory and execute:
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+```bas
+make clean
+make
+make qemu_start
+```
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+- `make clean`: removes previously compiled files.
+- `make`: compiles the application, generating an ELF executable (e.g., Output/prova.elf).
+- `make qemu_start`: launches QEMU and loads the application on the emulated board.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+The terminal should display the output of the demo application.
+
+### 4. Debug the project
+
+To debug the application using *GDB multiarch*, follow these steps:
+
+1. In the first terminal, inside the `group37/` directory, run:
+
+```bash
+gdb-multiarch ./Output/prova.elf 
+```
+
+This starts GDB and loads the compiled ELF fie.
+
+2. In a second terminal, move into the `group37/app/` directory and run:
+
+```bash
+make qemu_debug
+```
+
+3. Back in the first terminal (GDB), connect to the QEMU debug server:
+
+```bash
+target remote localhost:1234
+```
+Using these commands, GDB will connect to the QEMU instance, allowing you to use standard debugging commands such as break, step, continue, and inspect memory or CPU registers.
+
+### Notes
+- Step 2 (checking QEMU for the board) only needs to be performed the first time after building QEMU.
+- The `make qemu_start` and `make qemu_debug` targets are defined in the application’s Makefile to simplify execution and debugging.
+`
 
 ## License
-For open source projects, say how it is licensed.
+This work is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">Attribution-NonCommercial 4.0 International</a>.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## Authors
+Debora Bini, Benedetta Fasiello, Giulia Foy, Marco Pio Sciota, Lorenza Vescovi
+
+## Acknowledgment
+For more detailed documentation, please refer to the document within the repository.

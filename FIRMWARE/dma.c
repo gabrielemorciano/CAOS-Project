@@ -78,7 +78,7 @@ void dma_test_transfer(void)
     dma_print_tcd_config(DMA_CHANNEL_MEM2MEM);
 }
 
-// Configure and start a UART TX DMA transfer (memory → UART)
+// Configure and start a UART TX DMA transfer (memory -> UART)
 bool dma_uart_tx_transfer(uint32_t src_addr, uint16_t length) {
     if (dma_is_channel_busy(DMA_CHANNEL_UART_TX) || length == 0) {
         uart_printf("DMA TX channel busy or invalid length\n");
@@ -114,7 +114,7 @@ bool dma_uart_tx_transfer(uint32_t src_addr, uint16_t length) {
     return true;
 }
 
-// Configure and start a UART RX DMA transfer (UART → memory)
+// Configure and start a UART RX DMA transfer (UART -> memory)
 bool dma_uart_rx_transfer(uint32_t src_addr, uint32_t dst_addr, uint16_t length) {
     if (dma_is_channel_busy(DMA_CHANNEL_UART_RX) || length == 0) {
         return false;
