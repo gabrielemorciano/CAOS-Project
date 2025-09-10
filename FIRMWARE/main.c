@@ -365,10 +365,6 @@ void vControllerTask(void *pvParameters) {
 int main(void) {
     
     uart_printf("=== Enhanced System Initialization with Interrupts ===\n");
-    
-    // Initialize UART
-    uart_init(115200);
-    uart_printf("UART initialized at 115200 baud\n");
 
     // Configure interrupt system
     configure_interrupts();

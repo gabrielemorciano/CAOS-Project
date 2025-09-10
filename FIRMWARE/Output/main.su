@@ -1,7 +1,7 @@
 main.c:61:6:vTaskMemoryAlignmentTest	8	static
 main.c:315:6:vTaskMpuTest	8	static
 main.c:80:6:vTaskMemToMemDMA	56	static
-main.c:161:6:vTaskUartTxDMA	64	static
+main.c:161:6:vTaskUartTxDMA	56	static
 main.c:285:6:vTaskMixedUart	16	static
 main.c:196:6:vTaskUartRxDMA	48	static
 main.c:266:6:vTaskDMAStatusCheck	16	static
