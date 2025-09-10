@@ -1,141 +1,160 @@
 # S32K3X8EVB Emulation in QEMU with FreeRTOS
 
-This project emulates the **NXP S32K3X8EVB** board within **QEMU**.
-In addition to the board's main components, such as the CPU and memory, several peripherals have been implemented, including:
-- **UART** (Universal Asynchronous Receiver-Transmitter)
-- **DMA** (Direct Memory Access)
-A **Memory Protection Unit (MPU)** has also been implemented, responsible for memory protection.
+This project provides a complete emulation environment for the **NXP S32K3X8EVB** development board using **QEMU**. The implementation includes both the core board components (CPU and memory) and essential peripherals to enable comprehensive firmware development and testing.
 
-## Repository Structure
+## Features
+
+### Implemented Peripherals
+- **UART** (Universal Asynchronous Receiver-Transmitter) - Serial communication interface
+- **DMA** (Direct Memory Access) - High-performance data transfer controller
+- **MPU** (Memory Protection Unit) - Advanced memory protection and access control
+
+## Project Architecture
+
+The repository is organized as follows:
 
 ```
 .
-├── FIRMWARE/
-| ├── Output/                 # Output repository
-│ ├── dma.c                 # DMA driver - source code
-│ ├── dma.h                 # DMA driver - header
-│ ├── linker.ld             # Linker script
-│ ├── main.c                # Demo application
-│ ├── Makefile              # Makefile with build instructions
-│ ├── mpu.c                 # MPU driver - source code
-│ ├── mpu.h                 # MPU driver - header
-│ ├── startup.c             # Cortex-M7 startup code
-│ ├── uart.c                # UART driver - source code
-│ └── uart.h                # UART driver - header
-├── FreeRTOS/               # FreeRTOS files
-└── qemu                    # QEMU directory with custom model
+├── FIRMWARE/                   # Firmware development environment
+│   ├── Output/                 # Build artifacts and binaries
+│   ├── dma.c                   # DMA peripheral driver implementation
+│   ├── dma.h                   # DMA driver interface definitions
+│   ├── linker.ld               # Memory layout and linking configuration
+│   ├── main.c                  # Demonstration application
+│   ├── Makefile                # Build automation and toolchain configuration
+│   ├── mpu.c                   # Memory Protection Unit driver implementation
+│   ├── mpu.h                   # MPU driver interface definitions
+│   ├── startup.c               # Cortex-M7 processor initialization code
+│   ├── uart.c                  # UART peripheral driver implementation
+│   └── uart.h                  # UART driver interface definitions
+├── FreeRTOS/                   # Real-time operating system (submodule)
+└── qemu/                       # Custom QEMU implementation with S32K3X8EVB model
 ```
 
-## Getting Started
+## Prerequisites
 
-### Prerequisites
+Ensure the following tools and dependencies are installed on your development system:
 
-Before building and running the project, make sure the following tools and dependencies are installed on your system:
+| Tool | Purpose | Package Name |
+|------|---------|--------------|
+| **Git** | Version control and submodule management | `git` |
+| **QEMU** | Hardware emulation platform | `qemu-system-arm` |
+| **ARM GCC Toolchain** | Cross-compilation for Cortex-M processors | `gcc-arm-none-eabi` |
+| **Make** | Build system automation | `make` |
+| **Ninja** | High-performance build system (QEMU dependency) | `ninja-build` |
 
-- **Linux-based operating system** (e.g., Ubuntu, Debian, Fedora)  
-- **Git** – for cloning the repository and managing submodules  
-- **QEMU** – used to emulate the target hardware platform  
-- **FreeRTOS** – real-time operating system (included as a submodule)  
-- **ARM GCC Toolchain** (`gcc-arm-none-eabi`) – cross-compiler for Cortex-M processors  
-- **Make** – for building the application and managing the build process  
-- **Ninja build system** – required to build QEMU efficiently  
+> **Note**: FreeRTOS is included as a Git submodule and will be automatically downloaded during the clone process.
 
-### Clone the repository
+## Quick Start Guide
 
-To get started, clone the repository (including the required submodules) using the following command:
+### Step 1: Repository Setup
+
+Clone the repository with all required submodules:
 
 ```bash
 git clone --recurse-submodules <repository-url>
-````
-
-Then move into the project directory:
-
-```bash
 cd <repository-name>
 ```
 
-## Build and run the project
+### Step 2: Build QEMU with S32K3X8EVB Support
 
-### 1. Build QEMU with the board model
-
-To build QEMU with support for the S32K3X8EVB board, run the following commands inside the group37/qemu/ directory:
+Navigate to the project root directory and configure QEMU:
 
 ```bash
-cd ./qemu
 ./configure --target-list=arm-softmmu
-make -j
+make -j$(nproc)
 ```
 
-- `./configure --target-list=arm-softmm`: configures QEMU, enabling the ARM system emulator target (arm-softmmu).
-- `make -j`: builds QEMU in parallel, using multiple CPU cores.
+**Command Explanation:**
+- `./configure --target-list=arm-softmmu` - Configures QEMU to build only the ARM system emulator
+- `make -j$(nproc)` - Compiles QEMU using all available CPU cores for faster build times
 
-After this step, the qemu-system-arm executable will be available inside the qemu/build/ directory.
+Upon successful completion, the `qemu-system-arm` executable will be available in the `qemu/build/` directory.
 
-### 2. Check if the board is seen by QEMU
-To check if QEMU correctly recognizes the S32K3X8EVB board, run:
+### Step 3: Verify Board Integration
+
+Confirm that QEMU recognizes the S32K3X8EVB board model:
 
 ```bash
-./qemu-system-arm -M help | grep s32k3x8evb
-```
-This command lists all supported boards and filters the output for *s32k3x8evb*.
-
-If everything was built correctly, the command should output a line such as:
-```bash
-s32k3x8evb           NXP S32K348 EVB Board
+./build/qemu-system-arm -M help | grep s32k3x8
 ```
 
-If nothing is shown, the board was not included correctly in the QEMU build.
-
-### 3. Build and run the application 
-To compile and run the **demo application**, move into the `group37/app/` directory and execute:
-
-```bas
-make clean
-make
-make qemu_start
+**Expected Output:**
+```
+s32k3x8           ARM S32K3X8 Cortex-M7
 ```
 
-- `make clean`: removes previously compiled files.
-- `make`: compiles the application, generating an ELF executable (e.g., Output/prova.elf).
-- `make qemu_start`: launches QEMU and loads the application on the emulated board.
+If no output is displayed, the board model was not successfully integrated into the QEMU build.
 
-The terminal should display the output of the demo application.
+### Step 4: Build and Execute the Demo Application
 
-### 4. Debug the project
-
-To debug the application using *GDB multiarch*, follow these steps:
-
-1. In the first terminal, inside the `group37/` directory, run:
+Navigate to the firmware directory and build the demonstration application:
 
 ```bash
-gdb-multiarch ./Output/prova.elf 
+cd FIRMWARE/
+make clean && make && make qemu_start
 ```
 
-This starts GDB and loads the compiled ELF fie.
+**Build Process:**
+1. `make clean` - Removes previous build artifacts
+2. `make` - Compiles the application and generates the ELF binary (`Output/demo.elf`)
+3. `make qemu_start` - Launches QEMU with the compiled application
 
-2. In a second terminal, move into the `group37/app/` directory and run:
+The demo application output will be displayed in the terminal console.
 
+## Development and Debugging
+
+### GDB Debugging Setup
+
+For advanced debugging capabilities using GDB, follow this two-terminal workflow:
+
+#### Terminal 1: Start QEMU Debug Server
 ```bash
-make qemu_debug
+cd FIRMWARE/
+make && make qemu_debug
 ```
 
-3. Back in the first terminal (GDB), connect to the QEMU debug server:
+This command:
+- Compiles the application if needed
+- Launches QEMU with GDB server enabled (port 1234)
+- Halts CPU execution at startup, waiting for debugger connection
 
+#### Terminal 2: Connect GDB Debugger
 ```bash
-target remote localhost:1234
+cd FIRMWARE/
+make gdb_start
 ```
-Using these commands, GDB will connect to the QEMU instance, allowing you to use standard debugging commands such as break, step, continue, and inspect memory or CPU registers.
 
-### Notes
-- Step 2 (checking QEMU for the board) only needs to be performed the first time after building QEMU.
-- The `make qemu_start` and `make qemu_debug` targets are defined in the application’s Makefile to simplify execution and debugging.
-`
+This automatically connects to the QEMU GDB server and provides access to standard debugging commands:
+- `break <function/address>` - Set breakpoints
+- `step` / `next` - Single-step execution
+- `continue` - Resume execution
+- `info registers` - Inspect CPU registers
+- `x/<format> <address>` - Examine memory contents
+
+## Platform-Specific Notes
+
+### macOS Compatibility
+
+On macOS systems, QEMU binaries are not code-signed by default. The Makefile automatically handles this by checking for both signed and unsigned binary variants:
+
+```makefile
+QEMU_SIGNED   := ../build/qemu-system-arm
+QEMU_UNSIGNED := ../build/qemu-system-arm-unsigned
+```
+
+The build system will automatically select the appropriate binary based on availability.
 
 ## License
-This work is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">Attribution-NonCommercial 4.0 International</a>.
 
-## Authors
-Debora Bini, Benedetta Fasiello, Giulia Foy, Marco Pio Sciota, Lorenza Vescovi
+This project is licensed under the [Creative Commons Attribution-NonCommercial 4.0 International License](https://creativecommons.org/licenses/by-nc/4.0/).
 
-## Acknowledgment
-For more detailed documentation, please refer to the document within the repository.
+## Contributors
+
+- **Chiappa Christian** - Project Developer
+- **Giacconi Alessandro** - Project Developer  
+- **Morciano Gabriele** - Project Developer
+
+## Additional Resources
+
+For comprehensive technical documentation, implementation details, and advanced usage scenarios, please refer to the detailed documentation files included within this repository.
